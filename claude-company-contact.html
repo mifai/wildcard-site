@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and feedback - Wildcard</title>
+<meta name="description" content="Write feedback about Embedded Workflow. This draft of the site keeps your note as a local draft and sends nothing.">
+<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="claude-company-site.css">
+<script defer src="claude-company-config.js"></script>
+<script defer src="claude-company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="previewbar"><div class="wrap">
+  <b>Local preview draft</b>
+  <span>Not published. The download and contact pages say what is and is not available.</span>
+</div></div>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="claude-company-how.html">How it works</a>
+    <div class="nav-group" data-nav-group>
+      <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-sub" id="nav-products">
+        <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="claude-company-targets.html"><span>Other targets</span><em>In work</em></a>
+      </div>
+    </div>
+    <a href="claude-company-use-cases.html">Examples</a>
+    <a href="claude-company-recipes.html">Recipes</a>
+    <a href="claude-company-partners.html">For manufacturers</a>
+    <a href="claude-company-contact.html" aria-current="page">Contact</a>
+    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night"><div class="wrap">
+  <p class="eyebrow reveal">Contact and feedback</p>
+  <h1 class="reveal" style="--d:.05s;max-width:16ch">Tell us what <span class="grad">your bench needs.</span></h1>
+  <p class="lead reveal" style="--d:.12s">Which board, which protocol, which measurement would make Embedded Workflow worth installing for you? A short note helps us choose what comes next.</p>
+</div></section>
+
+<section class="section tight" id="contact"><div class="wrap">
+  <div class="grid c2" style="align-items:start">
+    <div class="state reveal">
+      <div data-when="contact-unset">
+        <h3>Contact <span class="tag warn">No address set</span></h3>
+        <p>This is a local draft of the site. A public contact address has not been set, so no e-mail address, telephone number or office is shown here, and none is invented.</p>
+      </div>
+      <div data-when="contact-set" hidden>
+        <h3>Contact <span class="tag board">Address set</span></h3>
+        <p>Write to <a data-contact-link></a>. The address was set by the site operator.</p>
+      </div>
+    </div>
+    <div class="reveal" style="--d:.1s">
+      <h3>What makes a note useful</h3>
+      <ul class="muted" style="margin-top:10px">
+        <li>The board or device you work with, and your computer's system.</li>
+        <li>What you were trying to do, in a sentence or two.</li>
+        <li>What you would need to see to trust the result.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="section alt" id="feedback"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow">Feedback</p>
+    <h2>Write a note. Keep it as a draft.</h2>
+    <p class="lead">A <b>draft</b> lives only in this browser on this device. A <b>sent</b> message has left your computer. This page can make the first and says so; it cannot do the second.</p>
+  </div>
+
+  <div class="grid c2" style="align-items:start">
+    <form class="form card reveal" data-feedback novalidate>
+      <div class="field">
+        <label for="fb-topic">What is it about?</label>
+        <select id="fb-topic" name="topic">
+          <option value="use">Something I would like to do with it</option>
+          <option value="target">A board or platform I need</option>
+          <option value="partner">We make hardware or tools</option>
+          <option value="question">A question about how it works</option>
+          <option value="site">A problem with this website draft</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fb-message">Your note</label>
+        <textarea id="fb-message" name="message" aria-describedby="fb-message-err" placeholder="For example: I build a weather station and would like to see its sensor values while I change the code."></textarea>
+        <span class="err" id="fb-message-err" data-error role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="fb-reply">Where could we reply? <span class="muted" style="font-weight:400">(optional)</span></label>
+        <input id="fb-reply" name="reply" type="text" autocomplete="email" aria-describedby="fb-reply-hint">
+        <span class="hint" id="fb-reply-hint">Kept only inside your draft. Leave it empty if you do not want a reply.</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit">Save draft</button>
+        <button class="btn ghost" type="button" data-fb="copy">Copy text</button>
+        <button class="btn ghost" type="button" data-fb="download">Download .txt</button>
+        <button class="btn ghost" type="button" data-fb="clear">Clear draft</button>
+      </div>
+      <div class="btn-row" data-when="contact-unset">
+        <button class="btn" type="button" disabled aria-describedby="send-why">Send</button>
+        <span class="small muted" id="send-why" style="flex:1 1 220px">Sending is unavailable: no destination is set in this preview.</span>
+      </div>
+      <div class="btn-row" data-when="contact-set" hidden>
+        <button class="btn primary" type="button" data-fb="mail">Open in my mail program</button>
+        <span class="small muted" style="flex:1 1 220px">Your mail program sends it when you press Send there. This page sends nothing.</span>
+      </div>
+    </form>
+
+    <div class="reveal" style="--d:.1s;display:grid;gap:20px">
+      <div class="draft-status" aria-label="State of your note">
+        <div class="lamps">
+          <div class="lamp" data-lamp="draft"><span class="name">Draft</span><p>Kept in this browser, on this device only.</p></div>
+          <div class="lamp off" data-lamp="sent"><span class="name">Sent</span><p data-sent-note>Not available. No destination is set in this preview, so nothing can leave this page.</p></div>
+        </div>
+        <div class="msg" data-draft-msg role="status" aria-live="polite">Saving a draft needs JavaScript. Nothing has been sent.</div>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">The text of your note</h3>
+        <pre class="preview-text" data-draft-preview tabindex="0" aria-label="Text of your note">(nothing written yet)</pre>
+        <p class="small muted" style="margin-top:8px">This is exactly what Copy text and Download .txt give you, to send by whatever means you choose.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span>
+      </a>
+      <p style="margin-top:12px;max-width:34ch">Tools for engineers who build real hardware with an AI agent at their side.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="claude-company-targets.html">Other targets (in work)</a></li>
+        <li><a href="claude-company-pico.html#download">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="claude-company-how.html">How it works</a></li>
+        <li><a href="claude-company-use-cases.html">Examples</a></li>
+        <li><a href="claude-company-recipes.html">Recipes</a></li>
+        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="claude-company-partners.html">For manufacturers</a></li>
+        <li><a href="claude-company-contact.html">Contact</a></li>
+        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Local preview draft. Not published.</span><span>Charts are drawn from recorded data. Panel screens are illustrations unless marked as screenshots.</span><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

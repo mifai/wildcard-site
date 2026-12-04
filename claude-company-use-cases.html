@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples - Embedded Workflow - Wildcard</title>
+<meta name="description" content="Five worked examples on real boards: a FreeRTOS task timeline, a network packet moving a 3D model, sensors over Wi-Fi, MicroPython beside C, and controller tuning.">
+<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="claude-company-site.css">
+<script defer src="claude-company-config.js"></script>
+<script defer src="claude-company-data.js"></script>
+<script defer src="claude-company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="previewbar"><div class="wrap">
+  <b>Local preview draft</b>
+  <span>Not published. The download and contact pages say what is and is not available.</span>
+</div></div>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="claude-company-how.html">How it works</a>
+    <div class="nav-group" data-nav-group>
+      <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-sub" id="nav-products">
+        <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="claude-company-targets.html"><span>Other targets</span><em>In work</em></a>
+      </div>
+    </div>
+    <a href="claude-company-use-cases.html" aria-current="page">Examples</a>
+    <a href="claude-company-recipes.html">Recipes</a>
+    <a href="claude-company-partners.html">For manufacturers</a>
+    <a href="claude-company-contact.html">Contact</a>
+    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night"><div class="wrap">
+  <p class="eyebrow reveal">Examples</p>
+  <h1 class="reveal" style="--d:.05s;max-width:16ch">Real boards. <span class="grad">Real recordings.</span></h1>
+  <p class="lead reveal" style="--d:.12s">Five examples, just a taste of what you can build with Embedded Workflow and an agent in the loop. Each is shared as a <a href="claude-company-recipes.html">Recipe</a> with its code, its measurements and an honest list of what was not checked. They come from our own development projects, not from customers.</p>
+  <div class="btn-row reveal" style="--d:.18s;margin-top:28px">
+    <a class="btn ghost small" href="#rtos">Task timeline</a>
+    <a class="btn ghost small" href="#wireshark">Packet to 3D</a>
+    <a class="btn ghost small" href="#mqtt">Sensors over Wi-Fi</a>
+    <a class="btn ghost small" href="#python-c">Python and C</a>
+    <a class="btn ghost small" href="#stabiliser">Controller tuning</a>
+  </div>
+</div></section>
+
+<!-- ===================== rtos ===================== -->
+<section class="example" id="rtos"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">RTOS &middot; on a Pico</span>
+      <h2>See which FreeRTOS task runs on each core.</h2>
+      <p class="lead">Every task switch on both cores of a Pico running FreeRTOS SMP, recorded for two seconds and shown as a timeline with named tasks. No debug probe.</p>
+      <ul class="hi">
+        <li><b>6,608</b><span>task switches in one two-second recording, none lost</span></li>
+        <li><b>1 &micro;s</b><span>time resolution, from a timer both cores share</span></li>
+        <li><b>1 press</b><span>of Record gives one finished recording, without a manual Stop</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">What it revealed: the two idle tasks swap cores every millisecond, each time the network server wakes up. It was not visible any other way; the timeline simply showed it.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs: Tmr Svc 160, async_context_t 122, tcpip_thread 135, opc 2036, wifi 6, console 20, IDLE0 2066, IDLE1 2061."></a>
+      <figcaption><b>A screenshot of the panel: the whole two-second recording in Replay.</b> One row per task. Under the plot each task carries its number of runs: the server task <code>opc</code> 2036, the idle tasks 2066 and 2061. The two dashed marks are a caliper, 201.7 ms here. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid c2 reveal" style="margin-top:40px;align-items:start">
+    <figure class="screen shot">
+      <a href="claude-company-shot-idle-swap.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of the recording, from 821.9 ms to 832.0 ms. Grey bars alternate between two neighbouring rows in each core's group, and short pink marks repeat about once a millisecond. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0. Two dashed marks span one longer pink bar and read 1.7 ms."></a>
+      <figcaption><b>The same recording at about ten milliseconds.</b> The grey bars are the two idle tasks. They change rows each time the server task <code>opc</code>, in pink, wakes. At the cursor the panel names them: IDLE1 on core 0 and IDLE0 on core 1. The caliper spans one longer run of <code>opc</code>, 1.7 ms. A screenshot. Click to open at full size.</figcaption>
+    </figure>
+    <figure class="screen shot">
+      <a href="claude-company-shot-zoom.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-zoom.png" width="923" height="643" alt="Screenshot of Variscope in Replay, zoomed to about one millisecond of the same recording. A caliper spans one short run and reads 88 microseconds. At the cursor, labels name the running task on each core: Tmr Svc on core 0 and async_context_t on core 1."></a>
+      <figcaption><b>And at about one millisecond.</b> The caliper spans a single run of the server task <code>opc</code> on core 0: 88 &micro;s. At the cursor the panel names the task on each core, Tmr Svc on core 0 and async_context_t on core 1. A screenshot. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits <small>for the curious and the sceptical</small></summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>How it is built</h4>
+          <ul>
+            <li><b>A scheduler hook writing 4-byte records into per-core buffers.</b> Each core appends only to its own buffer, so the hook takes no lock.</li>
+            <li><b>Stable task IDs shared by firmware and host.</b> One table names the tasks before a capture starts. A mismatch refuses the capture instead of drawing wrong names.</li>
+            <li><b>A replaceable transport.</b> This project read the trace through its existing OPC UA server. A UART, USB or debugger memory read could do the same job.</li>
+          </ul>
+          <p>The firmware part costs 64 KiB of RAM and about 300 lines of C.</p>
+          <h4>What the trace showed</h4>
+          <ul>
+            <li>Both cores were mostly idle: about 98 % on core 0 and 93 % on core 1.</li>
+            <li>The server loop <code>opc</code> ran 1919 times on core 1 in 2 s.</li>
+            <li>In the first 121 ms, 113 of the 114 idle-to-idle switches on core 0 followed a start of <code>opc</code> on core 1 by 2&ndash;8 &micro;s.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Task</th><th class="num">Prio</th><th class="num">Core 0</th><th class="num">runs</th><th class="num">Core 1</th><th class="num">runs</th></tr></thead>
+              <tbody data-rtos-stats></tbody>
+            </table>
+          </div>
+          <p class="small" style="margin-top:10px">Share of the 2 s window and number of runs per task, computed on this page from the recording. The figures agree with those the Recipe quotes from Replay.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W (RP2350, two cores), FreeRTOS SMP kernel, Pico SDK 2.3.1, a Windows 11 host; 16 and 17 November 2026. Five 2-second captures, each about 6600 events, no lost records.</span></li>
+        <li><span class="k">Not checked</span><span>Interrupts and blocking causes are not traced. The hook's CPU cost was not measured. Only 2-second windows were run. The packaged files were not rebuilt as a package, and importing the recording into another project was not verified.</span></li>
+        <li><span class="k">In the package</span><span>The scheduler hook and task table, the kernel configuration, the adapter with its declaration, the check notes, and the two-second recording shown above.</span></li>
+        <li><span class="k">From the product</span><span>Build, Flash and Record, the per-core timeline in Replay, a Record that finishes by itself, recording export. The hook, the task table and the transport belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>freertos-smp-task-switch-trace.rcpk</code>, revision 3, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-rtos">Read the FreeRTOS trace recipe</a></p>
+</div></section>
+
+<!-- ===================== wireshark ===================== -->
+<section class="example alt flip" id="wireshark"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Networking &middot; on a Pico</span>
+      <h2>A network packet moves a 3D model.</h2>
+      <p class="lead">The board sends sensor messages over Wi-Fi. Instead of subscribing to them, the project reads them straight out of captured network traffic, and the board's 3D model on screen follows the real board.</p>
+      <ul class="hi">
+        <li><b>925</b><span>frames in a 46-second recording, all valid, replayed afterwards</span></li>
+        <li><b>30</b><span>channels and one 3D view from one small message</span></li>
+        <li><b>0.1 ms</b><span>or less median delay behind a direct subscription, after one fix found by measuring</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">The reusable trick: change where the data comes from, keep the decoder and the view. Only one part of one adapter was swapped.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-3d.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-3d.png" width="784" height="776" alt="Screenshot of Variscope in Live mode. A 3D model of the sensor board with three gauges for temperature, humidity and pressure; below it the readings 25.55 C, 56.33 %RH and 1012.5 hPa."></a>
+      <figcaption><b>A screenshot of the panel: the board's 3D model and its gauges, live.</b> Here the view is fed by the project's MQTT adapter. The Recipe feeds the same decoder and the same view from captured network traffic. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>One message, end to end</h4>
+      <ol>
+        <li>The board publishes one JSON sensor message every 50 ms to an MQTT broker.</li>
+        <li>TShark extracts the payload of each message with the same filter and field you would use in Wireshark.</li>
+        <li>The adapter hands each payload to the project's <em>existing</em> decoder, which checks the device and the data and places samples by the device's own clock.</li>
+        <li>The decoder computes orientation; the values drive a 3D board model and its gauges.</li>
+      </ol>
+      <h4>Two engineering notes from the bench</h4>
+      <ul>
+        <li>TShark's standard capture stage lagged a median 333 ms behind the subscription. A capture helper in immediate mode brought the adapter to 0.0&ndash;0.1 ms.</li>
+        <li>After a Wi-Fi loss, out-of-order TCP segments silenced the MQTT dissection. A TShark reassembly option fixed it on a real capture.</li>
+      </ul>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W with native C firmware, Windows 11, Mosquitto, TShark and Npcap; 25 November 2026. In a 10-minute run neither path missed a message.</span></li>
+        <li><span class="k">Not checked</span><span>Windows with Npcap only; the capture host must see the traffic. With several topics on one connection a frame can carry other topics' payloads; the remedy is described, not implemented. No automatic restart. No recording is included.</span></li>
+        <li><span class="k">In the package</span><span>The capture-based adapter and the MQTT adapter it derives from, the capture helper, a 3D board model, self-tests, the measurement tools and their results.</span></li>
+        <li><span class="k">From the product</span><span>Live, Record, Stop and Replay, and the Spatial view that shows a model. The decoder, the orientation estimate and the capture path belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>wireshark-mqtt-packet-to-3d-model.rcpk</code>, revision 3, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-wireshark">Read the packet-to-3D recipe</a></p>
+</div></section>
+
+<!-- ===================== mqtt ===================== -->
+<section class="example" id="mqtt"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Sensors &middot; on a Pico</span>
+      <h2>Sensor readings over Wi&#8209;Fi, as graphs you can replay.</h2>
+      <p class="lead">A Pico reads motion, humidity, pressure and temperature and publishes them over Wi-Fi. A project adapter turns the messages into ten plotted channels, and the recording stays for later.</p>
+      <ul class="hi">
+        <li><b>10</b><span>plotted channels from three small sensors</span></li>
+        <li><b>1,482</b><span>positions over 74.1 seconds in one capture, none flagged as bad</span></li>
+        <li><b>2</b><span>firmware versions feeding the same graphs: MicroPython and native C</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">The careful part: the host checks who is sending before it accepts the data, and a missing reading stays missing instead of becoming a fake zero.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
+      <figcaption><b>A screenshot of Variscope, live, on this project.</b> Taken later with the project's current adapter, so it shows more channels than the Recipe's ten. No raw recording is bundled with the Recipe. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>The reusable pattern</h4>
+      <ul>
+        <li><b>The device identifies and timestamps its data.</b> Each message carries device and application identity, a boot ID, an advancing sequence and device time. Device time, not arrival time, places a sample on the graph.</li>
+        <li><b>The host validates the selected source.</b> The first actual message's identity is checked before it is accepted. An MQTT connection alone does not establish the intended source.</li>
+        <li><b>Honest data handling.</b> Invalid readings are null with explicit validity. A restart of the board ends the capture instead of splicing two runs.</li>
+      </ul>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W with MPU-6050, AHT20 and BMP280 sensors, Windows, a Mosquitto broker. Both producers were checked on hardware.</span></li>
+        <li><span class="k">Not checked</span><span>No calibrated accuracy claim. Recovery from a network drop was not tested. The sanitised copies in the package were not hardware-tested.</span></li>
+        <li><span class="k">In the package</span><span>Both producers, the adapter with its declaration, a configuration template and offline tests, Verify and build helpers, a summary of the evidence.</span></li>
+        <li><span class="k">From the product</span><span>Source selection and admission, recording storage, and Replay. The message format, the identity checks and the decoder belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>pico-mqtt-sensors-to-replay.rcpk</code>, revision 2, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-mqtt">Read the MQTT sensors recipe</a></p>
+</div></section>
+
+<!-- ===================== python and c ===================== -->
+<section class="example alt flip" id="python-c"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Project structure &middot; on a Pico</span>
+      <h2>MicroPython and C in the same project.</h2>
+      <p class="lead">A working MicroPython application was kept while a native C version was added beside it. Both build, flash and pass their check on the board, from one project.</p>
+      <ul class="hi">
+        <li><b>2</b><span>implementations of one application under one build recipe</span></li>
+        <li><b>3</b><span>fresh messages from the running board are required before Verify says pass</span></li>
+        <li><b>1</b><span>shared contract, so the same graphs work with either version</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">The lesson worth the whole example: a flash that verified byte for byte had produced a board that did not respond. Proof that the application runs has to come from the application.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-configs.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-configs.png" width="634" height="344" alt="Screenshot of the Project settings window on the Build tile, Current settings tab. The Build configuration list is open and offers three entries: Official MicroPython v1.29.0 for Pico 2 W, Application files, and C / Pico SDK (Arm), which is selected. The toolchain line reads Arm GNU 15.2 / Pico SDK 2.3.1."></a>
+      <figcaption><b>A screenshot of the project's build settings.</b> One project, one list of build configurations: the official MicroPython for the Pico 2 W, the Python application files, and C with the Pico SDK. The window also notes that what is on the board matches the latest successful build. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>What had to be coordinated</h4>
+      <ul>
+        <li><b>Separate implementations, separate outputs.</b> Python stays where it was; C lives beside it. The working Python files did not need to move.</li>
+        <li><b>Flash and Verify follow the artifact.</b> Each route programs and checks the kind of output that was actually built and kept.</li>
+        <li><b>A shared contract for consumers.</b> Both implementations declare the same message format and transport, and the observation adapter requires both.</li>
+      </ul>
+      <p>Adding a build configuration is not the whole job: Flash, Verify and every consumer of the firmware's data have to be prepared with it. Compatibility is judged against the firmware that was actually flashed, not against the latest edit.</p>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W, Windows, Pico SDK 2.3.1, Arm GNU toolchain 15.2.Rel1. Both implementations checked on the board; the native route passed full Hardware Verify and a real Record, Stop and Replay.</span></li>
+        <li><span class="k">Not checked</span><span>Automatic switching of the expected application identity between Python and C is not implemented. The sanitised files were not built or flashed.</span></li>
+        <li><span class="k">In the package</span><span>Both producers, the Build, Flash and Verify implementations, the observation adapter with tests, an adaptation guide. Outputs that carried credentials are omitted.</span></li>
+        <li><span class="k">From the product</span><span>Build configurations under one recipe, per-stage Flash and Verify adapters, the Hardware Verify run, and compatibility judged from the recorded Flash.</span></li>
+        <li><span class="k">Recipe</span><span><code>python-and-c-in-one-pico-project.rcpk</code>, revision 2, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-python-c">Read the Python-and-C recipe</a></p>
+</div></section>
+
+<!-- ===================== stabiliser ===================== -->
+<section class="example" id="stabiliser"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag warn">Control &middot; on an STM32 board</span>
+      <h2>Tuning a controller in rounds of a few minutes.</h2>
+      <p class="lead">A servo has to hold a sensor at a set angle. The control loop runs on the device. With the agent in the loop, six candidate settings were compared in one short round, and the device itself did the measuring.</p>
+      <figure class="screen diagram" style="margin-top:22px">
+        <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers." aria-label="Open the full diagram of the control loop">
+          <svg class="loop-mini" viewBox="0 0 420 172" role="img" aria-label="Simplified drawing of the control loop. The setpoint minus the measured angle goes into the controller with the gains Kp, Ki and Kd. The controller drives the SG90 servo. The turning of the body adds to the servo's angle. The BNO085 sensor measures the result and feeds it back.">
+            <defs><marker id="lm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <text class="s" x="2" y="46">setpoint</text>
+            <line class="l" x1="4" y1="58" x2="43" y2="58" marker-end="url(#lm-ah)"/>
+            <circle class="b" cx="54" cy="58" r="9"/>
+            <text class="s" x="62" y="82">&#8722;</text>
+            <line class="l" x1="63" y1="58" x2="84" y2="58" marker-end="url(#lm-ah)"/>
+            <rect class="b tune" x="86" y="34" width="110" height="48" rx="6"/>
+            <text class="t" x="141" y="54" text-anchor="middle">Controller</text>
+            <text class="g" x="141" y="71" text-anchor="middle">Kp &#183; Ki &#183; Kd</text>
+            <line class="l" x1="196" y1="58" x2="216" y2="58" marker-end="url(#lm-ah)"/>
+            <rect class="b" x="218" y="34" width="70" height="48" rx="6"/>
+            <text class="t" x="253" y="54" text-anchor="middle">Servo</text>
+            <text class="s" x="253" y="71" text-anchor="middle">SG90</text>
+            <line class="l" x1="288" y1="58" x2="311" y2="58" marker-end="url(#lm-ah)"/>
+            <circle class="b" cx="322" cy="58" r="9"/>
+            <text class="s" x="322" y="12" text-anchor="middle">the body turns</text>
+            <line class="l" x1="322" y1="18" x2="322" y2="47" marker-end="url(#lm-ah)"/>
+            <line class="l" x1="331" y1="58" x2="414" y2="58" marker-end="url(#lm-ah)"/>
+            <text class="s" x="374" y="48" text-anchor="middle">sensor angle</text>
+            <circle class="dot" cx="392" cy="58" r="2.6"/>
+            <path class="l" d="M392,58 V140 H284" marker-end="url(#lm-ah)"/>
+            <rect class="b" x="182" y="116" width="100" height="48" rx="6"/>
+            <text class="t" x="232" y="136" text-anchor="middle">Sensor</text>
+            <text class="s" x="232" y="153" text-anchor="middle">BNO085</text>
+            <path class="l" d="M182,140 H54 V69" marker-end="url(#lm-ah)"/>
+            <text class="s" x="118" y="132" text-anchor="middle">measured angle</text>
+          </svg>
+        </a>
+        <figcaption><b>What is being tuned.</b> The loop runs on the board. It turns the servo against the turning of the body, so the sensor keeps its angle. Kp, Ki and Kd are the three numbers of each setting compared here. A simplified drawing. <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></figcaption>
+      </figure>
+      <ul class="hi">
+        <li><b>2.5 min</b><span>for a round of six candidates, four test steps each</span></li>
+        <li><b>0.18 s</b><span>or less to settle with the chosen setting; the defaults needed 0.33 s or more</span></li>
+        <li><b>44</b><span>steps measured, and the numbers checked again from the recording</span></li>
+      </ul>
+      <p class="note warn" style="margin-top:22px">This one ran on an STM32 board. STM32 support is in work and is not part of the beta that can be downloaded today. <a href="claude-company-targets.html">More in Other targets</a></p>
+    </div>
+    <figure class="screen reveal" style="--d:.1s" data-step-explorer>
+      <div class="fig-title"><b>Recorded step responses</b><em>31 Oct 2026</em></div>
+      <div class="fig-pad">
+        <div class="seg" data-seg role="group" aria-label="Candidate setting, Kp / Ki / Kd"></div>
+        <div data-plot style="margin-top:12px"><p class="muted small">The plot of the recorded responses needs JavaScript.</p></div>
+      </div>
+      <p class="hoverline" data-hover></p>
+      <dl class="readout" data-readout></dl>
+      <figcaption><b>The sensor's angle after a +20&deg; step, for three candidate settings.</b> Pick one to compare. The dashed line is the target; the green band is the &plusmn;1&deg; goal. Measured data, not a drawing.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, the controller, all 44 steps, and the limits</summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>What made it work</h4>
+          <ul>
+            <li><b>Telemetry with the controller's internals.</b> One record every 10 ms carries setpoint, measurement, error, output and the P, I and D terms separately.</li>
+            <li><b>Every setting command answers with all settings,</b> so the panel shows what the device actually holds.</li>
+            <li><b>Step metrics measured on the device.</b> <code>step 10</code> opens a 3 s window; the controller reports rise, overshoot and settling in one line.</li>
+            <li><b>Identify recommends, it does not apply.</b> It measures the servo and proposes gains; the decision stays with the engineer.</li>
+          </ul>
+          <h4>What did not work</h4>
+          <ul>
+            <li>Raising Kp to speed the loop up. Speed came from Ki, and the dead time limits Ki.</li>
+            <li>Kd. It added noise, not damping.</li>
+            <li>Choosing from one round. The same setting gave 0&ndash;5 %, 0&ndash;13 % and 0&ndash;8 % overshoot in three rounds.</li>
+            <li>A disturbance feed-forward. It caused a 2&deg;, 3 Hz oscillation at rest and was not solved.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="screen" data-step-dots>
+            <div class="fig-pad"><div data-plot><p class="muted small">The plot needs JavaScript. The table below carries the same measurements.</p></div></div>
+            <p class="scr-cap"><b>All 44 steps.</b> One row per setting (Kp / Ki / Kd) and round. Left: time to stay within 1&deg;. Right: overshoot. The highlighted row is the Identify proposal.</p>
+          </div>
+          <div class="table-scroll" style="margin-top:14px">
+            <table class="data-table compact">
+              <thead><tr><th>Round</th><th>Kp / Ki / Kd</th><th class="num">Rise, s</th><th class="num">Overshoot, %</th><th class="num">Within 1&deg;, s</th></tr></thead>
+              <tbody data-step-table></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h4 style="margin-top:26px">The controller</h4>
+      <p>The whole control law, as it runs on the board on every sensor frame. <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></p>
+      <div class="split top" style="margin-top:14px">
+        <div>
+          <pre class="preview-text law" tabindex="0" aria-label="The control law">e   = wrap180(r &#8722; &#968;)
+e&#8242;  = e less the deadband &#177;band    <span class="c">continuous at its edge</span>
+u   = 1500 + dir&#183;(Kp&#183;e&#8242; + I + D)   <span class="c">&#181;s of servo pulse</span>
+I  += (Ki&#183;e&#8242; &#8722; ff&#183;&#969;/G)&#183;dt
+D   = &#8722;Kd&#183;d&#968;/dt, low-pass 30 ms
+u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a limit</span>
+&#968;&#770;  = &#968; + G&#183;(out &#8722; out(t&#8722;d))    <span class="c">with pred only</span></pre>
+          <p class="small" style="margin-top:10px"><code>r</code> is the setpoint, <code>&#968;</code> the measured angle, <code>u</code> the servo pulse, <code>out</code> the sum Kp&#183;e&#8242; + I + D, <code>&#969;</code> the estimated turning rate of the body, <code>G</code> and <code>d</code> the servo's gain and delay in the firmware's model.</p>
+          <h4>Why it is built this way</h4>
+          <ul>
+            <li><b>The SG90 holds a position by itself.</b> So the integral carries the angle that cancels the turning of the body, and P only speeds up the answer: P alone leaves 1/(1 + G&#183;Kp) of the error.</li>
+            <li><b>The servo's delay limits Ki.</b> The overshoot after a setpoint step is the integral gathered during that delay, not wind-up.</li>
+            <li><b>D acts on the measured angle, not on the error,</b> so a setpoint step gives no kick.</li>
+            <li><b>The feed-forward is optional.</b> On the bench of 27 Oct 2026 it cut the error while the body turned from 86 ms &#215; rate to 58 ms &#215; rate at <code>ff 0.5</code>. Its oscillation at rest is the unsolved item in the list above.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Setting</th><th>Firmware default</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Kp, Ki, Kd</td><td class="mono">6 / 100 / 0.2</td><td class="wrap">The gains, in &#181;s/&#176;, &#181;s/(&#176;&#183;s) and &#181;s&#183;s/&#176;. Set with <code>gains</code>.</td></tr>
+                <tr><td class="mono">band</td><td class="mono">0.5&#176;</td><td class="wrap">Error deadband. It absorbs the servo's backlash; at 0 the servo jittered at rest.</td></tr>
+                <tr><td class="mono">dir</td><td class="mono">&#8722;1</td><td class="wrap">Mounting sign. The sensor is upside down: a longer pulse lowers the angle.</td></tr>
+                <tr><td class="mono">G, d</td><td class="mono">0.0848 &#176;/&#181;s, 40 ms</td><td class="wrap">The servo model, measured on the bench of 9 Oct 2026.</td></tr>
+                <tr><td class="mono">ff</td><td class="mono">0.5</td><td class="wrap">Share of the body's turning rate fed into the integral.</td></tr>
+                <tr><td class="mono">pred</td><td class="mono">off</td><td class="wrap">Smith predictor for the servo's delay.</td></tr>
+                <tr><td class="mono">timeout</td><td class="mono">200 ms</td><td class="wrap">Without sensor frames for this long the output freezes and the board reports it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small" style="margin-top:10px">These are the firmware's defaults, not the result of the tuning: the rounds compared them with other gains, and the proposal from Identify was 3 / 130 / 0. In the Recipe's tuning log both compensations are off (<code>pred off ff 0.00</code>).</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>STM32F412G-DISCO, SG90 servo, BNO085 sensor, no RTOS; bench runs on 9 and 31 October 2026.</span></li>
+        <li><span class="k">Not checked</span><span>Mounting sign, servo gain, dead time and backlash belong to this servo. The packaged adapter needs a transport module that is not included and was not run in that form. The original recordings were lost before packaging; the data files were derived from them first.</span></li>
+        <li><span class="k">In the package</span><span>The controller firmware with its host test, the adapter and its declaration, an analysis script, and data files with the 44 steps and three traces.</span></li>
+        <li><span class="k">From the product</span><span>Device control with read-back of reported values, Variscope live plots and recording, and the helpers used to read a recording numerically. The controller, its telemetry and the Identify action belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>yaw-stabiliser-tuning.rcpk</code>, revision 1, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-stabiliser">Read the controller tuning recipe</a></p>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="cta night reveal">
+    <div>
+      <h2>Your turn.</h2>
+      <p>Four of these five were made on a Pico. The Pico Preview is where you start.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="claude-company-pico.html">Get the Pico Preview</a>
+      <a class="btn ghost" href="claude-company-recipes.html">All five Recipes</a>
+      <a class="btn ghost" href="claude-company-contact.html#feedback">Suggest an example</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span>
+      </a>
+      <p style="margin-top:12px;max-width:34ch">Tools for engineers who build real hardware with an AI agent at their side.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="claude-company-targets.html">Other targets (in work)</a></li>
+        <li><a href="claude-company-pico.html#download">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="claude-company-how.html">How it works</a></li>
+        <li><a href="claude-company-use-cases.html">Examples</a></li>
+        <li><a href="claude-company-recipes.html">Recipes</a></li>
+        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="claude-company-partners.html">For manufacturers</a></li>
+        <li><a href="claude-company-contact.html">Contact</a></li>
+        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Local preview draft. Not published.</span><span>Charts are drawn from recorded data. Panel screens are illustrations unless marked as screenshots.</span><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

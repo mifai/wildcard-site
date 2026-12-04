@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works - Embedded Workflow - Wildcard</title>
+<meta name="description" content="You operate, the agent prepares, the board decides who is right: how Embedded Workflow divides the work between an engineer, an AI agent and the hardware.">
+<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="claude-company-site.css">
+<script defer src="claude-company-config.js"></script>
+<script defer src="claude-company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="previewbar"><div class="wrap">
+  <b>Local preview draft</b>
+  <span>Not published. The download and contact pages say what is and is not available.</span>
+</div></div>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="claude-company-how.html" aria-current="page">How it works</a>
+    <div class="nav-group" data-nav-group>
+      <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-sub" id="nav-products">
+        <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="claude-company-targets.html"><span>Other targets</span><em>In work</em></a>
+      </div>
+    </div>
+    <a href="claude-company-use-cases.html">Examples</a>
+    <a href="claude-company-recipes.html">Recipes</a>
+    <a href="claude-company-partners.html">For manufacturers</a>
+    <a href="claude-company-contact.html">Contact</a>
+    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night"><div class="wrap">
+  <div style="max-width:820px">
+    <p class="eyebrow reveal">How it works</p>
+    <h1 class="reveal" style="--d:.05s">You operate. The agent prepares. <span class="grad">The board decides who is right.</span></h1>
+    <p class="lead reveal" style="--d:.12s">Embedded Workflow is one panel in VS Code with a local program behind it. You and your AI coding agent use the same panel, see the same results, and neither of you has to take the other's word for what happened on the hardware.</p>
+    <div class="btn-row reveal" style="--d:.18s">
+      <a class="btn primary" href="claude-company-pico.html">Get the beta</a>
+      <a class="btn ghost" href="#story">A session in five steps</a>
+    </div>
+  </div>
+  <figure class="screen shot pan reveal" style="--d:.2s;margin-top:44px">
+    <a href="claude-company-shot-panel.png" aria-label="Open the screenshot at full size"><img src="claude-company-shot-panel.png" width="1903" height="621" alt="Screenshot of the whole panel in its own window, in three columns. Left: Connections marked Ready and Workflow with the stage tiles Validate, Build, Flash and Verify. Middle: Variscope in Live mode showing a step response of three signals. Right: Device control with sliders for Kp, Ki, Kd, plant time constant and output limit."></a>
+    <figcaption><b>A screenshot of the whole panel in its own window.</b> Left: Connections and Workflow. Middle: Variscope with a live step response. Right: Device control with the settings of the selected adapter, here a simulated PID controller that comes as an example. Click to open at full size.</figcaption>
+  </figure>
+</div></section>
+
+<section class="section" id="roles"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow">Who does what</p>
+    <h2>Three participants, one shared record.</h2>
+  </div>
+  <div class="grid c3">
+    <div class="card you reveal">
+      <span class="tag you">You</span>
+      <h3>Select and run</h3>
+      <p>Pick a prepared configuration, assign your devices, run Build, Flash or Hardware Verify, operate the device, record and replay. Anything already prepared you can run yourself, with no agent involved.</p>
+    </div>
+    <div class="card agent reveal" style="--d:.1s">
+      <span class="tag agent">Project agent</span>
+      <h3>Prepare and explain</h3>
+      <p>Your AI coding agent, working in the project folder. It prepares what is missing, explains a failed stage from the saved run, and carries out an action you asked for once you allow it.</p>
+    </div>
+    <div class="card board reveal" style="--d:.2s">
+      <span class="tag board">The board and the panel</span>
+      <h3>Answer and remember</h3>
+      <p>The device does the work and reports back. The panel shows the actual result of every stage and keeps the history and the recordings. The agent's account never replaces it.</p>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:26px">
+    <h3 style="margin-top:0">Handing work to the agent takes one click and one paste</h3>
+    <p style="max-width:78ch">Where the panel offers <b>Copy agent prompt</b>, it has already written the request. Paste it into your agent's chat, read it, send it. You can also just ask in your own words, for example &ldquo;What does this Flash error mean?&rdquo;</p>
+  </div>
+</div></section>
+
+<section class="story night" id="story"><div class="wrap">
+  <div class="section-head reveal" style="padding-top:clamp(64px,9vw,112px);margin-bottom:0">
+    <p class="eyebrow">How a session goes</p>
+    <h2>From a plugged-in board to a shared result, in five steps.</h2>
+  </div>
+
+  <div class="story-step watch">
+    <div class="story-text">
+      <p class="story-num">01</p>
+      <h3>Plug in the board</h3>
+      <p>Tell the project which device does what: the one you program, the port you test through, the link you measure on. From then on no step has to guess, and if a saved device is missing the panel tells you which.</p>
+    </div>
+    <div class="story-art">
+      <figure class="screen shot">
+        <a href="claude-company-shot-connections.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-connections.png" width="688" height="671" alt="Screenshot of the Connections section. Four project roles each list their device: a USB CDC link for recording, a CMSIS-DAP debug probe marked Not currently detected, a Pico USB application for flashing, and a USB serial device on COM13 for the starter check."></a>
+        <figcaption><b>A screenshot of Connections.</b> Each role of the project names its device: recording, debugging, flashing, the starter check. One saved device, a debug probe, is not plugged in, and the panel says so. Click to open at full size.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="story-step watch">
+    <div class="story-text">
+      <p class="story-num">02</p>
+      <h3>Build, flash, check. One Run.</h3>
+      <p>Hardware Verify checks the project, builds the firmware, programs the board and runs the prepared test on it. Each stage reports its own result, so a pass means the board passed, not just the compiler.</p>
+    </div>
+    <div class="story-art">
+      <figure class="screen shot">
+        <a href="claude-company-shot-verify.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
+        <figcaption><b>A screenshot of the panel</b> after Hardware Verify. Click it to open at full size.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="story-step watch">
+    <div class="story-text">
+      <p class="story-num">03</p>
+      <h3>Watch the firmware live</h3>
+      <p>Variscope plots what your device sends while it runs: sensor values, states, events. Press Record and the moment is kept.</p>
+    </div>
+    <div class="story-art">
+      <figure class="screen shot">
+        <a href="claude-company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
+        <figcaption><b>A screenshot of Variscope, live.</b> The board's own sensors while it was being moved by hand, during a recording. Click to open at full size.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="story-step watch">
+    <div class="story-text">
+      <p class="story-num">04</p>
+      <h3>Ask for the view you are missing</h3>
+      <p>Need something the panel does not show yet? Say it. The agent prepares what it takes, in the firmware and as an adapter for your project, and the new view appears in the same panel. The screenshot here shows such a view: a recording from one of our examples.</p>
+    </div>
+    <div class="story-art">
+      <div class="screen">
+        <div class="scr-bar"><i></i><i></i><i></i><b>You and the agent</b><em>same project</em></div>
+        <div class="scr-body">
+          <div class="bubble you" style="--i:0"><small>You</small>Show me which task runs on each core.</div>
+          <div class="bubble agent" style="--i:1"><small>Project agent</small>Trace prepared. Press Record for a two-second capture.</div>
+        </div>
+        <div class="after-chat shot" style="--i:2">
+          <a href="claude-company-shot-idle-swap.png" data-zoom="A screenshot of the panel: which task runs on each core, in a recording from one of our examples." aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of a recording of FreeRTOS task switches. Grey bars alternate between two neighbouring rows in each core's group. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0."></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-step watch" style="padding-bottom:clamp(64px,9vw,112px)">
+    <div class="story-text">
+      <p class="story-num">05</p>
+      <h3>Keep it. Replay it. Pass it on.</h3>
+      <p>A recording opens again later, without the board, and you can measure on it: the time between any two points is two double-clicks away. A Recipe packs how you got the result, so the next person, or the next agent, starts from where you finished.</p>
+    </div>
+    <div class="story-art">
+      <figure class="screen shot">
+        <a href="claude-company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs, for example opc 2036."></a>
+        <figcaption><b>A screenshot of Replay.</b> The saved two-second recording from step 4, opened from the library. The two dashed marks are a caliper: double-click two points and Replay shows the time between them, 201.7 ms here. Click to open at full size.</figcaption>
+      </figure>
+      <p class="fine" style="margin-top:14px">Steps 1, 2, 3 and 5 show screenshots of the panel. In step 4 the conversation is an illustration, and the picture under it is a screenshot of the panel.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section alt" id="difference"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow">Compared with a conventional workflow</p>
+    <h2>The same tools underneath. A different division of labour.</h2>
+    <p class="lead">Conventional embedded tooling is already heavily automated: build systems, continuous integration, scripted test rigs, debugger scripting. Embedded Workflow replaces none of it and drives the same compilers, probes and flash tools.</p>
+  </div>
+  <div class="compare reveal">
+    <div class="compare-row head"><div>Question</div><div>Conventional workflow</div><div>With Embedded Workflow</div></div>
+    <div class="compare-row">
+      <h3>Who writes the project-specific tooling?</h3>
+      <p><span class="k">Conventional</span>You write and maintain the decoder, the plot and the test script, or bend a general tool until it fits.</p>
+      <p><span class="k">With Embedded Workflow</span>The agent prepares them as adapters in a fixed frame. You read what an adapter declares, then select it.</p>
+    </div>
+    <div class="compare-row">
+      <h3>Who can act on the board?</h3>
+      <p><span class="k">Conventional</span>You, by hand or through the scripts and pipelines you set up.</p>
+      <p><span class="k">With Embedded Workflow</span>You, or the agent once you switch on <b>Assistant enabled</b>. A hardware action it requests waits for your approval.</p>
+    </div>
+    <div class="compare-row">
+      <h3>Where does the evidence end up?</h3>
+      <p><span class="k">Conventional</span>Console output, log files and screenshots, wherever each tool leaves them.</p>
+      <p><span class="k">With Embedded Workflow</span>Stage results, the last build beside the last flash, and recordings that reopen with the board unplugged.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="authority"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <p class="eyebrow">Authority</p>
+      <h2 style="margin-bottom:20px">The agent asks. You answer.</h2>
+      <p class="lead" style="margin-bottom:20px">When the agent wants to touch hardware, an approval card shows exactly what it is about to do. You choose how far the permission goes.</p>
+      <ul class="muted">
+        <li><b>Approve once</b> permits exactly the action shown.</li>
+        <li><b>Approve until Disconnect</b> covers this adapter's hardware controls and terminal until you disconnect, revoke the access or return to User only.</li>
+        <li><b>Cancel</b> declines.</li>
+      </ul>
+      <p class="note" style="margin-top:18px">Approval does not execute the action. It permits it, and what then happens on the device is shown in the panel. You can switch back to <b>User only</b> at any time.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-approval.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-approval.png" width="693" height="789" alt="Screenshot of the panel with an approval card titled Assistant requests hardware control. It asks to allow the Assistant to invoke Buzzer threshold with value 30 cm once, explains what Approve once and Approve until Disconnect permit, and offers three buttons: Approve once, Approve until Disconnect and Cancel."></a>
+      <figcaption><b>A screenshot of the approval card.</b> The agent asked to change one hardware setting of a distance-sensor adapter, a buzzer threshold, to 30 cm. Nothing happens until one of the three buttons is pressed. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="section alt" id="adapters"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow">The trick behind it</p>
+    <h2>A fixed panel, and adapters that belong to your project.</h2>
+    <p class="lead">Everything specific to your board and firmware lives in small adapters inside the project. The panel stays the same. That is why an agent can add support for a new protocol or sensor without touching the tool, and why the idea is not tied to one board.</p>
+  </div>
+  <div class="grid c3">
+    <div class="card reveal"><h3 style="margin-top:0">How it builds and flashes</h3><p>The build method, the way to program the board, the test that proves it works.</p></div>
+    <div class="card reveal" style="--d:.1s"><h3 style="margin-top:0">How you talk to it</h3><p>The settings, commands and terminal of the running device, with the values it really holds.</p></div>
+    <div class="card reveal" style="--d:.2s"><h3 style="margin-top:0">How you look at it</h3><p>Signals, events, a task timeline, a 3D model. Whatever your data can show.</p></div>
+  </div>
+
+  <details class="more reveal">
+    <summary>Stage by stage, in more detail <small>for those who want the full picture</small></summary>
+    <div class="inner">
+      <h4>Create a project, or bring one in</h4>
+      <p>Open an empty folder and the project card offers boards and applications, with the tools it proposes to use. An existing firmware project can be migrated into a new, empty folder; the source is preserved. If the built-in route does not cover your project, the agent assesses the folder and helps finish the preparation.</p>
+      <h4>Build, Flash and Verify</h4>
+      <p><b>Build</b> compiles the selected configuration. <b>Build &amp; Flash</b> also programs the board. <b>Hardware Verify</b> builds, flashes and runs the selected hardware check. Afterwards the panel keeps the last build (variant, method, commands, compiler flags, memory per region) beside the last flash, so you can tell which firmware is really on the board.</p>
+      <h4>Connections</h4>
+      <p>One board can supply several interfaces. Connections assigns each to a role, shows whether the saved device is present, and explains why a detected device cannot serve a task.</p>
+      <h4>Device control</h4>
+      <p>The selected adapter determines which fields, buttons and terminal appear. <b>Reported</b> beside a setting is the value the device returned; <b>Unapplied</b> stays until a matching report confirms a change.</p>
+      <h4>Record and Replay</h4>
+      <p>Variscope shows waveforms, meters, events and states, and where the data provides them a spatial model, images or scenes. In Replay you can zoom, measure between two cursors, open a spectrum or plot one channel against another. Recordings can be renamed, archived, exported and imported.</p>
+      <h4>Share</h4>
+      <p>A Recipe packs the explanation and the supporting material you select, optionally with a recording. You decide where and how to share the file. Nothing is uploaded for you.</p>
+    </div>
+  </details>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="cta night reveal">
+    <div>
+      <h2>See it on your own desk.</h2>
+      <p>Available now: a beta for the Raspberry Pi Pico. STM32 is in work.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="claude-company-pico.html">Get the beta</a>
+      <a class="btn ghost" href="claude-company-use-cases.html">See the examples</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span>
+      </a>
+      <p style="margin-top:12px;max-width:34ch">Tools for engineers who build real hardware with an AI agent at their side.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="claude-company-targets.html">Other targets (in work)</a></li>
+        <li><a href="claude-company-pico.html#download">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="claude-company-how.html">How it works</a></li>
+        <li><a href="claude-company-use-cases.html">Examples</a></li>
+        <li><a href="claude-company-recipes.html">Recipes</a></li>
+        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="claude-company-partners.html">For manufacturers</a></li>
+        <li><a href="claude-company-contact.html">Contact</a></li>
+        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Local preview draft. Not published.</span><span>Charts are drawn from recorded data. Panel screens are illustrations unless marked as screenshots.</span><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

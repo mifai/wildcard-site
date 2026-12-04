@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildcard - you, an AI agent and your board, one team</title>
+<meta name="description" content="Embedded Workflow lets your AI coding agent build, flash, test, measure and tune real hardware while you stay in charge. A beta for the Raspberry Pi Pico is available; STM32 is in work.">
+<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="claude-company-site.css">
+<script defer src="claude-company-config.js"></script>
+<script defer src="claude-company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="previewbar"><div class="wrap">
+  <b>Local preview draft</b>
+  <span>Not published. The download and contact pages say what is and is not available.</span>
+</div></div>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="claude-company-how.html">How it works</a>
+    <div class="nav-group" data-nav-group>
+      <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-sub" id="nav-products">
+        <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="claude-company-targets.html"><span>Other targets</span><em>In work</em></a>
+      </div>
+    </div>
+    <a href="claude-company-use-cases.html">Examples</a>
+    <a href="claude-company-recipes.html">Recipes</a>
+    <a href="claude-company-partners.html">For manufacturers</a>
+    <a href="claude-company-contact.html">Contact</a>
+    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero home night"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow reveal"><span data-company>Wildcard</span> &middot; engineering software</p>
+    <h1 class="reveal" style="--d:.05s">Work with your AI agent on <span class="grad">real hardware.</span></h1>
+    <p class="lead reveal" style="--d:.12s">Not one more tool where AI helps you write code. Build, flash, measure and tune together on the real board. What you set up stays in your project, yours to use with the agent or without it.</p>
+    <div class="btn-row reveal" style="--d:.18s">
+      <a class="btn primary" href="claude-company-how.html">How it works</a>
+      <a class="btn ghost" href="#result">See one result</a>
+    </div>
+    <p class="avail"><span class="pill-dot"></span><span>Available now: <a href="claude-company-pico.html">a beta for the Raspberry Pi Pico</a>. <a href="claude-company-targets.html">STM32 is in work</a>.</span></p>
+    <div class="triad-row" role="img" aria-label="You, the project agent and the board work together: you decide, the agent prepares, the board answers.">
+      <span class="tr you"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="disc" cx="24" cy="24" r="21"/><circle class="glyph" cx="24" cy="19" r="5"/><path class="glyph" d="M14 34q10-12 20 0"/></svg><b>You</b>decide</span>
+      <span class="tr agent"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="disc" cx="24" cy="24" r="21"/><path class="glyph" d="M24 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg><b>The agent</b>prepares</span>
+      <span class="tr board"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="pcb" x="5" y="11" width="38" height="26" rx="5"/><rect class="chip" x="18" y="18" width="12" height="12" rx="2"/></svg><b>The board</b>answers</span>
+    </div>
+  </div>
+
+  <div class="triad reveal" style="--d:.2s" role="img" aria-label="Symbol: you, the project agent and the board, each connected to one shared panel in the middle.">
+    <svg viewBox="0 0 520 470" aria-hidden="true">
+      <defs><clipPath id="panel-clip"><rect x="172" y="198" width="176" height="86"/></clipPath></defs>
+      <path class="orbit" d="M150 96 Q260 44 370 96"/>
+      <path class="orbit" d="M442 162 Q474 300 340 372"/>
+      <path class="orbit" d="M180 372 Q46 300 78 162"/>
+      <path class="link c-you" d="M140 152 L190 182"/>
+      <path class="flow c-you" d="M140 152 L190 182"/>
+      <path class="link c-agent" d="M380 152 L330 182"/>
+      <path class="flow c-agent" d="M380 152 L330 182"/>
+      <path class="link c-board" d="M260 292 L260 330"/>
+      <path class="flow c-board" d="M252 292 L252 330"/>
+      <path class="flow back c-board" d="M268 292 L268 330"/>
+
+      <rect class="panel" x="165" y="170" width="190" height="122" rx="14"/>
+      <rect class="panel-bar" x="166" y="171" width="188" height="22" rx="12"/>
+      <circle cx="181" cy="182" r="3" fill="#ff7a1a"/><circle cx="193" cy="182" r="3" fill="#12b5d6"/><circle cx="205" cy="182" r="3" fill="#7ccf1c"/>
+      <g clip-path="url(#panel-clip)">
+        <path class="wave c-you" d="M112 228 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+        <path class="wave slow c-agent" d="M112 268 h30 v-16 h30 v16 h30 v-16 h30 v16 h30 v-16 h30 v16 h30 v-16 h30 v16 h30 v-16 h30 v16"/>
+      </g>
+
+      <circle class="halo" cx="105" cy="120" r="58" fill="#ff7a1a"/>
+      <circle class="disc c-you" cx="105" cy="120" r="46"/>
+      <circle class="glyph c-you" cx="105" cy="108" r="11"/>
+      <path class="glyph c-you" d="M82 142 q23 -28 46 0"/>
+
+      <circle class="halo b" cx="415" cy="120" r="58" fill="#12b5d6"/>
+      <circle class="disc c-agent" cx="415" cy="120" r="46"/>
+      <path class="glyph c-agent" d="M415 96 L421 114 L439 120 L421 126 L415 144 L409 126 L391 120 L409 114 Z"/>
+      <path class="glyph c-agent" d="M436 96 v10 M431 101 h10"/>
+
+      <rect class="halo c" x="172" y="320" width="176" height="104" rx="20" fill="#7ccf1c"/>
+      <rect class="pcb" x="185" y="330" width="150" height="84" rx="12"/>
+      <g class="pin">
+        <rect x="199" y="335" width="8" height="6" rx="1"/><rect x="215" y="335" width="8" height="6" rx="1"/><rect x="231" y="335" width="8" height="6" rx="1"/><rect x="247" y="335" width="8" height="6" rx="1"/><rect x="263" y="335" width="8" height="6" rx="1"/><rect x="279" y="335" width="8" height="6" rx="1"/><rect x="295" y="335" width="8" height="6" rx="1"/><rect x="311" y="335" width="8" height="6" rx="1"/>
+        <rect x="199" y="403" width="8" height="6" rx="1"/><rect x="215" y="403" width="8" height="6" rx="1"/><rect x="231" y="403" width="8" height="6" rx="1"/><rect x="247" y="403" width="8" height="6" rx="1"/><rect x="263" y="403" width="8" height="6" rx="1"/><rect x="279" y="403" width="8" height="6" rx="1"/><rect x="295" y="403" width="8" height="6" rx="1"/><rect x="311" y="403" width="8" height="6" rx="1"/>
+      </g>
+      <rect class="chip" x="238" y="354" width="44" height="36" rx="4"/>
+      <circle class="led" cx="313" cy="358" r="4.5" fill="#ff3d77"/>
+    </svg>
+    <span class="triad-label you" style="left:20.2%;top:1%"><b>You</b>decide</span>
+    <span class="triad-label agent" style="left:79.8%;top:1%"><b>The agent</b>prepares</span>
+    <span class="triad-label board" style="left:50%;top:90%"><b>The board</b>answers</span>
+  </div>
+</div></section>
+
+<section class="section alt" id="loop"><div class="wrap">
+  <div class="section-head center reveal">
+    <p class="eyebrow">What makes it different</p>
+    <h2>The loop a coding assistant leaves open.</h2>
+    <p class="lead">A coding assistant stops at the code. Our tools close the loop between a change an agent makes and what the hardware then really does, and you approve whatever touches the board.</p>
+  </div>
+  <div class="loop reveal watch" role="img" aria-label="You ask to start. Then a closed loop of eight steps: change, build, flash, verify on the board, try it yourself, record, analyse and tune, and an optional discussion with the agent. The next round begins at change again.">
+    <div class="loop-node entry"><span class="tag you">Start</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle class="a-dot a-d1" cx="8.5" cy="10.5" r="1.1"/><circle class="a-dot a-d2" cx="12" cy="10.5" r="1.1"/><circle class="a-dot a-d3" cx="15.5" cy="10.5" r="1.1"/></svg></span><b>Ask</b><small>in plain words</small></div>
+    <div class="loop-node" style="--i:0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-left" d="M8 7l-5 5 5 5"/><path class="a-right" d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg></span><b>Change</b><small>the agent edits code and setup</small></div>
+    <div class="loop-node" style="--i:1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-draw" pathLength="1" d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path class="a-draw a-late" pathLength="1" d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>Build</b><small>with your own toolchain</small></div>
+    <div class="loop-node" style="--i:2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-drop" d="M12 3v11M8 10l4 4 4-4"/><path d="M5 20h14"/></svg></span><b>Flash</b><small>onto the real board</small></div>
+    <div class="loop-node key" style="--i:3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-pulse" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path class="a-draw a-tick" pathLength="1" d="M9 12l2 2 4-4"/></svg></span><b>Verify</b><small>an automatic check on the board</small></div>
+    <div class="loop-node" style="--i:4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-tap" d="M9 11V5a2 2 0 0 1 4 0v5M13 10V8a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l1 1"/></svg></span><b>Try</b><small>operate it yourself, watch it live</small></div>
+    <div class="loop-node" style="--i:5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/><path class="a-draw a-line1" pathLength="1" d="M10 12h5"/><path class="a-draw a-line2" pathLength="1" d="M10 16h5"/></svg></span><b>Record</b><small>results stay with the project</small></div>
+    <div class="loop-node" style="--i:6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle class="a-knob a-k1" cx="14" cy="6" r="2.3"/><circle class="a-knob a-k2" cx="8" cy="12" r="2.3"/><circle class="a-knob a-k3" cx="16" cy="18" r="2.3"/></svg></span><b>Analyse &amp; tune</b><small>compare recordings, adjust settings on the running device</small></div>
+    <div class="loop-node optional" style="--i:7"><span class="tag">Optional</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-pop1" d="M3 4h11v8H8l-5 4z"/><path class="a-pop2" d="M17 8h4v11l-4-3h-6v-1"/></svg></span><b>Discuss</b><small>you and the agent agree on the next round</small></div>
+    <p class="loop-note">You ask to start. After that the result guides each round, and you step in when you want to.</p>
+  </div>
+  <p class="center" style="margin-top:28px"><a class="btn ghost" href="claude-company-how.html">How it works, step by step</a></p>
+</div></section>
+
+<section class="section night" id="result"><div class="wrap">
+  <div class="split top">
+    <div class="reveal">
+      <p class="eyebrow">One result</p>
+      <h2 style="margin-bottom:20px">How can a core switch tasks roughly a thousand times a second and still be 98&nbsp;% idle?</h2>
+      <p class="lead">A dual-core board was running a network server on FreeRTOS SMP. A two-second recording of every task switch on both cores gave the answer: the two idle tasks were trading cores, once each time the server woke up.</p>
+      <p class="muted" style="margin-top:16px">Nothing else had made it visible. The firmware recorded each task switch. A project adapter brought the trace into the existing panel.</p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn primary" href="claude-company-use-cases.html#rtos">Open the example</a>
+        <a class="btn ghost" href="claude-company-use-cases.html">All five examples</a>
+      </div>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="claude-company-shot-idle-swap.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of the recording, from 821.9 ms to 832.0 ms. Grey bars alternate between two neighbouring rows in each core's group, and short pink marks repeat about once a millisecond. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0. Two dashed marks span one longer pink bar and read 1.7 ms."></a>
+      <figcaption><b>A screenshot of the panel: ten milliseconds of that recording in Replay.</b> The grey bars are the two idle tasks, changing rows each time the server task <code>opc</code>, in pink, wakes. At the cursor the panel names them: IDLE1 on core 0, IDLE0 on core 1. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="section" id="proof"><div class="wrap">
+  <div class="section-head center reveal">
+    <p class="eyebrow">Measured, not promised</p>
+    <h2>Worked through on real boards.</h2>
+  </div>
+  <div class="numbers reveal">
+    <div><div class="n grad" data-count="5">5</div><p>worked examples, each shared with its code, its evidence and its limits</p></div>
+    <div><div class="n grad" data-count="6608">6,608</div><p>task switches caught on two cores in one two-second recording, with no debug probe</p></div>
+    <div><div class="n grad" data-count="44">44</div><p>measured step responses in one controller-tuning session with the agent in the loop</p></div>
+  </div>
+  <div class="grid c3" style="margin-top:28px">
+    <a class="ex-card reveal" href="claude-company-use-cases.html#wireshark">
+      <div class="ex-thumb"><img loading="lazy" src="claude-company-shot-3d.png" width="784" height="776" style="object-position:50% 68%" alt="Screenshot detail: the sensor board's 3D model with its gauges in the panel."></div>
+      <div class="body"><span class="tag">Networking</span><h3>A network packet moves a 3D model</h3><p>Turn the board by hand and its model turns on screen, fed from captured network traffic.</p><span class="go">Read the example &rarr;</span></div>
+    </a>
+    <a class="ex-card reveal" style="--d:.1s" href="claude-company-use-cases.html#mqtt">
+      <div class="ex-thumb"><img loading="lazy" src="claude-company-shot-live.png" width="798" height="781" style="object-position:50% 62%" alt="Screenshot detail: live sensor traces in Variscope."></div>
+      <div class="body"><span class="tag">Sensors</span><h3>Sensor readings over Wi&#8209;Fi, as graphs</h3><p>Motion, humidity, pressure and temperature from a board on Wi&#8209;Fi, plotted live and kept for replay.</p><span class="go">Read the example &rarr;</span></div>
+    </a>
+    <a class="ex-card reveal" style="--d:.2s" href="claude-company-use-cases.html#stabiliser">
+      <div class="ex-thumb"><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 120 H90 V40 H320" fill="none" stroke="#94a1ba" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M0 120 H92 C104 120 104 30 122 30 S136 46 150 42 S170 40 320 40" fill="none" stroke="#ff7a1a" stroke-width="3"/></svg></div>
+      <div class="body"><span class="tag">Control</span><h3>Tuning a controller in minutes</h3><p>Six candidate settings compared in about 2.5 minutes, measured by the device itself.</p><span class="go">Read the example &rarr;</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="cta night reveal">
+    <div>
+      <h2>Ready to put an agent on your bench?</h2>
+      <p>All it takes is an empty folder and a board.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="claude-company-pico.html">Get the beta</a>
+      <a class="btn ghost" href="claude-company-targets.html">Other targets</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span>
+      </a>
+      <p style="margin-top:12px;max-width:34ch">Tools for engineers who build real hardware with an AI agent at their side.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="claude-company-targets.html">Other targets (in work)</a></li>
+        <li><a href="claude-company-pico.html#download">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="claude-company-how.html">How it works</a></li>
+        <li><a href="claude-company-use-cases.html">Examples</a></li>
+        <li><a href="claude-company-recipes.html">Recipes</a></li>
+        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="claude-company-partners.html">For manufacturers</a></li>
+        <li><a href="claude-company-contact.html">Contact</a></li>
+        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Local preview draft. Not published.</span><span>Charts are drawn from recorded data. Panel screens are illustrations unless marked as screenshots.</span><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>
