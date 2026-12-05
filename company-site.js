@@ -5,8 +5,8 @@
   var DEFAULT_COMPANY = "Wildcard";
   var DATA = window.CLAUDE_COMPANY_DATA || null;
   var SVGNS = "http://www.w3.org/2000/svg";
-  var THEME_KEY = "claude-company-theme";
-  var DRAFT_KEY = "claude-company-feedback-draft";
+  var THEME_KEY = "company-theme";
+  var DRAFT_KEY = "company-feedback-draft";
   var DEG = String.fromCharCode(176);
   var MIDDOT = String.fromCharCode(183);
   var NDASH = String.fromCharCode(8211);
@@ -56,13 +56,13 @@
         document.documentElement.setAttribute("data-theme", next);
         storeSet(THEME_KEY, next);
         label();
-        fire("claude-company-theme");
+        fire("company-theme");
       });
     }
     label();
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      var h = function () { label(); fire("claude-company-theme"); };
+      var h = function () { label(); fire("company-theme"); };
       if (mq.addEventListener) { mq.addEventListener("change", h); } else if (mq.addListener) { mq.addListener(h); }
     }
   }
@@ -185,7 +185,7 @@
       if (c.contactEmail) { a.setAttribute("href", "mailto:" + c.contactEmail); a.textContent = c.contactEmail; }
       else { a.removeAttribute("href"); a.textContent = ""; }
     });
-    fire("claude-company-config");
+    fire("company-config");
     return c;
   }
 
@@ -494,7 +494,7 @@
       });
     });
 
-    document.addEventListener("claude-company-config", function () { lamp(lampDraft ? lampDraft.classList.contains("on") : false); refreshPreview(); });
+    document.addEventListener("company-config", function () { lamp(lampDraft ? lampDraft.classList.contains("on") : false); refreshPreview(); });
     restore();
     form.setAttribute("data-ready", "1");
   }

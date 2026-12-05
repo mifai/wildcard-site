@@ -5,34 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Examples - Embedded Workflow - Wildcard</title>
 <meta name="description" content="Five worked examples on real boards: a FreeRTOS task timeline, a network packet moving a 3D model, sensors over Wi-Fi, MicroPython beside C, and controller tuning.">
-<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
-<link rel="stylesheet" href="claude-company-site.css">
-<script defer src="claude-company-config.js"></script>
-<script defer src="claude-company-data.js"></script>
-<script defer src="claude-company-site.js"></script>
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-data.js"></script>
+<script defer src="company-site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header night"><div class="wrap">
-  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+  <a class="brand" href="company-preview.html" aria-label="Home">
     <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
     <span data-company>Wildcard</span>
   </a>
   <nav class="nav" id="site-nav" aria-label="Main">
-    <a href="claude-company-how.html">How it works</a>
+    <a href="company-how.html">How it works</a>
     <div class="nav-group" data-nav-group>
       <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub" id="nav-products">
-        <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
-        <a href="claude-company-targets.html"><span>Other targets</span></a>
+        <a href="company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="company-targets.html"><span>Other targets</span></a>
       </div>
     </div>
-    <a href="claude-company-use-cases.html" aria-current="page">Examples</a>
-    <a href="claude-company-recipes.html">Recipes</a>
-    <a href="claude-company-partners.html">For manufacturers</a>
-    <a href="claude-company-contact.html">Contact</a>
-    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+    <a href="company-use-cases.html" aria-current="page">Examples</a>
+    <a href="company-recipes.html">Recipes</a>
+    <a href="company-partners.html">For manufacturers</a>
+    <a href="company-contact.html">Contact</a>
+    <a class="nav-cta" href="company-pico.html#download">Download</a>
   </nav>
   <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
@@ -47,7 +47,7 @@
 <section class="hero sub night"><div class="wrap">
   <p class="eyebrow reveal">Examples</p>
   <h1 class="reveal" style="--d:.05s;max-width:16ch">Real boards. <span class="grad">Real recordings.</span></h1>
-  <p class="lead reveal" style="--d:.12s">Five examples, just a taste of what you can build with Embedded Workflow and an agent in the loop. Each is shared as a <a href="claude-company-recipes.html">Recipe</a> with its code, its measurements and an honest list of what was not checked. They come from our own development projects, not from customers.</p>
+  <p class="lead reveal" style="--d:.12s">Five examples, just a taste of what you can build with Embedded Workflow and an agent in the loop. Each is shared as a <a href="company-recipes.html">Recipe</a> with its code, its measurements and an honest list of what was not checked. They come from our own development projects, not from customers.</p>
   <div class="btn-row reveal" style="--d:.18s;margin-top:28px">
     <a class="btn ghost small" href="#rtos">Task timeline</a>
     <a class="btn ghost small" href="#wireshark">Packet to 3D</a>
@@ -72,18 +72,18 @@
       <p class="note" style="margin-top:22px">What it revealed: the two idle tasks swap cores every millisecond, each time the network server wakes up. It was not visible any other way; the timeline simply showed it.</p>
     </div>
     <figure class="screen shot reveal" style="--d:.1s">
-      <a href="claude-company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs: Tmr Svc 160, async_context_t 122, tcpip_thread 135, opc 2036, wifi 6, console 20, IDLE0 2066, IDLE1 2061."></a>
+      <a href="company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs: Tmr Svc 160, async_context_t 122, tcpip_thread 135, opc 2036, wifi 6, console 20, IDLE0 2066, IDLE1 2061."></a>
       <figcaption><b>A screenshot of the panel: the whole two-second recording in Replay.</b> One row per task. Under the plot each task carries its number of runs: the server task <code>opc</code> 2036, the idle tasks 2066 and 2061. The two dashed marks are a caliper, 201.7 ms here. Click to open at full size.</figcaption>
     </figure>
   </div>
 
   <div class="grid c2 reveal" style="margin-top:40px;align-items:start">
     <figure class="screen shot">
-      <a href="claude-company-shot-idle-swap.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of the recording, from 821.9 ms to 832.0 ms. Grey bars alternate between two neighbouring rows in each core's group, and short pink marks repeat about once a millisecond. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0. Two dashed marks span one longer pink bar and read 1.7 ms."></a>
+      <a href="company-shot-idle-swap.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of the recording, from 821.9 ms to 832.0 ms. Grey bars alternate between two neighbouring rows in each core's group, and short pink marks repeat about once a millisecond. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0. Two dashed marks span one longer pink bar and read 1.7 ms."></a>
       <figcaption><b>The same recording at about ten milliseconds.</b> The grey bars are the two idle tasks. They change rows each time the server task <code>opc</code>, in pink, wakes. At the cursor the panel names them: IDLE1 on core 0 and IDLE0 on core 1. The caliper spans one longer run of <code>opc</code>, 1.7 ms. A screenshot. Click to open at full size.</figcaption>
     </figure>
     <figure class="screen shot">
-      <a href="claude-company-shot-zoom.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-zoom.png" width="923" height="643" alt="Screenshot of Variscope in Replay, zoomed to about one millisecond of the same recording. A caliper spans one short run and reads 88 microseconds. At the cursor, labels name the running task on each core: Tmr Svc on core 0 and async_context_t on core 1."></a>
+      <a href="company-shot-zoom.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-zoom.png" width="923" height="643" alt="Screenshot of Variscope in Replay, zoomed to about one millisecond of the same recording. A caliper spans one short run and reads 88 microseconds. At the cursor, labels name the running task on each core: Tmr Svc on core 0 and async_context_t on core 1."></a>
       <figcaption><b>And at about one millisecond.</b> The caliper spans a single run of the server task <code>opc</code> on core 0: 88 &micro;s. At the cursor the panel names the task on each core, Tmr Svc on core 0 and async_context_t on core 1. A screenshot. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -126,7 +126,7 @@
       </ul>
     </div>
   </details>
-  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-rtos">Read the FreeRTOS trace recipe</a></p>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-rtos">Read the FreeRTOS trace recipe</a></p>
 </div></section>
 
 <!-- ===================== wireshark ===================== -->
@@ -144,7 +144,7 @@
       <p class="note" style="margin-top:22px">The reusable trick: change where the data comes from, keep the decoder and the view. Only one part of one adapter was swapped.</p>
     </div>
     <figure class="screen shot reveal" style="--d:.1s">
-      <a href="claude-company-shot-3d.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-3d.png" width="784" height="776" alt="Screenshot of Variscope in Live mode. A 3D model of the sensor board with three gauges for temperature, humidity and pressure; below it the readings 25.55 C, 56.33 %RH and 1012.5 hPa."></a>
+      <a href="company-shot-3d.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-3d.png" width="784" height="776" alt="Screenshot of Variscope in Live mode. A 3D model of the sensor board with three gauges for temperature, humidity and pressure; below it the readings 25.55 C, 56.33 %RH and 1012.5 hPa."></a>
       <figcaption><b>A screenshot of the panel: the board's 3D model and its gauges, live.</b> Here the view is fed by the project's MQTT adapter. The Recipe feeds the same decoder and the same view from captured network traffic. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -173,7 +173,7 @@
       </ul>
     </div>
   </details>
-  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-wireshark">Read the packet-to-3D recipe</a></p>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-wireshark">Read the packet-to-3D recipe</a></p>
 </div></section>
 
 <!-- ===================== mqtt ===================== -->
@@ -191,7 +191,7 @@
       <p class="note" style="margin-top:22px">The careful part: the host checks who is sending before it accepts the data, and a missing reading stays missing instead of becoming a fake zero.</p>
     </div>
     <figure class="screen shot reveal" style="--d:.1s">
-      <a href="claude-company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
+      <a href="company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
       <figcaption><b>A screenshot of Variscope, live, on this project.</b> Taken later with the project's current adapter, so it shows more channels than the Recipe's ten. No raw recording is bundled with the Recipe. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -214,7 +214,7 @@
       </ul>
     </div>
   </details>
-  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-mqtt">Read the MQTT sensors recipe</a></p>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-mqtt">Read the MQTT sensors recipe</a></p>
 </div></section>
 
 <!-- ===================== python and c ===================== -->
@@ -232,7 +232,7 @@
       <p class="note" style="margin-top:22px">The lesson worth the whole example: a flash that verified byte for byte had produced a board that did not respond. Proof that the application runs has to come from the application.</p>
     </div>
     <figure class="screen shot reveal" style="--d:.1s">
-      <a href="claude-company-shot-configs.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-configs.png" width="634" height="344" alt="Screenshot of the Project settings window on the Build tile, Current settings tab. The Build configuration list is open and offers three entries: Official MicroPython v1.29.0 for Pico 2 W, Application files, and C / Pico SDK (Arm), which is selected. The toolchain line reads Arm GNU 15.2 / Pico SDK 2.3.1."></a>
+      <a href="company-shot-configs.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-configs.png" width="634" height="344" alt="Screenshot of the Project settings window on the Build tile, Current settings tab. The Build configuration list is open and offers three entries: Official MicroPython v1.29.0 for Pico 2 W, Application files, and C / Pico SDK (Arm), which is selected. The toolchain line reads Arm GNU 15.2 / Pico SDK 2.3.1."></a>
       <figcaption><b>A screenshot of the project's build settings.</b> One project, one list of build configurations: the official MicroPython for the Pico 2 W, the Python application files, and C with the Pico SDK. The window also notes that what is on the board matches the latest successful build. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -256,7 +256,7 @@
       </ul>
     </div>
   </details>
-  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-python-c">Read the Python-and-C recipe</a></p>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-python-c">Read the Python-and-C recipe</a></p>
 </div></section>
 
 <!-- ===================== stabiliser ===================== -->
@@ -267,7 +267,7 @@
       <h2>Tuning a controller in rounds of a few minutes.</h2>
       <p class="lead">A servo has to hold a sensor at a set angle. The control loop runs on the device. With the agent in the loop, six candidate settings were compared in one short round, and the device itself did the measuring.</p>
       <figure class="screen diagram" style="margin-top:22px">
-        <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers." aria-label="Open the full diagram of the control loop">
+        <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers." aria-label="Open the full diagram of the control loop">
           <svg class="loop-mini" viewBox="0 0 420 172" role="img" aria-label="Simplified drawing of the control loop. The setpoint minus the measured angle goes into the controller with the gains Kp, Ki and Kd. The controller drives the SG90 servo. The turning of the body adds to the servo's angle. The BNO085 sensor measures the result and feeds it back.">
             <defs><marker id="lm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0,0 L10,5 L0,10 z"/></marker></defs>
             <text class="s" x="2" y="46">setpoint</text>
@@ -297,7 +297,7 @@
             <text class="s" x="118" y="132" text-anchor="middle">measured angle</text>
           </svg>
         </a>
-        <figcaption><b>What is being tuned.</b> The loop runs on the board. It turns the servo against the turning of the body, so the sensor keeps its angle. Kp, Ki and Kd are the three numbers of each setting compared here. A simplified drawing. <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></figcaption>
+        <figcaption><b>What is being tuned.</b> The loop runs on the board. It turns the servo against the turning of the body, so the sensor keeps its angle. Kp, Ki and Kd are the three numbers of each setting compared here. A simplified drawing. <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></figcaption>
       </figure>
       <ul class="hi">
         <li><b>2.5 min</b><span>for a round of six candidates, four test steps each</span></li>
@@ -352,7 +352,7 @@
         </div>
       </div>
       <h4 style="margin-top:26px">The controller</h4>
-      <p>The whole control law, as it runs on the board on every sensor frame. <a href="claude-company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></p>
+      <p>The whole control law, as it runs on the board on every sensor frame. <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></p>
       <div class="split top" style="margin-top:14px">
         <div>
           <pre class="preview-text law" tabindex="0" aria-label="The control law">e   = wrap180(r &#8722; &#968;)
@@ -398,7 +398,7 @@ u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a
       </ul>
     </div>
   </details>
-  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="claude-company-recipes.html#r-stabiliser">Read the controller tuning recipe</a></p>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-stabiliser">Read the controller tuning recipe</a></p>
 </div></section>
 
 <section class="section tight"><div class="wrap">
@@ -408,9 +408,9 @@ u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a
       <p>Four of these five were made on a Pico. The Pico Preview is where you start.</p>
     </div>
     <div class="btn-row">
-      <a class="btn primary" href="claude-company-pico.html">Get the Pico Preview</a>
-      <a class="btn ghost" href="claude-company-recipes.html">All five Recipes</a>
-      <a class="btn ghost" href="claude-company-contact.html#feedback">Suggest an example</a>
+      <a class="btn primary" href="company-pico.html">Get the Pico Preview</a>
+      <a class="btn ghost" href="company-recipes.html">All five Recipes</a>
+      <a class="btn ghost" href="company-contact.html#feedback">Suggest an example</a>
     </div>
   </div>
 </div></section>
@@ -419,7 +419,7 @@ u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a
 <footer class="site-footer night"><div class="wrap">
   <div class="foot-grid">
     <div>
-      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+      <a class="brand" href="company-preview.html" aria-label="Home">
         <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
         <span data-company>Wildcard</span>
       </a>
@@ -428,26 +428,26 @@ u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a
     <div>
       <h4>Products</h4>
       <ul>
-        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
-        <li><a href="claude-company-targets.html">Other targets</a></li>
-        <li><a href="claude-company-pico.html#download">Download</a></li>
+        <li><a href="company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="company-targets.html">Other targets</a></li>
+        <li><a href="company-pico.html#download">Download</a></li>
       </ul>
     </div>
     <div>
       <h4>Learn</h4>
       <ul>
-        <li><a href="claude-company-how.html">How it works</a></li>
-        <li><a href="claude-company-use-cases.html">Examples</a></li>
-        <li><a href="claude-company-recipes.html">Recipes</a></li>
-        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-use-cases.html">Examples</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-how.html#authority">Keeping the agent in check</a></li>
       </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul>
-        <li><a href="claude-company-partners.html">For manufacturers</a></li>
-        <li><a href="claude-company-contact.html">Contact</a></li>
-        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li><a href="company-contact.html">Contact</a></li>
+        <li><a href="company-contact.html#feedback">Feedback</a></li>
       </ul>
     </div>
   </div>

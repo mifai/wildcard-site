@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raspberry Pi Pico Preview - Embedded Workflow - Wildcard</title>
 <meta name="description" content="The first edition of Embedded Workflow: create, build, flash, verify and observe a Raspberry Pi Pico project with an AI coding agent. Free for non-commercial use.">
-<script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
-<link rel="stylesheet" href="claude-company-site.css">
-<script defer src="claude-company-config.js"></script>
-<script defer src="claude-company-site.js"></script>
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header night"><div class="wrap">
-  <a class="brand" href="claude-company-preview.html" aria-label="Home">
+  <a class="brand" href="company-preview.html" aria-label="Home">
     <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
     <span data-company>Wildcard</span>
   </a>
   <nav class="nav" id="site-nav" aria-label="Main">
-    <a href="claude-company-how.html">How it works</a>
+    <a href="company-how.html">How it works</a>
     <div class="nav-group" data-nav-group>
       <button class="nav-top cur" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub" id="nav-products">
-        <a href="claude-company-pico.html" aria-current="page"><span>Pico Preview</span><em>Beta</em></a>
-        <a href="claude-company-targets.html"><span>Other targets</span></a>
+        <a href="company-pico.html" aria-current="page"><span>Pico Preview</span><em>Beta</em></a>
+        <a href="company-targets.html"><span>Other targets</span></a>
       </div>
     </div>
-    <a href="claude-company-use-cases.html">Examples</a>
-    <a href="claude-company-recipes.html">Recipes</a>
-    <a href="claude-company-partners.html">For manufacturers</a>
-    <a href="claude-company-contact.html">Contact</a>
-    <a class="nav-cta" href="claude-company-pico.html#download">Download</a>
+    <a href="company-use-cases.html">Examples</a>
+    <a href="company-recipes.html">Recipes</a>
+    <a href="company-partners.html">For manufacturers</a>
+    <a href="company-contact.html">Contact</a>
+    <a class="nav-cta" href="company-pico.html#download">Download</a>
   </nav>
   <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
@@ -55,7 +55,7 @@
     <p class="fine reveal" style="--d:.24s">Free for non-commercial use. A beta: expect rough edges and tell us about them.</p>
   </div>
   <figure class="screen shot reveal" style="--d:.2s">
-    <a href="claude-company-shot-verify.png" aria-label="Open the screenshot at full size"><img src="claude-company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel on a Pico project. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
+    <a href="company-shot-verify.png" aria-label="Open the screenshot at full size"><img src="company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel on a Pico project. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
     <figcaption><b>A screenshot of the panel</b> on a Pico project after Hardware Verify: every stage passed on the board. Click it to open at full size.</figcaption>
   </figure>
 </div></section>
@@ -77,7 +77,7 @@
     <h3 style="font-size:1.5rem;margin-bottom:10px">Nothing wired up yet? Start with a simulated example.</h3>
     <p class="lead" style="margin-bottom:24px">The panel comes with example adapters that generate their own data. Pick the PID controller example, move Kp, Ki and Kd, press Reset -&gt; Step, and compare the responses in Replay. No hardware is involved.</p>
     <figure class="screen shot pan">
-      <a href="claude-company-shot-pid.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-pid.png" width="1342" height="604" alt="Screenshot of the panel with the Synthetic PID controller example. Variscope in Replay shows three step responses of setpoint, plant output and control output, each with a different ripple. Device control on the right has sliders for Kp, Ki and Kd, plant time constant and output limit, and a Reset to Step button."></a>
+      <a href="company-shot-pid.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-pid.png" width="1342" height="604" alt="Screenshot of the panel with the Synthetic PID controller example. Variscope in Replay shows three step responses of setpoint, plant output and control output, each with a different ripple. Device control on the right has sliders for Kp, Ki and Kd, plant time constant and output limit, and a Reset to Step button."></a>
       <figcaption><b>A screenshot of the panel with the simulated PID controller example.</b> Three step responses recorded with three different sets of gains, side by side in Replay; the sliders that set them are on the right. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -97,7 +97,7 @@
       </ol>
     </div>
     <figure class="screen shot reveal" style="--d:.1s;max-width:536px">
-      <a href="claude-company-shot-create.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-create.png" width="536" height="776" alt="Screenshot of the Create project card. Target Raspberry Pi Pico, MCU family RP2350 / RP2354 and board Raspberry Pi Pico 2 W are chosen. Step 4, Application, lists standard starters in C/C++ for Arm and for RISC-V, in Rust for Arm and for RISC-V, in MicroPython, and Custom."></a>
+      <a href="company-shot-create.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-create.png" width="536" height="776" alt="Screenshot of the Create project card. Target Raspberry Pi Pico, MCU family RP2350 / RP2354 and board Raspberry Pi Pico 2 W are chosen. Step 4, Application, lists standard starters in C/C++ for Arm and for RISC-V, in Rust for Arm and for RISC-V, in MicroPython, and Custom."></a>
       <figcaption><b>A screenshot of the Create project card</b> for a Raspberry Pi Pico 2 W. Three choices are made; the fourth is the starter: C/C++, Rust or MicroPython. Click to open at full size.</figcaption>
     </figure>
   </div>
@@ -108,11 +108,11 @@
     <p class="note" style="margin-top:18px;max-width:74ch"><b>Not a CMake project?</b> MicroPython or something else: ask your agent to help you bring it in.</p>
     <div class="grid c2" style="margin-top:26px;align-items:start">
       <figure class="screen shot">
-        <a href="claude-company-shot-migrate-review.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-migrate-review.png" width="676" height="708" alt="Screenshot of the panel card titled Project files found. It says the folder appears to contain an existing CMake project and that the target was not identified. Five steps are ticked: Source with the folder of the existing project, Target Raspberry Pi Pico, MCU family RP2350 / RP2354, Board Raspberry Pi Pico 2 W, and Destination with another folder. Below are the lines Source files: 483 and Workflow files to add: 9, and the buttons Back and Create this copy."></a>
+        <a href="company-shot-migrate-review.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-migrate-review.png" width="676" height="708" alt="Screenshot of the panel card titled Project files found. It says the folder appears to contain an existing CMake project and that the target was not identified. Five steps are ticked: Source with the folder of the existing project, Target Raspberry Pi Pico, MCU family RP2350 / RP2354, Board Raspberry Pi Pico 2 W, and Destination with another folder. Below are the lines Source files: 483 and Workflow files to add: 9, and the buttons Back and Create this copy."></a>
         <figcaption><b>A screenshot of the panel before the copy.</b> It found an existing CMake project. The target, the board and a separate empty folder are chosen, and the card lists the source files and the workflow files it would add. Click to open at full size.</figcaption>
       </figure>
       <figure class="screen shot">
-        <a href="claude-company-shot-migrate-next.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="claude-company-shot-migrate-next.png" width="671" height="542" alt="Screenshot of the panel card titled Let's get your board ready. It says the choices are saved. Under So far: Build is not set up yet, and the program check still needs setup. Under What's next: Ask your agent to prepare Build and the remaining Flash and check steps, with a Copy agent prompt button and a note that agent access alone starts nothing."></a>
+        <a href="company-shot-migrate-next.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-migrate-next.png" width="671" height="542" alt="Screenshot of the panel card titled Let's get your board ready. It says the choices are saved. Under So far: Build is not set up yet, and the program check still needs setup. Under What's next: Ask your agent to prepare Build and the remaining Flash and check steps, with a Copy agent prompt button and a note that agent access alone starts nothing."></a>
         <figcaption><b>A screenshot of the panel after the copy.</b> The choices are saved. Build and the program check are not set up yet, and the panel offers a prompt for your agent to prepare them. Click to open at full size.</figcaption>
       </figure>
     </div>
@@ -132,7 +132,7 @@
       <h3 style="margin-top:0">What it costs</h3>
       <p>Nothing for non-commercial use. This is a beta preview, and your feedback is the price we hope for.</p>
       <p>The AI agent is separate: its provider's pricing and terms apply.</p>
-      <p><a class="btn ghost small" href="claude-company-contact.html#feedback">Give feedback</a></p>
+      <p><a class="btn ghost small" href="company-contact.html#feedback">Give feedback</a></p>
     </div>
   </div>
 </div></section>
@@ -144,10 +144,10 @@
     <p class="lead">Each one is a shared Recipe: what was done, what was measured, and the files to start from.</p>
   </div>
   <div class="grid c2">
-    <a class="door reveal" style="--c:#db2777" href="claude-company-use-cases.html#rtos"><span class="who">RTOS</span><h3>See which FreeRTOS task runs on each core</h3><p>6,608 task switches in a two-second recording, with named tasks and no debug probe.</p><span class="go">Explore the recording &rarr;</span></a>
-    <a class="door reveal" style="--c:var(--agent);--d:.08s" href="claude-company-use-cases.html#mqtt"><span class="who">Sensors</span><h3>Sensor readings over Wi&#8209;Fi, as graphs you can replay</h3><p>Motion, humidity, pressure and temperature as ten plotted channels.</p><span class="go">Read the example &rarr;</span></a>
-    <a class="door reveal" style="--c:var(--board)" href="claude-company-use-cases.html#wireshark"><span class="who">Networking</span><h3>A network packet moves a 3D model</h3><p>Turn the board by hand and its model follows on screen.</p><span class="go">Read the example &rarr;</span></a>
-    <a class="door reveal" style="--c:var(--you);--d:.08s" href="claude-company-use-cases.html#python-c"><span class="who">Project structure</span><h3>MicroPython and C in the same project</h3><p>Two implementations of one application, both built, flashed and checked on the board.</p><span class="go">Read the example &rarr;</span></a>
+    <a class="door reveal" style="--c:#db2777" href="company-use-cases.html#rtos"><span class="who">RTOS</span><h3>See which FreeRTOS task runs on each core</h3><p>6,608 task switches in a two-second recording, with named tasks and no debug probe.</p><span class="go">Explore the recording &rarr;</span></a>
+    <a class="door reveal" style="--c:var(--agent);--d:.08s" href="company-use-cases.html#mqtt"><span class="who">Sensors</span><h3>Sensor readings over Wi&#8209;Fi, as graphs you can replay</h3><p>Motion, humidity, pressure and temperature as ten plotted channels.</p><span class="go">Read the example &rarr;</span></a>
+    <a class="door reveal" style="--c:var(--board)" href="company-use-cases.html#wireshark"><span class="who">Networking</span><h3>A network packet moves a 3D model</h3><p>Turn the board by hand and its model follows on screen.</p><span class="go">Read the example &rarr;</span></a>
+    <a class="door reveal" style="--c:var(--you);--d:.08s" href="company-use-cases.html#python-c"><span class="who">Project structure</span><h3>MicroPython and C in the same project</h3><p>Two implementations of one application, both built, flashed and checked on the board.</p><span class="go">Read the example &rarr;</span></a>
   </div>
 </div></section>
 
@@ -181,7 +181,7 @@
       <li><span class="k">What it is</span><span>A VS Code extension and a local program it works with.</span></li>
       <li><span class="k">Runs on</span><span>Tested on Windows 11 (x64). Windows 10 is not confirmed yet. Other platforms are planned.</span></li>
       <li><span class="k">Licence text</span><span>Not included in this draft of the site.</span></li>
-      <li><span class="k">Other targets</span><span>More are planned. <a href="claude-company-targets.html">Tell us which one you need</a></span></li>
+      <li><span class="k">Other targets</span><span>More are planned. <a href="company-targets.html">Tell us which one you need</a></span></li>
     </ul>
   </div>
   <p class="fine" style="margin-top:28px">Raspberry Pi is a trademark of Raspberry Pi Ltd. Claude Code and Codex are products of their respective owners. We are not affiliated with them. Product and board names belong to their owners.</p>
@@ -191,7 +191,7 @@
 <footer class="site-footer night"><div class="wrap">
   <div class="foot-grid">
     <div>
-      <a class="brand" href="claude-company-preview.html" aria-label="Home">
+      <a class="brand" href="company-preview.html" aria-label="Home">
         <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
         <span data-company>Wildcard</span>
       </a>
@@ -200,26 +200,26 @@
     <div>
       <h4>Products</h4>
       <ul>
-        <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
-        <li><a href="claude-company-targets.html">Other targets</a></li>
-        <li><a href="claude-company-pico.html#download">Download</a></li>
+        <li><a href="company-pico.html">Raspberry Pi Pico Preview</a></li>
+        <li><a href="company-targets.html">Other targets</a></li>
+        <li><a href="company-pico.html#download">Download</a></li>
       </ul>
     </div>
     <div>
       <h4>Learn</h4>
       <ul>
-        <li><a href="claude-company-how.html">How it works</a></li>
-        <li><a href="claude-company-use-cases.html">Examples</a></li>
-        <li><a href="claude-company-recipes.html">Recipes</a></li>
-        <li><a href="claude-company-how.html#authority">Keeping the agent in check</a></li>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-use-cases.html">Examples</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-how.html#authority">Keeping the agent in check</a></li>
       </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul>
-        <li><a href="claude-company-partners.html">For manufacturers</a></li>
-        <li><a href="claude-company-contact.html">Contact</a></li>
-        <li><a href="claude-company-contact.html#feedback">Feedback</a></li>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li><a href="company-contact.html">Contact</a></li>
+        <li><a href="company-contact.html#feedback">Feedback</a></li>
       </ul>
     </div>
   </div>
