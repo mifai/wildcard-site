@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Other targets - Embedded Workflow - Wildcard</title>
-<meta name="description" content="STM32 is in work and more targets are planned. See the method measured on an STM32 board and tell us which target you need.">
+<meta name="description" content="More targets are planned. Tell us which target you need.">
 <script>(function(d){try{var t=localStorage.getItem("claude-company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
 <link rel="stylesheet" href="claude-company-site.css">
 <script defer src="claude-company-config.js"></script>
@@ -30,7 +30,7 @@
       <button class="nav-top cur" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub" id="nav-products">
         <a href="claude-company-pico.html"><span>Pico Preview</span><em>Beta</em></a>
-        <a href="claude-company-targets.html" aria-current="page"><span>Other targets</span><em>In work</em></a>
+        <a href="claude-company-targets.html" aria-current="page"><span>Other targets</span></a>
       </div>
     </div>
     <a href="claude-company-use-cases.html">Examples</a>
@@ -51,17 +51,15 @@
 <main id="main">
 <section class="hero sub night"><div class="wrap hero-grid">
   <div>
-    <p class="pill reveal"><span class="pill-dot" style="background:var(--agent)"></span>In work &middot; no dates yet</p>
-    <h1 class="reveal" style="--d:.05s">More targets are <span class="grad">in work.</span></h1>
-    <p class="lead reveal" style="--d:.12s">Embedded Workflow is not tied to one chip: what is specific to a board lives in adapters, and the panel stays the same. STM32 is in work now, and the example below was measured on an STM32 board. Which targets follow depends on what engineers and manufacturers ask us for.</p>
+    <p class="pill reveal"><span class="pill-dot" style="background:var(--agent)"></span>No dates yet</p>
+    <h1 class="reveal" style="--d:.05s">More targets are <span class="grad">planned.</span></h1>
+    <p class="lead reveal" style="--d:.12s">Embedded Workflow is not tied to one chip: what is specific to a board lives in adapters, and the panel stays the same. Which targets follow depends on what engineers and manufacturers ask us for.</p>
     <div class="btn-row reveal" style="--d:.18s">
       <a class="btn primary" href="claude-company-contact.html?topic=target#feedback">Tell us your target</a>
-      <a class="btn ghost" href="#proof">See it on an STM32 board</a>
     </div>
   </div>
   <div class="reveal" style="--d:.2s">
     <div class="grid" style="gap:14px">
-      <div class="door" style="--c:var(--agent)"><span class="tag agent status">In work</span><h3>STM32</h3><p>The next target. It cannot be downloaded yet, and we publish no date.</p></div>
       <div class="door" style="--c:var(--you)"><span class="tag you status">Planned</span><h3>More targets and host platforms</h3><p>Which ones follow depends on what engineers ask for. Today the beta is tested on Windows 11 (x64).</p></div>
       <div class="door" style="--c:var(--board)"><span class="tag board status">Available now</span><h3>Raspberry Pi Pico Preview</h3><p>A beta, free for non-commercial use. <a href="claude-company-pico.html">Open its page</a></p></div>
     </div>
@@ -77,33 +75,6 @@
     <div class="card agent reveal"><h3 style="margin-top:0">The panel</h3><p>Connections, Workflow, Device control and Variscope do not change with the chip. Your team learns them once.</p></div>
     <div class="card board reveal" style="--d:.1s"><h3 style="margin-top:0">The contract</h3><p>How a project builds, flashes, tests and reports its data is declared by adapters inside the project. They drive your existing compilers, probes and flash tools.</p></div>
     <div class="card you reveal" style="--d:.2s"><h3 style="margin-top:0">The authority</h3><p>The agent prepares and asks. Hardware actions wait for your approval, and the result is a record you can open again.</p></div>
-  </div>
-</div></section>
-
-<section class="section alt" id="proof"><div class="wrap">
-  <div class="split top">
-    <div class="reveal">
-      <p class="eyebrow">Proof on other hardware</p>
-      <h2 style="margin-bottom:18px">A servo controller, tuned on an STM32 board.</h2>
-      <p class="lead">In one of our development projects the same method ran on an STM32F412G-DISCO: a servo holds a sensor at a set angle, the loop runs in firmware, and the agent ran the tuning rounds through the panel.</p>
-      <ul class="hi">
-        <li><b>2.5 min</b><span>for a round of six candidate settings, four test steps each</span></li>
-        <li><b>0.18 s</b><span>or less to settle with the chosen setting; the defaults needed 0.33 s or more</span></li>
-        <li><b>44</b><span>steps measured by the device and checked again from the recording</span></li>
-      </ul>
-      <p class="note warn" style="margin-top:22px">This is a measured example from development, not a released product. STM32 support is in work and cannot be downloaded yet.</p>
-      <p style="margin-top:18px"><a class="btn ghost small" href="claude-company-use-cases.html#stabiliser">The whole example, with its limits</a></p>
-    </div>
-    <figure class="screen reveal" style="--d:.1s" data-step-explorer>
-      <div class="fig-title"><b>Recorded step responses</b><em>31 Oct 2026</em></div>
-      <div class="fig-pad">
-        <div class="seg" data-seg role="group" aria-label="Candidate setting, Kp / Ki / Kd"></div>
-        <div data-plot style="margin-top:12px"><p class="muted small">The plot of the recorded responses needs JavaScript.</p></div>
-      </div>
-      <p class="hoverline" data-hover></p>
-      <dl class="readout" data-readout></dl>
-      <figcaption><b>The sensor's angle after a +20&deg; step, for three candidate settings (Kp / Ki / Kd).</b> The dashed line is the target; the green band is the &plusmn;1&deg; goal. Measured data, not a drawing.</figcaption>
-    </figure>
   </div>
 </div></section>
 
@@ -146,7 +117,7 @@
       <h4>Products</h4>
       <ul>
         <li><a href="claude-company-pico.html">Raspberry Pi Pico Preview</a></li>
-        <li><a href="claude-company-targets.html">Other targets (in work)</a></li>
+        <li><a href="claude-company-targets.html">Other targets</a></li>
         <li><a href="claude-company-pico.html#download">Download</a></li>
       </ul>
     </div>
