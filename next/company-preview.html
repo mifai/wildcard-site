@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded Workflow by Wildcard - work with your AI agent on real hardware</title>
+<meta name="description" content="Embedded Workflow is a panel in your IDE where you and your AI agent build, flash and measure on your own board. What the agent prepares stays in the project, ready to run without the agent.">
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="company-how.html">Product</a>
+    <a href="company-variscope.html">Variscope</a>
+    <a href="company-use-cases.html">Explore</a>
+    <a href="company-partners.html">Partners</a>
+    <a class="nav-cta" href="company-pico.html">Get started</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="ew-showcase night"><div class="ew-stage"><div class="ew-layout">
+<div class="intro"><div class="kicker">Embedded Workflow</div>
+<h1><strong>Your hardware.</strong>Your AI. <em>Your tools.</em></h1></div>
+<div class="art">
+<canvas id="threads" aria-hidden="true"></canvas>
+<svg id="board" viewBox="0 0 600 524" role="img" aria-label="A development board sends data to a series of project tools"></svg>
+<canvas id="stream" aria-hidden="true"></canvas>
+<div class="panel">
+<div class="bar"><span id="title">Oscilloscope</span><div class="instruments" role="group" aria-label="Choose an instrument"></div>
+<button class="player" aria-label="Pause animation"></button></div>
+<canvas id="instrument" aria-describedby="note"></canvas>
+<span id="note">Illustration of tools an agent can prepare for a project. Signals and controls are simulated.</span>
+</div></div>
+<div class="end"><p>Your AI agent builds tools for your board. Control it, measure signals and replay experiments right in your IDE.</p>
+<div class="buttons">
+<a class="ew-go" href="company-how.html">Explore the product <svg width="17" height="16" viewBox="0 0 17 16" aria-hidden="true"><path d="M1 8h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<a class="movie" id="demo" href="company-how.html#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 7.5v9l7-4.5z" fill="currentColor"/></svg><span id="round">Watch demo</span></a>
+</div></div>
+</div></div></section>
+
+<section class="section" id="what"><div class="wrap">
+  <span id="loop"></span>
+  <div class="section-head center reveal">
+    <h2>How it works</h2>
+  </div>
+  <ol class="trio">
+    <li class="reveal" style="--c:var(--you);--cs:var(--you-soft)">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
+      <h3>Develop</h3>
+      <p>Ask for a change. The agent writes it, builds it and, with your approval, flashes your board.</p>
+    </li>
+    <li class="reveal" style="--c:var(--agent);--cs:var(--agent-soft);--d:.1s">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 12h3.500l2.500-7 4 14 3-9.500 1.500 2.500h4.500"/></svg></span>
+      <h3>Measure</h3>
+      <p>Watch live signals and record the moments you want to investigate.</p>
+    </li>
+    <li class="reveal" style="--c:var(--board);--cs:var(--board-soft);--d:.2s">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.500 17.500l5.500-5.500 4 4 7.500-8M15.500 8h5v5"/></svg></span>
+      <h3>Improve</h3>
+      <p>Compare recordings to see whether your change worked.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="section night bench" id="apart"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">A tool for your project</p>
+    <h2>“Give me a speed control and show me how the fan responds.”</h2>
+    <p class="lead">Your agent creates the controls and the graph in your project. Anyone on the team can use them again, even without the agent.</p>
+    <p class="bench-hint">Try the slider in this simulation. Watch how the speed takes time to settle.</p>
+    <a class="more" href="company-use-cases.html#stabiliser">See a real controller on STM32 &rarr;</a>
+  </div>
+  <div class="rig">
+<div class="plate"><b>Fan control</b><span class="sim-tag">SIMULATION</span></div>
+<div class="machine">
+<svg id="fan" viewBox="0 0 300 300" role="img" aria-label="Simulated cooling fan"></svg>
+<div><span class="unit">SPEED / RPM</span><div id="rpm">1,440</div>
+<svg id="chart" viewBox="0 0 210 116" role="img" aria-label="Speed response over the last six seconds">
+<path d="M0 1H210M0 29H210M0 57H210M0 85H210M0 113H210M1 1V113M53 1V113M105 1V113M157 1V113M209 1V113" fill="none" stroke="#ffffff19"/>
+<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ff9248" stop-opacity=".33"/><stop offset="1" stop-color="#ff9248" stop-opacity="0"/></linearGradient></defs>
+<path id="area" fill="url(#shade)"/><path id="trace" stroke="#ffa664" stroke-width="2.6" fill="none"/><circle id="end" r="4" fill="#ffe6ba"/></svg>
+</div></div>
+<div class="slider"><div class="scale"><label for="drive">Adjust fan power</label><output for="drive" id="duty">60%</output></div><input type="range" id="drive" min="0" max="100" value="60" style="--pct:60%"></div>
+</div>
+
+</div></section>
+
+<section class="section" id="next"><div class="wrap">
+  <span id="projects"></span><span id="result"></span><span id="proof"></span><span id="more"></span>
+
+  <div class="grid c3">
+    <a class="door reveal" style="--c:var(--you)" href="company-use-cases.html"><h3>Explore real projects</h3><p>From BLE power use to timing on two cores.</p><span class="go">Explore &rarr;</span></a>
+    <a class="door reveal" style="--c:var(--agent);--d:.08s" href="company-variscope.html"><h3>Discover Variscope</h3><p>See what your device does, live and afterwards.</p><span class="go">Variscope &rarr;</span></a>
+    <a class="door reveal" style="--c:var(--board);--d:.16s" href="company-pico.html"><h3>Get started</h3><p>See what you need for the Raspberry Pi Pico beta.</p><span class="go">Pico Preview &rarr;</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span><span class="brand-product">Embedded Workflow</span>
+      </a>
+
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-pico.html">Pico Preview</a></li>
+        <li><a href="company-targets.html">Targets and boards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="company-use-cases.html">Projects</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-variscope.html">Variscope</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li data-when="contact-set" hidden><a href="company-contact.html">Contact</a></li>
+        <li data-when="contact-unset"><a href="company-contact.html#feedback">Draft a note</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

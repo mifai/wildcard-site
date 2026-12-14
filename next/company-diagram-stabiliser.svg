@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="672" viewBox="0 0 1280 672" role="img" aria-labelledby="dg-title dg-desc">
+  <title id="dg-title">Yaw stabiliser: the control loop</title>
+  <desc id="dg-desc">Block diagram. Setpoint minus measured yaw gives the error. After wrapping and the deadband it feeds the P and I terms, while D acts on the measurement. The sum is multiplied by the mounting sign, offset by the 1500 microsecond centre, limited to 1000 to 2000 microseconds and drives the SG90 servo with its dead time. The horn angle adds to the body heading and the BNO085 sensor closes the loop. Dashed: the optional body-rate feed-forward into the integrator and the Smith predictor in the feedback path. Numbers are the firmware defaults.</desc>
+  <style>
+    text { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    .bg { fill: #0b1222; }
+    .blk, .sum { fill: #121b2f; stroke: #b8c2d6; stroke-width: 1.4; }
+    .world { fill: #18233c; stroke: none; }
+    .ln { fill: none; stroke: #b8c2d6; stroke-width: 1.4; }
+    .thin { fill: none; stroke: #b8c2d6; stroke-width: 1; }
+    .opt { fill: none; stroke: #f4c863; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .optblk { fill: #121b2f; stroke: #f4c863; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .halo { fill: none; stroke: #0b1222; stroke-width: 7; }
+    .h { fill: #eef2fa; font-size: 19px; font-weight: 700; }
+    .t { fill: #eef2fa; font-size: 14px; font-weight: 600; }
+    .s { fill: #94a1ba; font-size: 12px; }
+    .m, .sig, .pm, .ma { font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; }
+    .m { fill: #d5dcea; font-size: 12.5px; }
+    .sig { fill: #eef2fa; font-size: 14px; font-weight: 600; }
+    .pm { fill: #eef2fa; font-size: 13px; }
+    .ta { fill: #f4c863; font-size: 14px; font-weight: 600; }
+    .sa { fill: #f4c863; font-size: 12px; }
+    .ma { fill: #f4c863; font-size: 12.5px; }
+    .cap { fill: #94a1ba; font-size: 11px; letter-spacing: 0.08em; }
+    .dot, .head { fill: #b8c2d6; }
+    .heada { fill: #f4c863; }
+  </style>
+  <defs>
+    <marker id="dg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="dg-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="heada" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <rect class="bg" width="1280" height="672"/>
+
+  <text class="h" x="1262" y="40" text-anchor="end">Yaw stabiliser: the control loop</text>
+  <text class="s" x="1262" y="60" text-anchor="end">STM32F412G-DISCO &#183; SG90 servo &#183; BNO085 sensor on the servo horn</text>
+
+  <!-- physical world -->
+  <rect class="world" x="958" y="146" width="218" height="172" rx="10"/>
+  <text class="cap" x="970" y="166">PHYSICAL WORLD</text>
+
+  <!-- setpoint and error -->
+  <text class="sig" x="22" y="220">r</text>
+  <text class="s" x="36" y="220">setpoint</text>
+  <line class="ln" x1="16" y1="230" x2="104" y2="230" marker-end="url(#dg-ah)"/>
+  <circle class="sum" cx="120" cy="230" r="14"/>
+  <text class="pm" x="94" y="222">+</text>
+  <text class="pm" x="126" y="262">&#8722;</text>
+  <line class="ln" x1="134" y1="230" x2="158" y2="230" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="140" y="222">e</text>
+
+  <rect class="blk" x="160" y="208" width="90" height="44" rx="4"/>
+  <text class="t" x="205" y="227" text-anchor="middle">wrap</text>
+  <text class="m" x="205" y="244" text-anchor="middle">&#177;180&#176;</text>
+  <line class="ln" x1="250" y1="230" x2="278" y2="230" marker-end="url(#dg-ah)"/>
+
+  <rect class="blk" x="280" y="208" width="104" height="44" rx="4"/>
+  <text class="t" x="332" y="227" text-anchor="middle">deadband</text>
+  <text class="m" x="332" y="244" text-anchor="middle">band 0.5&#176;</text>
+  <line class="ln" x1="384" y1="230" x2="410" y2="230"/>
+  <text class="sig" x="390" y="222">e&#8242;</text>
+  <circle class="dot" cx="410" cy="230" r="3"/>
+
+  <!-- P -->
+  <path class="ln" d="M410,230 V150 H478" marker-end="url(#dg-ah)"/>
+  <rect class="blk" x="480" y="128" width="100" height="44" rx="4"/>
+  <text class="t" x="530" y="147" text-anchor="middle">Kp</text>
+  <text class="m" x="530" y="164" text-anchor="middle">6 &#181;s/&#176;</text>
+
+  <!-- I with the feed-forward junction -->
+  <line class="ln" x1="410" y1="230" x2="431" y2="230" marker-end="url(#dg-ah)"/>
+  <circle class="sum" cx="445" cy="230" r="12"/>
+  <text class="pm" x="424" y="222">+</text>
+  <text class="ma" x="451" y="210">&#8722;</text>
+  <line class="ln" x1="457" y1="230" x2="478" y2="230" marker-end="url(#dg-ah)"/>
+  <rect class="blk" x="480" y="208" width="100" height="44" rx="4"/>
+  <text class="t" x="530" y="227" text-anchor="middle">Ki &#8747; dt</text>
+  <text class="m" x="530" y="244" text-anchor="middle">100 &#181;s/(&#176;&#183;s)</text>
+
+  <!-- D on the measurement -->
+  <rect class="blk" x="468" y="300" width="124" height="44" rx="4"/>
+  <text class="t" x="530" y="319" text-anchor="middle">&#8722;Kd &#183; d/dt</text>
+  <text class="m" x="530" y="336" text-anchor="middle">0.2 &#183; LPF 30 ms</text>
+  <line class="ln" x1="530" y1="470" x2="530" y2="346" marker-end="url(#dg-ah)"/>
+  <text class="s" x="538" y="410">on &#968;, not on e:</text>
+  <text class="s" x="538" y="425">a setpoint step</text>
+  <text class="s" x="538" y="440">gives no kick</text>
+
+  <!-- sum of P, I, D -->
+  <path class="ln" d="M580,150 H640 V214" marker-end="url(#dg-ah)"/>
+  <line class="ln" x1="580" y1="230" x2="624" y2="230" marker-end="url(#dg-ah)"/>
+  <path class="ln" d="M592,322 H640 V246" marker-end="url(#dg-ah)"/>
+  <circle class="sum" cx="640" cy="230" r="14"/>
+  <text class="pm" x="646" y="208">+</text>
+  <text class="pm" x="612" y="222">+</text>
+  <text class="pm" x="646" y="262">+</text>
+
+  <!-- anti-windup back-calculation -->
+  <path class="thin" d="M880,260 V284 H560 V256" marker-end="url(#dg-ah)"/>
+  <text class="s" x="760" y="302" text-anchor="middle">I back-calculated at a limit</text>
+
+  <!-- mounting sign, centre, limits -->
+  <line class="ln" x1="654" y1="230" x2="673" y2="230" marker-end="url(#dg-ah)"/>
+  <rect class="blk" x="675" y="208" width="70" height="44" rx="4"/>
+  <text class="t" x="710" y="227" text-anchor="middle">&#215; dir</text>
+  <text class="m" x="710" y="244" text-anchor="middle">&#8722;1</text>
+  <line class="ln" x1="745" y1="230" x2="784" y2="230" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="749" y="222">out</text>
+  <text class="s" x="800" y="160" text-anchor="middle">centre</text>
+  <text class="m" x="800" y="176" text-anchor="middle">1500 &#181;s</text>
+  <line class="ln" x1="800" y1="182" x2="800" y2="214" marker-end="url(#dg-ah)"/>
+  <circle class="sum" cx="800" cy="230" r="14"/>
+  <text class="pm" x="776" y="250">+</text>
+  <text class="pm" x="806" y="208">+</text>
+  <line class="ln" x1="814" y1="230" x2="833" y2="230" marker-end="url(#dg-ah)"/>
+
+  <rect class="blk" x="835" y="200" width="90" height="60" rx="4"/>
+  <line class="thin" x1="845" y1="228" x2="915" y2="228" opacity="0.35"/>
+  <polyline class="ln" points="847,240 863,240 897,214 913,214"/>
+  <text class="m" x="880" y="254" text-anchor="middle">1000&#8230;2000</text>
+
+  <line class="ln" x1="925" y1="230" x2="973" y2="230" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="944" y="222">u</text>
+
+  <!-- plant -->
+  <rect class="blk" x="975" y="182" width="116" height="96" rx="4"/>
+  <text class="t" x="1033" y="201" text-anchor="middle">SG90 servo</text>
+  <text class="m" x="1033" y="219" text-anchor="middle">PWM 50 Hz</text>
+  <text class="m" x="1033" y="236" text-anchor="middle">&#8722;0.085 &#176;/&#181;s</text>
+  <text class="m" x="1033" y="253" text-anchor="middle">delay 30&#8211;45 ms</text>
+  <text class="m" x="1033" y="270" text-anchor="middle">backlash &#8776; 2&#176;</text>
+  <line class="ln" x1="1091" y1="230" x2="1119" y2="230" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="1098" y="222">&#945;</text>
+
+  <text class="sig" x="1135" y="108" text-anchor="middle">&#952;</text>
+  <text class="s" x="1135" y="124" text-anchor="middle">body heading (disturbance)</text>
+  <line class="ln" x1="1135" y1="130" x2="1135" y2="214" marker-end="url(#dg-ah)"/>
+  <circle class="sum" cx="1135" cy="230" r="14"/>
+  <text class="pm" x="1110" y="222">+</text>
+  <text class="pm" x="1141" y="208">+</text>
+
+  <path class="ln" d="M1149,230 H1244 V470 H1219" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="1196" y="222">&#968;</text>
+  <text class="s" x="1196" y="252" text-anchor="middle">sensor yaw</text>
+
+  <!-- sensor and feedback -->
+  <rect class="blk" x="1097" y="448" width="120" height="44" rx="4"/>
+  <text class="t" x="1157" y="467" text-anchor="middle">BNO085, RVC</text>
+  <text class="m" x="1157" y="484" text-anchor="middle">&#8776; 96 frames/s</text>
+  <line class="ln" x1="1097" y1="470" x2="316" y2="470" marker-end="url(#dg-ah)"/>
+  <text class="s" x="860" y="462" text-anchor="middle">measured &#968;</text>
+  <circle class="dot" cx="530" cy="470" r="3"/>
+  <circle class="sum" cx="300" cy="470" r="14"/>
+  <text class="pm" x="318" y="462">+</text>
+  <text class="ma" x="306" y="500">+</text>
+  <path class="ln" d="M286,470 H120 V246" marker-end="url(#dg-ah)"/>
+  <text class="sig" x="196" y="462" text-anchor="middle">&#968; or &#968;&#770;</text>
+
+  <!-- option: Smith predictor -->
+  <rect class="optblk" x="440" y="530" width="236" height="46" rx="4"/>
+  <text class="ta" x="558" y="549" text-anchor="middle">Smith predictor</text>
+  <text class="ma" x="558" y="567" text-anchor="middle">G&#183;(out &#8722; out(t&#8722;d)), d 40 ms</text>
+  <line class="opt" x1="728" y1="553" x2="680" y2="553" marker-end="url(#dg-aa)"/>
+  <text class="ma" x="734" y="557">out</text>
+  <path class="opt" d="M440,553 H300 V488" marker-end="url(#dg-aa)"/>
+  <text class="sa" x="558" y="598" text-anchor="middle">off by default; set with the pred command</text>
+
+  <!-- option: body-rate feed-forward -->
+  <line class="opt" x1="14" y1="60" x2="48" y2="60" marker-end="url(#dg-aa)"/>
+  <text class="ma" x="30" y="50" text-anchor="middle">&#968;, out</text>
+  <rect class="optblk" x="50" y="38" width="190" height="44" rx="4"/>
+  <text class="ta" x="145" y="56" text-anchor="middle">body heading</text>
+  <text class="ma" x="145" y="73" text-anchor="middle">&#952;&#770; = &#968; &#8722; G&#183;out(t&#8722;d)</text>
+  <line class="opt" x1="240" y1="60" x2="268" y2="60" marker-end="url(#dg-aa)"/>
+  <rect class="optblk" x="270" y="38" width="100" height="44" rx="4"/>
+  <text class="ta" x="320" y="56" text-anchor="middle">d/dt</text>
+  <text class="ma" x="320" y="73" text-anchor="middle">LPF 50 ms</text>
+  <line class="opt" x1="370" y1="60" x2="398" y2="60" marker-end="url(#dg-aa)"/>
+  <text class="ma" x="384" y="52" text-anchor="middle">&#969;</text>
+  <rect class="optblk" x="400" y="38" width="90" height="44" rx="4"/>
+  <text class="ta" x="445" y="56" text-anchor="middle">&#215; ff / G</text>
+  <text class="ma" x="445" y="73" text-anchor="middle">ff 0.5</text>
+  <line class="halo" x1="445" y1="140" x2="445" y2="160"/>
+  <line class="opt" x1="445" y1="82" x2="445" y2="216" marker-end="url(#dg-aa)"/>
+  <text class="sa" x="502" y="56">on by default;</text>
+  <text class="sa" x="502" y="72">set with the ff command</text>
+
+  <!-- legend -->
+  <line class="thin" x1="16" y1="622" x2="1264" y2="622" opacity="0.25"/>
+  <line class="ln" x1="16" y1="646" x2="50" y2="646"/>
+  <text class="s" x="58" y="650">main loop</text>
+  <line class="opt" x1="140" y1="646" x2="174" y2="646"/>
+  <text class="s" x="182" y="650">optional dead-time compensation</text>
+  <rect class="world" x="384" y="639" width="22" height="14" rx="3"/>
+  <text class="s" x="414" y="650">outside the firmware</text>
+  <text class="s" x="1264" y="650" text-anchor="end">The numbers are the firmware's defaults. The example compares other gains.</text>
+</svg>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targets and boards · Embedded Workflow by Wildcard</title>
+<meta name="description" content="Check the Pico Preview edition and see engineering examples on STM32, TI and Waveshare boards.">
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="company-how.html">Product</a>
+    <a href="company-variscope.html">Variscope</a>
+    <a href="company-use-cases.html">Explore</a>
+    <a href="company-partners.html">Partners</a>
+    <a class="nav-cta" href="company-pico.html">Get started</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night" id="editions"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Targets and boards</p>
+    <h1>Start with a <span class="grad">Raspberry Pi Pico.</span></h1>
+    <p class="lead">Pico Preview is the first Embedded Workflow edition. It offers starters, toolchain setup and hardware checks for the Pico family.</p>
+    <div class="btn-row"><a class="btn primary" href="company-pico.html">Pico Preview</a><a class="btn ghost" href="#boards">Other hardware</a></div>
+  </div>
+  <figure class="screen shot"><a href="company-shot-verify.png" aria-label="Open the screenshot at full size"><img src="company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel on a Pico project. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
+    <figcaption>Hardware Verify in the Pico Preview beta.</figcaption></figure>
+</div></section>
+<section class="section" id="boards"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Other hardware</p><h2>Engineering examples</h2>
+    <p class="lead">These projects use the vendor’s tools and custom adapters. They show measured experiments on these boards. Only Pico has a preview edition.</p>
+  </div>
+  <div class="grid c3">
+    <div class="door reveal" style="--c:var(--you)"><h3>STM32F412G-DISCO</h3><p>A servo yaw stabiliser with an SG90 servo and a BNO085 sensor, no RTOS. Tuning involved 44 measured step responses.</p><p style="margin-top:auto;padding-top:12px"><a href="company-use-cases.html#stabiliser"><b>Tuning a controller in minutes &rarr;</b></a></p></div>
+    <div class="door reveal" style="--c:var(--agent);--d:.08s"><h3>TI CC2340R5 with CCS</h3><p>LP-EM-CC2340R5 LaunchPads, Code Composer Studio and the SimpleLink Low Power F3 SDK. EnergyTrace captures and a FreeRTOS task trace, shown in Variscope.</p><p style="margin-top:auto;padding-top:12px"><a href="company-use-cases.html#ble-power"><b>Where a BLE peripheral's current goes &rarr;</b></a><br><a href="company-use-cases.html#ble-pairing"><b>Why the first pairing failed &rarr;</b></a></p></div>
+    <div class="door reveal" style="--c:#db2777;--d:.16s"><h3>Waveshare RP2350-Plus</h3><p>SignalLab captures two ADC channels at 96,000 pairs a second, firmware built with the Pico SDK.</p><p style="margin-top:auto;padding-top:12px"><a href="company-use-cases.html#signallab-language"><b>Choosing between MicroPython and C &rarr;</b></a><br><a href="company-use-cases.html#signallab-variscope"><b>A saved trigger, offline &rarr;</b></a></p></div>
+  </div>
+  <details class="more" id="why-it-travels"><summary>What changes between boards?</summary><div class="inner"><p>The panel stays the same. Project adapters define build commands, programming methods, checks and the signals Variscope can display. <a href="company-how.html#adapters">How adapters work</a></p></div></details>
+</div></section>
+<span id="ask"></span><div id="together" class="exit-line wrap">
+  <h2>Building a board?</h2>
+  <a class="btn ghost" href="company-partners.html">For manufacturers &rarr;</a>
+  <a class="btn primary" data-when="contact-set" hidden href="company-contact.html?topic=target#feedback">Request a target</a>
+</div>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span><span class="brand-product">Embedded Workflow</span>
+      </a>
+
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-pico.html">Pico Preview</a></li>
+        <li><a href="company-targets.html">Targets and boards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="company-use-cases.html">Projects</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-variscope.html">Variscope</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li data-when="contact-set" hidden><a href="company-contact.html">Contact</a></li>
+        <li data-when="contact-unset"><a href="company-contact.html#feedback">Draft a note</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

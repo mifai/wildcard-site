@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore projects · Embedded Workflow by Wildcard</title>
+<meta name="description" content="Browse measured firmware experiments on Raspberry Pi Pico, STM32, Waveshare and TI boards. Each project includes evidence, limitations and a recipe.">
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-data.js"></script>
+<script defer src="company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="company-how.html">Product</a>
+    <a href="company-variscope.html">Variscope</a>
+    <a href="company-use-cases.html" aria-current="page">Explore</a>
+    <a href="company-partners.html">Partners</a>
+    <a class="nav-cta" href="company-pico.html">Get started</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<div data-index id="projects">
+<section class="hero sub night"><div class="wrap">
+  <div>
+    <p class="eyebrow">Explore</p>
+    <h1>Projects on <span class="grad">real boards.</span></h1>
+    <p class="lead">Choose a question to see the experiment and its measurements. Each project has a <a href="company-recipes.html">recipe</a> your agent can learn from.</p>
+
+  </div>
+
+</div></section>
+  <div class="project-grid wrap">
+    <a class="project" href="#rtos" style="--tone:#6be4dd">
+      <div class="project-art"><span>FreeRTOS</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M6 21h37m13 0h17m26 0h23m17 0h27M43 39h13m17 0h26m23 0h17M6 64h14m12 0h54m21 0h46M20 82h12m54 0h21m46 0h13" stroke-width="10"/></svg></div>
+      <div class="project-name"><small>Pico 2 W</small><h2>Which task ran on each core?</h2></div>
+    </a>
+    <a class="project" href="#stabiliser" style="--tone:#ffae67">
+      <div class="project-art"><span>Control loop</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M2 83H32C45 -19 61 4 75 38S104 47 115 38S137 41 146 40H172" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>STM32F412G-DISCO</small><h2>How fast can a servo settle?</h2></div>
+    </a>
+    <a class="project" href="#wireshark" style="--tone:#a6a0ff">
+      <div class="project-art"><span>Wireshark</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M71 31l49 -22 47 22 -47 22z M71 31v39l49 22 47 -22V31M120 53v39M5 28h40M18 48h39M3 68h42" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>Pico 2 W</small><h2>Can a packet move a 3D model?</h2></div>
+    </a>
+    <a class="project" href="#ble-power" style="--tone:#96e680">
+      <div class="project-art"><span>Bluetooth LE</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M3 81h17l2 -65h6l3 32h5l3 33h38l2 -65h6l3 32h5l3 33h38l2 -65h6l3 32h5l3 33h19" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>TI CC2340R5</small><h2>Where does the battery current go?</h2></div>
+    </a>
+    <a class="project" href="#ble-pairing" style="--tone:#fd92ac">
+      <div class="project-art"><span>FreeRTOS</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M3 24h42v17h44v-17h25M3 73h42V56h44v17h25M132 31l32 32m0 -32l-32 32" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>TI CC2340R5</small><h2>Why did pairing fail after an update?</h2></div>
+    </a>
+    <a class="project" href="#mqtt" style="--tone:#65caff">
+      <div class="project-art"><span>MQTT</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M1 54q12 -63 24 0t24 0 24 0 24 0M111 56q20 -20 40 0M98 43q33 -34 66 0M122 68q9 -10 18 0M131 80h.5" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>Pico 2 W</small><h2>How can I replay wireless sensor data?</h2></div>
+    </a>
+    <a class="project" href="#signallab-language" style="--tone:#ffb961">
+      <div class="project-art"><span>SignalLab</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M15 30h141M15 52h92M15 74h42" stroke-width="11"/></svg></div>
+      <div class="project-name"><small>Waveshare RP2350-Plus</small><h2>When is it worth moving to C?</h2></div>
+    </a>
+    <a class="project" href="#signallab-variscope" style="--tone:#67e7cb">
+      <div class="project-art"><span>SignalLab</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M4 59h9l7 -13 7 18 9 -7 11 2h18l8 -20 8 40 9 -66 11 75 11 -60 10 42 10 -28 9 23 9 -12 10 6h11" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>Waveshare RP2350-Plus</small><h2>What led up to the trigger?</h2></div>
+    </a>
+    <a class="project" href="#python-c" style="--tone:#8bb6ff">
+      <div class="project-art"><span>Flash verification</span><svg viewBox="0 0 176 100" aria-hidden="true"><path d="M11 25h59M11 48h43M11 71h59M99 49l19 20 42 -46" stroke-width="4"/></svg></div>
+      <div class="project-name"><small>Pico 2 W</small><h2>Which firmware is actually running?</h2></div>
+    </a>
+  </div>
+</div>
+<!-- ===================== rtos ===================== -->
+<section class="example" id="rtos" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-rtos">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">RTOS &middot; on a Pico</span>
+      <h2>See which FreeRTOS task runs on each core.</h2>
+      <p class="lead">Every task switch on both cores of a Pico running FreeRTOS SMP, recorded for two seconds and shown as a timeline with named tasks. No debug probe.</p>
+      <ul class="hi">
+        <li><b>6,608</b><span>task switches in one two-second recording, none lost</span></li>
+        <li><b>1 &micro;s</b><span>time resolution, from a timer both cores share</span></li>
+        <li><b>1 press</b><span>of Record gives one finished recording, without a manual Stop</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">What it revealed: the two idle tasks swap cores every millisecond, each time the network server wakes up. It was not visible any other way; the timeline simply showed it.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs: Tmr Svc 160, async_context_t 122, tcpip_thread 135, opc 2036, wifi 6, console 20, IDLE0 2066, IDLE1 2061."></a>
+      <figcaption><b>A screenshot of the panel: the whole two-second recording in Replay.</b> One row per task. Under the plot each task carries its number of runs: the server task <code>opc</code> 2036, the idle tasks 2066 and 2061. The two dashed marks are a caliper, 201.7 ms here. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid c2 reveal" style="margin-top:40px;align-items:start">
+    <figure class="screen shot">
+      <a href="company-shot-idle-swap.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of the recording, from 821.9 ms to 832.0 ms. Grey bars alternate between two neighbouring rows in each core's group, and short pink marks repeat about once a millisecond. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0. Two dashed marks span one longer pink bar and read 1.7 ms."></a>
+      <figcaption><b>The same recording at about ten milliseconds.</b> The grey bars are the two idle tasks. They change rows each time the server task <code>opc</code>, in pink, wakes. At the cursor the panel names them: IDLE1 on core 0 and IDLE0 on core 1. The caliper spans one longer run of <code>opc</code>, 1.7 ms. A screenshot. Click to open at full size.</figcaption>
+    </figure>
+    <figure class="screen shot">
+      <a href="company-shot-zoom.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-zoom.png" width="923" height="643" alt="Screenshot of Variscope in Replay, zoomed to about one millisecond of the same recording. A caliper spans one short run and reads 88 microseconds. At the cursor, labels name the running task on each core: Tmr Svc on core 0 and async_context_t on core 1."></a>
+      <figcaption><b>And at about one millisecond.</b> The caliper spans a single run of the server task <code>opc</code> on core 0: 88 &micro;s. At the cursor the panel names the task on each core, Tmr Svc on core 0 and async_context_t on core 1. A screenshot. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits <small>for the curious and the sceptical</small></summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>How it is built</h4>
+          <ul>
+            <li><b>A scheduler hook writing 4-byte records into per-core buffers.</b> Each core appends only to its own buffer, so the hook takes no lock.</li>
+            <li><b>Stable task IDs shared by firmware and host.</b> One table names the tasks before a capture starts. A mismatch refuses the capture instead of drawing wrong names.</li>
+            <li><b>A replaceable transport.</b> This project read the trace through its existing OPC UA server. A UART, USB or debugger memory read could do the same job.</li>
+          </ul>
+          <p>The firmware part costs 64 KiB of RAM and about 300 lines of C.</p>
+          <h4>What the trace showed</h4>
+          <ul>
+            <li>Both cores were mostly idle: about 98 % on core 0 and 93 % on core 1.</li>
+            <li>The server loop <code>opc</code> ran 1919 times on core 1 in 2 s.</li>
+            <li>In the first 121 ms, 113 of the 114 idle-to-idle switches on core 0 followed a start of <code>opc</code> on core 1 by 2&ndash;8 &micro;s.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Task</th><th class="num">Prio</th><th class="num">Core 0</th><th class="num">runs</th><th class="num">Core 1</th><th class="num">runs</th></tr></thead>
+              <tbody data-rtos-stats></tbody>
+            </table>
+          </div>
+          <p class="small" style="margin-top:10px">Share of the 2 s window and number of runs per task, computed on this page from the recording. The figures agree with those the Recipe quotes from Replay.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W (RP2350, two cores), FreeRTOS SMP kernel, Pico SDK 2.3.1, a Windows 11 host; 16 and 17 November 2026. Five 2-second captures, each about 6600 events, no lost records.</span></li>
+        <li><span class="k">Not checked</span><span>Interrupts and blocking causes are not traced. The hook's CPU cost was not measured. Only 2-second windows were run. The packaged files were not rebuilt as a package, and importing the recording into another project was not verified.</span></li>
+        <li><span class="k">In the package</span><span>The scheduler hook and task table, the kernel configuration, the adapter with its declaration, the check notes, and the two-second recording shown above.</span></li>
+        <li><span class="k">From the product</span><span>Build, Flash and Record, the per-core timeline in Replay, a Record that finishes by itself, recording export. The hook, the task table and the transport belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>freertos-smp-task-switch-trace.rcpk</code>, revision 3, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-rtos">Read the FreeRTOS trace recipe</a></p>
+</div></section>
+
+<!-- ===================== ble-power ===================== -->
+<section class="example alt flip" id="ble-power" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-ble-power">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Power &middot; on a TI CC2340R5</span>
+      <h2>Where a BLE peripheral's current goes.</h2>
+      <p class="lead">A coin-cell control unit stays connected over BLE for as long as it is switched on, so its connected current decides how long the cell lasts. It drew 1.72 mA. An EnergyTrace capture, reduced to one typical cycle and priced in microcoulombs, showed where the current went.</p>
+      <ul class="hi">
+        <li><b>1.72 mA</b><span>at the start. The radio, expected to be the main cost, was about 0.29 mA of it; the other 1.4 mA was CPU time.</span></li>
+        <li><b>0.88 mA</b><span>after firmware changes alone, on the unchanged 15 ms connection interval</span></li>
+        <li><b>0.33 mA</b><span>after the interval also went from 15 ms to 50 ms</span></li>
+        <li><b>16.46 &micro;C</b><span>for one final cycle of 49.9 ms: radio 16 % of the charge, CPU time around it 76 %</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">Two separate effects. The first 0.84 mA came off with the link unchanged. The rest comes from the slower link: 20 values a second instead of 66.7. That is a system decision with a price, not a free saving.</p>
+      <p class="note warn" style="margin-top:14px">Battery life was not measured. On a nominal 620 mAh cell the two currents work out to about 15 and about 78 days of connected time. That is arithmetic for comparison only.</p>
+    </div>
+    <figure class="screen reveal" style="--d:.1s">
+      <div class="fig-title"><b>One typical cycle of the final firmware</b><em>capture of 5 Dec 2026</em></div>
+      <div class="fig-pad plot-scroll"><svg class="plot" viewBox="0 0 520 300" role="img" aria-label="Measured current of one typical 49.9 ms cycle of the final firmware. Two short wakes rise from a floor near zero: a measuring wake from about 0.6 to 4 ms and a connection-event wake from about 10.4 to 13 ms, whose radio part reaches about 6 mA. The rest of the cycle is standby. A second line, the running charge, climbs in two steps to 16.46 microcoulombs."><rect class="band" x="39" y="20" width="31" height="248"/><rect class="band" x="127.6" y="20" width="23.4" height="248"/><line class="gridline" x1="34" x2="484" y1="268" y2="268"/><text x="27" y="272" text-anchor="end">0</text><line class="gridline" x1="34" x2="484" y1="206" y2="206"/><text x="27" y="210" text-anchor="end">2</text><line class="gridline" x1="34" x2="484" y1="144" y2="144"/><text x="27" y="148" text-anchor="end">4</text><line class="gridline" x1="34" x2="484" y1="82" y2="82"/><text x="27" y="86" text-anchor="end">6</text><line class="gridline" x1="34" x2="484" y1="20" y2="20"/><text x="27" y="24" text-anchor="end">8</text><text class="t2" x="491" y="272">0</text><text class="t2" x="491" y="189.3">6</text><text class="t2" x="491" y="106.7">12</text><text class="t2" x="491" y="24">18</text><text x="34" y="290" text-anchor="middle">0 ms</text><text x="124" y="290" text-anchor="middle">10 ms</text><text x="214" y="290" text-anchor="middle">20 ms</text><text x="304" y="290" text-anchor="middle">30 ms</text><text x="394" y="290" text-anchor="middle">40 ms</text><text x="484" y="290" text-anchor="middle">50 ms</text><text x="4" y="9">mA</text><text class="t2" x="518" y="9" text-anchor="end">&#181;C</text><line class="axis" x1="34" x2="484" y1="268" y2="268"/><path class="fill-you" d="M34.6 267.2 L35.7 267.1 L36.8 266.7 L37.9 266.9 L39.1 230.9 L40.2 169.4 L41.3 190.2 L42.4 208.5 L43.6 215.5 L44.7 215.3 L45.8 214.7 L46.9 214.6 L48.1 214.7 L49.2 215.2 L50.3 214.7 L51.4 181.9 L52.6 215.6 L53.7 216.2 L54.8 215.7 L55.9 211.2 L57.1 210.8 L58.2 210.2 L59.3 178.8 L60.4 186.7 L61.6 186.9 L62.7 186.6 L63.8 186.4 L64.9 184.6 L66.1 186.9 L67.2 187.4 L68.3 187.2 L69.4 187 L70.6 187.5 L71.7 267.1 L72.8 266.9 L73.9 266.9 L75.1 266.9 L76.2 266.7 L77.3 267.1 L78.4 267.3 L79.6 267.4 L80.7 267.1 L81.8 267 L82.9 267.1 L84.1 266.9 L85.2 266.9 L86.3 266.9 L87.4 267.2 L88.6 267.4 L89.7 267.2 L90.8 266.8 L91.9 266.9 L93.1 266.9 L94.2 267.1 L95.3 266.6 L96.4 266.9 L97.6 267.4 L98.7 267.1 L99.8 267.2 L100.9 266.9 L102.1 266.9 L103.2 266.9 L104.3 267 L105.4 267 L106.6 267.4 L107.7 267.1 L108.8 267.1 L109.9 267.1 L111.1 267.2 L112.2 266.8 L113.3 267.1 L114.4 266.8 L115.6 267.1 L116.7 267.3 L117.8 267.1 L118.9 267 L120.1 267 L121.2 266.9 L122.3 266.7 L123.4 267 L124.6 267 L125.7 266.9 L126.8 267.2 L127.9 228.8 L129.1 184.3 L130.2 188.2 L131.3 185.4 L132.4 185.5 L133.6 162.1 L134.7 96.8 L135.8 95.8 L136.9 62.2 L138.1 60.7 L139.2 86.1 L140.3 187.9 L141.4 187.2 L142.6 187.6 L143.7 186.9 L144.8 187.5 L145.9 187.1 L147.1 187.9 L148.2 187 L149.3 187.5 L150.4 187 L151.6 190.8 L152.7 267 L153.8 266.8 L154.9 267.1 L156.1 267.2 L157.2 267.3 L158.3 267.3 L159.4 266.9 L160.6 267.4 L161.7 267 L162.8 267.1 L163.9 266.6 L165.1 267.1 L166.2 267.2 L167.3 267.2 L168.4 267.2 L169.6 267.3 L170.7 267 L171.8 266.9 L172.9 267.1 L174.1 266.9 L175.2 267.2 L176.3 267 L177.4 267.1 L178.6 267.2 L179.7 267 L180.8 266.9 L181.9 267.1 L183.1 266.6 L184.2 266.8 L185.3 267.1 L186.4 267.2 L187.6 267.4 L188.7 267.1 L189.8 266.9 L190.9 266.9 L192.1 266.9 L193.2 266.8 L194.3 267 L195.4 267.1 L196.6 267.2 L197.7 267.2 L198.8 266.9 L199.9 266.9 L201.1 266.9 L202.2 266.7 L203.3 266.7 L204.4 267.1 L205.6 267.3 L206.7 267.1 L207.8 267.1 L208.9 267 L210.1 267 L211.2 266.9 L212.3 266.9 L213.4 266.9 L214.6 267.4 L215.7 267.1 L216.8 267.1 L217.9 267.2 L219.1 267 L220.2 266.9 L221.3 267 L222.4 266.7 L223.6 267.4 L224.7 267.2 L225.8 267.1 L226.9 267.1 L228.1 267 L229.2 266.8 L230.3 266.9 L231.4 267.1 L232.6 267 L233.7 267.1 L234.8 267.2 L235.9 267.2 L237.1 267.2 L238.2 267 L239.3 266.9 L240.4 267.1 L241.6 266.8 L242.7 266.9 L243.8 267.2 L244.9 267.2 L246.1 267.1 L247.2 267.1 L248.3 266.9 L249.4 267.1 L250.6 267.3 L251.7 266.7 L252.8 266.7 L253.9 267.1 L255.1 267.1 L256.2 267.1 L257.3 267.2 L258.4 266.9 L259.6 267.4 L260.7 267 L261.8 266.8 L262.9 267.2 L264.1 267.1 L265.2 267.2 L266.3 267.1 L267.4 266.8 L268.6 267.2 L269.7 267 L270.8 266.7 L271.9 266.6 L273.1 267.2 L274.2 267 L275.3 267.1 L276.4 267.1 L277.6 267.1 L278.7 267.1 L279.8 266.9 L280.9 266.9 L282.1 266.9 L283.2 267.2 L284.3 267.1 L285.4 267.1 L286.6 267.2 L287.7 267.2 L288.8 266.9 L289.9 267.1 L291.1 266.6 L292.2 266.9 L293.3 267 L294.4 267.1 L295.6 267.3 L296.7 267 L297.8 266.8 L298.9 267 L300.1 266.8 L301.2 266.9 L302.3 267.2 L303.4 267.1 L304.6 267.4 L305.7 267 L306.8 266.9 L307.9 266.9 L309.1 267 L310.2 266.7 L311.3 266.7 L312.4 267.1 L313.6 267.3 L314.7 267.2 L315.8 267.1 L316.9 266.8 L318.1 267 L319.2 266.9 L320.3 266.9 L321.4 267 L322.6 267.4 L323.7 267.2 L324.8 267 L325.9 267 L327.1 266.9 L328.2 266.9 L329.3 266.9 L330.4 266.6 L331.6 267.4 L332.7 267.2 L333.8 267.1 L334.9 267.1 L336.1 266.9 L337.2 266.9 L338.3 266.9 L339.4 267 L340.6 267 L341.7 267.2 L342.8 267.1 L343.9 267.2 L345.1 267.1 L346.2 267 L347.3 267 L348.4 267.3 L349.6 267.1 L350.7 267.2 L351.8 267.3 L352.9 267.2 L354.1 267.1 L355.2 266.9 L356.3 267 L357.4 267.1 L358.6 267.3 L359.7 266.7 L360.8 267.1 L361.9 267.2 L363.1 267.1 L364.2 267.1 L365.3 266.9 L366.4 266.8 L367.6 267.4 L368.7 266.7 L369.8 266.8 L370.9 267.1 L372.1 267.1 L373.2 267.1 L374.3 267 L375.4 266.8 L376.6 267.2 L377.7 267 L378.8 266.6 L379.9 266.6 L381.1 267.1 L382.2 267.1 L383.3 267.2 L384.4 267 L385.6 267.1 L386.7 267.2 L387.8 266.8 L388.9 266.9 L390.1 267 L391.2 267.2 L392.3 267.1 L393.4 267.2 L394.6 267.2 L395.7 267 L396.8 266.9 L397.9 267 L399.1 266.5 L400.2 267 L401.3 267.1 L402.4 267 L403.6 267.4 L404.7 266.9 L405.8 267 L406.9 266.9 L408.1 266.9 L409.2 266.9 L410.3 267.2 L411.4 267.1 L412.6 267.2 L413.7 267 L414.8 266.9 L415.9 266.9 L417.1 267.2 L418.2 266.6 L419.3 267 L420.4 267.1 L421.6 267.4 L422.7 267.2 L423.8 267 L424.9 267 L426.1 266.9 L427.2 266.9 L428.3 266.9 L429.4 267 L430.6 267.4 L431.7 267.2 L432.8 267.1 L433.9 267.2 L435.1 266.9 L436.2 267 L437.3 266.8 L438.4 266.8 L439.6 267.6 L440.7 267.3 L441.8 267.2 L442.9 267.2 L444.1 266.9 L445.2 267 L446.3 266.8 L447.4 266.8 L448.6 267.2 L449.7 267.2 L450.8 267 L451.9 267.1 L453.1 267.1 L454.2 266.9 L455.3 266.8 L456.4 267 L457.6 267 L458.7 267.2 L459.8 267.1 L460.9 267.1 L462.1 267.2 L463.2 267 L464.3 267 L465.4 266.7 L466.6 267.1 L467.7 266.7 L468.8 267.2 L469.9 267.1 L471.1 267.1 L472.2 267.1 L473.3 266.9 L474.4 266.8 L475.6 267.2 L476.7 266.8 L477.8 266.9 L478.9 267.2 L480.1 267.1 L481.2 267.1 L482.3 266.8 L483.4 267 L483.4 267 L482.3 267.3 L481.2 267.4 L480.1 267.2 L478.9 267.3 L477.8 267.2 L476.7 267.2 L475.6 267.6 L474.4 267.4 L473.3 267.3 L472.2 267.3 L471.1 267.3 L469.9 267.2 L468.8 267.2 L467.7 267.1 L466.6 267.7 L465.4 267.2 L464.3 267.3 L463.2 267.1 L462.1 267.2 L460.9 267.2 L459.8 267.2 L458.7 267.4 L457.6 267.2 L456.4 267.3 L455.3 267.2 L454.2 267.3 L453.1 267.2 L451.9 267.3 L450.8 267.3 L449.7 267.5 L448.6 267.4 L447.4 267.1 L446.3 267.3 L445.2 267.3 L444.1 267.1 L442.9 267.3 L441.8 267.3 L440.7 267.4 L439.6 267.8 L438.4 267.5 L437.3 267.1 L436.2 267.4 L435.1 267.2 L433.9 267.3 L432.8 267.2 L431.7 267.4 L430.6 267.7 L429.4 267.4 L428.3 267.1 L427.2 267.2 L426.1 267.2 L424.9 267.2 L423.8 267.2 L422.7 267.5 L421.6 267.6 L420.4 267.4 L419.3 267.1 L418.2 267 L417.1 267.3 L415.9 267 L414.8 267.2 L413.7 267.3 L412.6 267.6 L411.4 267.5 L410.3 267.3 L409.2 267.2 L408.1 267 L406.9 267.1 L405.8 267.3 L404.7 267.3 L403.6 267.7 L402.4 267.4 L401.3 267.2 L400.2 267.3 L399.1 266.9 L397.9 267.3 L396.8 267.1 L395.7 267.3 L394.6 267.3 L393.4 267.3 L392.3 267.2 L391.2 267.3 L390.1 267.2 L388.9 267.1 L387.8 267.1 L386.7 267.3 L385.6 267.4 L384.4 267.5 L383.3 267.3 L382.2 267.2 L381.1 267.3 L379.9 267.2 L378.8 267.3 L377.7 267.2 L376.6 267.6 L375.4 267.3 L374.3 267.3 L373.2 267.3 L372.1 267.3 L370.9 267.4 L369.8 267.1 L368.7 267.1 L367.6 267.6 L366.4 267.4 L365.3 267.3 L364.2 267.3 L363.1 267.2 L361.9 267.2 L360.8 267.2 L359.7 267.2 L358.6 267.5 L357.4 267.3 L356.3 267.1 L355.2 267.2 L354.1 267.3 L352.9 267.3 L351.8 267.4 L350.7 267.3 L349.6 267.3 L348.4 267.6 L347.3 267.2 L346.2 267.2 L345.1 267.4 L343.9 267.2 L342.8 267.2 L341.7 267.4 L340.6 267.2 L339.4 267.3 L338.3 267.1 L337.2 267.2 L336.1 267.3 L334.9 267.2 L333.8 267.3 L332.7 267.4 L331.6 267.5 L330.4 267.4 L329.3 267.2 L328.2 267.2 L327.1 267.3 L325.9 267.3 L324.8 267.3 L323.7 267.3 L322.6 267.5 L321.4 267.4 L320.3 267.1 L319.2 267 L318.1 267.3 L316.9 267.1 L315.8 267.2 L314.7 267.5 L313.6 267.6 L312.4 267.4 L311.3 267.1 L310.2 267.1 L309.1 267.2 L307.9 267.2 L306.8 267.2 L305.7 267.5 L304.6 267.6 L303.4 267.5 L302.3 267.3 L301.2 267.1 L300.1 267.1 L298.9 267.2 L297.8 267.3 L296.7 267.3 L295.6 267.6 L294.4 267.4 L293.3 267.2 L292.2 267.3 L291.1 267.1 L289.9 267.2 L288.8 267 L287.7 267.2 L286.6 267.5 L285.4 267.3 L284.3 267.2 L283.2 267.3 L282.1 267.1 L280.9 267.1 L279.8 267.2 L278.7 267.2 L277.6 267.4 L276.4 267.4 L275.3 267.2 L274.2 267.2 L273.1 267.2 L271.9 267.2 L270.8 267.3 L269.7 267.2 L268.6 267.7 L267.4 267.2 L266.3 267.3 L265.2 267.4 L264.1 267.2 L262.9 267.4 L261.8 267.1 L260.7 267.4 L259.6 267.8 L258.4 267.2 L257.3 267.4 L256.2 267.3 L255.1 267.3 L253.9 267.3 L252.8 267.1 L251.7 267.3 L250.6 267.4 L249.4 267.2 L248.3 267.2 L247.2 267.2 L246.1 267.2 L244.9 267.3 L243.8 267.2 L242.7 267.2 L241.6 267.5 L240.4 267.5 L239.3 267 L238.2 267.2 L237.1 267.3 L235.9 267.3 L234.8 267.3 L233.7 267.3 L232.6 267.2 L231.4 267.3 L230.3 267.3 L229.2 267.3 L228.1 267.3 L226.9 267.3 L225.8 267.3 L224.7 267.4 L223.6 267.6 L222.4 267.1 L221.3 267.2 L220.2 267.1 L219.1 267.2 L217.9 267.2 L216.8 267.2 L215.7 267.4 L214.6 267.5 L213.4 267.5 L212.3 267.1 L211.2 267.1 L210.1 267.2 L208.9 267.2 L207.8 267.3 L206.7 267.5 L205.6 267.6 L204.4 267.4 L203.3 267 L202.2 267.2 L201.1 267.1 L199.9 267.1 L198.8 267 L197.7 267.4 L196.6 267.7 L195.4 267.4 L194.3 267.3 L193.2 267.3 L192.1 267.2 L190.9 267.3 L189.8 267.2 L188.7 267.4 L187.6 267.6 L186.4 267.4 L185.3 267.2 L184.2 267.2 L183.1 267.3 L181.9 267.2 L180.8 267.2 L179.7 267.2 L178.6 267.6 L177.4 267.4 L176.3 267.3 L175.2 267.3 L174.1 267.1 L172.9 267.1 L171.8 267.4 L170.7 267.2 L169.6 267.8 L168.4 267.4 L167.3 267.3 L166.2 267.3 L165.1 267.3 L163.9 266.9 L162.8 267.3 L161.7 267.4 L160.6 267.6 L159.4 267.3 L158.3 267.4 L157.2 267.3 L156.1 267.3 L154.9 267.3 L153.8 267.1 L152.7 268 L151.6 268 L150.4 188.2 L149.3 188.9 L148.2 189.8 L147.1 189.1 L145.9 187.6 L144.8 188.3 L143.7 188.3 L142.6 188 L141.4 190.1 L140.3 189.6 L139.2 190.3 L138.1 61.2 L136.9 148.6 L135.8 180.1 L134.7 142.4 L133.6 223.8 L132.4 223.9 L131.3 188.9 L130.2 204.2 L129.1 229.2 L127.9 267.2 L126.8 267.3 L125.7 267.2 L124.6 267.4 L123.4 267.3 L122.3 267.3 L121.2 267.1 L120.1 267.2 L118.9 267.3 L117.8 267.3 L116.7 267.4 L115.6 267.4 L114.4 267 L113.3 267.2 L112.2 266.9 L111.1 267.3 L109.9 267.3 L108.8 267.3 L107.7 267.5 L106.6 267.6 L105.4 267.2 L104.3 267.1 L103.2 267.3 L102.1 267.2 L100.9 267.3 L99.8 267.3 L98.7 267.5 L97.6 267.5 L96.4 267.5 L95.3 267 L94.2 267.3 L93.1 267.2 L91.9 267.1 L90.8 267.1 L89.7 267.4 L88.6 267.6 L87.4 267.4 L86.3 267.2 L85.2 267.3 L84.1 267.1 L82.9 267.3 L81.8 267.2 L80.7 267.4 L79.6 267.8 L78.4 267.5 L77.3 267.3 L76.2 267.2 L75.1 267.2 L73.9 267.3 L72.8 267.3 L71.7 267.6 L70.6 266.8 L69.4 188.8 L68.3 188.6 L67.2 189.8 L66.1 188.9 L64.9 187 L63.8 187.2 L62.7 189.4 L61.6 189.9 L60.4 187.4 L59.3 186.3 L58.2 216.7 L57.1 216.5 L55.9 216.4 L54.8 216.7 L53.7 216.7 L52.6 216.9 L51.4 197.8 L50.3 215.6 L49.2 215.6 L48.1 215.6 L46.9 215.3 L45.8 215.5 L44.7 215.9 L43.6 216 L42.4 215.8 L41.3 201.1 L40.2 226.8 L39.1 267.2 L37.9 267.3 L36.8 266.9 L35.7 267.3 L34.6 267.4 Z"/><path class="trace on thin" d="M34.6 267.2 L35.7 267.1 L36.8 266.7 L37.9 266.9 L39.1 230.9 L40.2 169.4 L41.3 190.2 L42.4 208.5 L43.6 215.5 L44.7 215.3 L45.8 214.7 L46.9 214.6 L48.1 214.7 L49.2 215.2 L50.3 214.7 L51.4 181.9 L52.6 215.6 L53.7 216.2 L54.8 215.7 L55.9 211.2 L57.1 210.8 L58.2 210.2 L59.3 178.8 L60.4 186.7 L61.6 186.9 L62.7 186.6 L63.8 186.4 L64.9 184.6 L66.1 186.9 L67.2 187.4 L68.3 187.2 L69.4 187 L70.6 187.5 L71.7 267.1 L72.8 266.9 L73.9 266.9 L75.1 266.9 L76.2 266.7 L77.3 267.1 L78.4 267.3 L79.6 267.4 L80.7 267.1 L81.8 267 L82.9 267.1 L84.1 266.9 L85.2 266.9 L86.3 266.9 L87.4 267.2 L88.6 267.4 L89.7 267.2 L90.8 266.8 L91.9 266.9 L93.1 266.9 L94.2 267.1 L95.3 266.6 L96.4 266.9 L97.6 267.4 L98.7 267.1 L99.8 267.2 L100.9 266.9 L102.1 266.9 L103.2 266.9 L104.3 267 L105.4 267 L106.6 267.4 L107.7 267.1 L108.8 267.1 L109.9 267.1 L111.1 267.2 L112.2 266.8 L113.3 267.1 L114.4 266.8 L115.6 267.1 L116.7 267.3 L117.8 267.1 L118.9 267 L120.1 267 L121.2 266.9 L122.3 266.7 L123.4 267 L124.6 267 L125.7 266.9 L126.8 267.2 L127.9 228.8 L129.1 184.3 L130.2 188.2 L131.3 185.4 L132.4 185.5 L133.6 162.1 L134.7 96.8 L135.8 95.8 L136.9 62.2 L138.1 60.7 L139.2 86.1 L140.3 187.9 L141.4 187.2 L142.6 187.6 L143.7 186.9 L144.8 187.5 L145.9 187.1 L147.1 187.9 L148.2 187 L149.3 187.5 L150.4 187 L151.6 190.8 L152.7 267 L153.8 266.8 L154.9 267.1 L156.1 267.2 L157.2 267.3 L158.3 267.3 L159.4 266.9 L160.6 267.4 L161.7 267 L162.8 267.1 L163.9 266.6 L165.1 267.1 L166.2 267.2 L167.3 267.2 L168.4 267.2 L169.6 267.3 L170.7 267 L171.8 266.9 L172.9 267.1 L174.1 266.9 L175.2 267.2 L176.3 267 L177.4 267.1 L178.6 267.2 L179.7 267 L180.8 266.9 L181.9 267.1 L183.1 266.6 L184.2 266.8 L185.3 267.1 L186.4 267.2 L187.6 267.4 L188.7 267.1 L189.8 266.9 L190.9 266.9 L192.1 266.9 L193.2 266.8 L194.3 267 L195.4 267.1 L196.6 267.2 L197.7 267.2 L198.8 266.9 L199.9 266.9 L201.1 266.9 L202.2 266.7 L203.3 266.7 L204.4 267.1 L205.6 267.3 L206.7 267.1 L207.8 267.1 L208.9 267 L210.1 267 L211.2 266.9 L212.3 266.9 L213.4 266.9 L214.6 267.4 L215.7 267.1 L216.8 267.1 L217.9 267.2 L219.1 267 L220.2 266.9 L221.3 267 L222.4 266.7 L223.6 267.4 L224.7 267.2 L225.8 267.1 L226.9 267.1 L228.1 267 L229.2 266.8 L230.3 266.9 L231.4 267.1 L232.6 267 L233.7 267.1 L234.8 267.2 L235.9 267.2 L237.1 267.2 L238.2 267 L239.3 266.9 L240.4 267.1 L241.6 266.8 L242.7 266.9 L243.8 267.2 L244.9 267.2 L246.1 267.1 L247.2 267.1 L248.3 266.9 L249.4 267.1 L250.6 267.3 L251.7 266.7 L252.8 266.7 L253.9 267.1 L255.1 267.1 L256.2 267.1 L257.3 267.2 L258.4 266.9 L259.6 267.4 L260.7 267 L261.8 266.8 L262.9 267.2 L264.1 267.1 L265.2 267.2 L266.3 267.1 L267.4 266.8 L268.6 267.2 L269.7 267 L270.8 266.7 L271.9 266.6 L273.1 267.2 L274.2 267 L275.3 267.1 L276.4 267.1 L277.6 267.1 L278.7 267.1 L279.8 266.9 L280.9 266.9 L282.1 266.9 L283.2 267.2 L284.3 267.1 L285.4 267.1 L286.6 267.2 L287.7 267.2 L288.8 266.9 L289.9 267.1 L291.1 266.6 L292.2 266.9 L293.3 267 L294.4 267.1 L295.6 267.3 L296.7 267 L297.8 266.8 L298.9 267 L300.1 266.8 L301.2 266.9 L302.3 267.2 L303.4 267.1 L304.6 267.4 L305.7 267 L306.8 266.9 L307.9 266.9 L309.1 267 L310.2 266.7 L311.3 266.7 L312.4 267.1 L313.6 267.3 L314.7 267.2 L315.8 267.1 L316.9 266.8 L318.1 267 L319.2 266.9 L320.3 266.9 L321.4 267 L322.6 267.4 L323.7 267.2 L324.8 267 L325.9 267 L327.1 266.9 L328.2 266.9 L329.3 266.9 L330.4 266.6 L331.6 267.4 L332.7 267.2 L333.8 267.1 L334.9 267.1 L336.1 266.9 L337.2 266.9 L338.3 266.9 L339.4 267 L340.6 267 L341.7 267.2 L342.8 267.1 L343.9 267.2 L345.1 267.1 L346.2 267 L347.3 267 L348.4 267.3 L349.6 267.1 L350.7 267.2 L351.8 267.3 L352.9 267.2 L354.1 267.1 L355.2 266.9 L356.3 267 L357.4 267.1 L358.6 267.3 L359.7 266.7 L360.8 267.1 L361.9 267.2 L363.1 267.1 L364.2 267.1 L365.3 266.9 L366.4 266.8 L367.6 267.4 L368.7 266.7 L369.8 266.8 L370.9 267.1 L372.1 267.1 L373.2 267.1 L374.3 267 L375.4 266.8 L376.6 267.2 L377.7 267 L378.8 266.6 L379.9 266.6 L381.1 267.1 L382.2 267.1 L383.3 267.2 L384.4 267 L385.6 267.1 L386.7 267.2 L387.8 266.8 L388.9 266.9 L390.1 267 L391.2 267.2 L392.3 267.1 L393.4 267.2 L394.6 267.2 L395.7 267 L396.8 266.9 L397.9 267 L399.1 266.5 L400.2 267 L401.3 267.1 L402.4 267 L403.6 267.4 L404.7 266.9 L405.8 267 L406.9 266.9 L408.1 266.9 L409.2 266.9 L410.3 267.2 L411.4 267.1 L412.6 267.2 L413.7 267 L414.8 266.9 L415.9 266.9 L417.1 267.2 L418.2 266.6 L419.3 267 L420.4 267.1 L421.6 267.4 L422.7 267.2 L423.8 267 L424.9 267 L426.1 266.9 L427.2 266.9 L428.3 266.9 L429.4 267 L430.6 267.4 L431.7 267.2 L432.8 267.1 L433.9 267.2 L435.1 266.9 L436.2 267 L437.3 266.8 L438.4 266.8 L439.6 267.6 L440.7 267.3 L441.8 267.2 L442.9 267.2 L444.1 266.9 L445.2 267 L446.3 266.8 L447.4 266.8 L448.6 267.2 L449.7 267.2 L450.8 267 L451.9 267.1 L453.1 267.1 L454.2 266.9 L455.3 266.8 L456.4 267 L457.6 267 L458.7 267.2 L459.8 267.1 L460.9 267.1 L462.1 267.2 L463.2 267 L464.3 267 L465.4 266.7 L466.6 267.1 L467.7 266.7 L468.8 267.2 L469.9 267.1 L471.1 267.1 L472.2 267.1 L473.3 266.9 L474.4 266.8 L475.6 267.2 L476.7 266.8 L477.8 266.9 L478.9 267.2 L480.1 267.1 L481.2 267.1 L482.3 266.8 L483.4 267"/><path class="trace agent" d="M34.3 268 L36.5 267.9 L38.8 267.8 L41 261.9 L43.3 255.3 L45.5 249.5 L47.8 243.6 L50 237.8 L52.3 230.6 L54.5 224.9 L56.8 218.9 L59 212.1 L61.3 203 L63.5 194.1 L65.8 185 L68 176.1 L70.3 167.3 L72.5 166.8 L74.8 166.7 L77 166.6 L79.3 166.5 L81.5 166.5 L83.8 166.4 L86 166.3 L88.3 166.2 L90.5 166.1 L92.8 166 L95 165.9 L97.3 165.8 L99.5 165.7 L101.8 165.6 L104 165.5 L106.3 165.4 L108.5 165.3 L110.8 165.2 L113 165.1 L115.3 165 L117.5 164.9 L119.8 164.9 L122 164.8 L124.3 164.7 L126.5 164.6 L128.8 162.5 L131 153.8 L133.3 146.8 L135.5 131 L137.8 112.8 L140 98.8 L142.3 90 L144.5 81.1 L146.8 72.1 L149 63.3 L151.3 55 L153.5 55 L155.8 54.9 L158 54.8 L160.3 54.7 L162.5 54.6 L164.8 54.5 L167 54.4 L169.3 54.4 L171.5 54.3 L173.8 54.2 L176 54.1 L178.3 54 L180.5 53.9 L182.8 53.8 L185 53.7 L187.3 53.6 L189.5 53.5 L191.8 53.4 L194 53.3 L196.3 53.2 L198.5 53.2 L200.8 53 L203 52.9 L205.3 52.8 L207.5 52.8 L209.8 52.7 L212 52.6 L214.3 52.5 L216.5 52.4 L218.8 52.3 L221 52.2 L223.3 52.1 L225.5 52 L227.8 51.9 L230 51.8 L232.3 51.7 L234.5 51.6 L236.8 51.5 L239 51.4 L241.3 51.3 L243.5 51.2 L245.8 51.2 L248 51.1 L250.3 51 L252.5 50.9 L254.8 50.8 L257 50.7 L259.3 50.6 L261.5 50.5 L263.8 50.4 L266 50.3 L268.3 50.2 L270.5 50.2 L272.8 50 L275 49.9 L277.3 49.9 L279.5 49.8 L281.8 49.6 L284 49.6 L286.3 49.5 L288.5 49.4 L290.8 49.3 L293 49.2 L295.3 49.1 L297.5 49 L299.8 48.9 L302 48.8 L304.3 48.7 L306.5 48.6 L308.8 48.5 L311 48.4 L313.3 48.3 L315.5 48.2 L317.8 48.1 L320 48 L322.3 47.9 L324.5 47.9 L326.8 47.8 L329 47.7 L331.3 47.6 L333.5 47.5 L335.8 47.4 L338 47.3 L340.3 47.2 L342.5 47.1 L344.8 47 L347 46.9 L349.3 46.8 L351.5 46.7 L353.8 46.7 L356 46.5 L358.3 46.5 L360.5 46.4 L362.8 46.3 L365 46.2 L367.3 46.1 L369.5 46 L371.8 45.9 L374 45.8 L376.3 45.7 L378.5 45.6 L380.8 45.5 L383 45.4 L385.3 45.3 L387.5 45.2 L389.8 45.1 L392 45 L394.3 44.9 L396.5 44.8 L398.8 44.7 L401 44.6 L403.3 44.5 L405.5 44.5 L407.8 44.3 L410 44.2 L412.3 44.2 L414.5 44.1 L416.8 44 L419 43.9 L421.3 43.8 L423.5 43.7 L425.8 43.6 L428 43.5 L430.3 43.4 L432.5 43.3 L434.8 43.2 L437 43.1 L439.3 43 L441.5 43 L443.8 42.9 L446 42.8 L448.3 42.7 L450.5 42.6 L452.8 42.5 L455 42.4 L457.3 42.3 L459.5 42.2 L461.8 42.1 L464 42 L466.3 41.9 L468.5 41.8 L470.8 41.7 L473 41.6 L475.3 41.6 L477.5 41.4 L479.8 41.4 L482 41.3 L482.9 41.2"/><text class="lbl" x="37.6" y="32">measuring wake</text><text class="lbl" x="161.8" y="32">connection event, with the radio</text><text class="lbl" x="304" y="260">standby</text><text class="lbl t2" x="479.5" y="59.2" text-anchor="end">charge: 16.46 &#181;C</text></svg></div>
+      <figcaption><b>Measured current of one 49.9 ms cycle, and the charge it adds up to.</b> All cycles of the capture averaged sample by sample, after subtraction of a constant 455 &micro;A test load. Orange: current in mA. Blue: running charge in &micro;C. A chart of the Recipe's data, not a screenshot.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid c2 reveal" style="margin-top:40px;align-items:start">
+    <figure class="screen">
+      <div class="fig-title"><b>What each change bought</b><em>average current, &micro;A</em></div>
+      <ul class="bars">
+        <li><span class="lab">Baseline: 15 ms interval, one notification per event</span><span class="bar" style="--v:100"></span><span class="val">1716</span></li>
+        <li><span class="lab">Re-arm the ADC buffer driver's two interrupt masks before each conversion</span><span class="bar" style="--v:56.5"></span><span class="val">970</span></li>
+        <li><span class="lab">Measure and send once per connection event, woken by the event</span><span class="bar" style="--v:51.8"></span><span class="val">889</span></li>
+        <li><span class="lab">Internal LF RC oscillator instead of the 32.768 kHz crystal</span><span class="bar" style="--v:51.5"></span><span class="val">883</span></li>
+        <li><span class="lab">Power the sensor only for a 1 ms settling wait and the conversion</span><span class="bar" style="--v:56"></span><span class="val">961</span></li>
+        <li class="sep"><span class="lab">50 ms interval; measure in a separate short wake before each event</span><span class="bar" style="--v:18.6"></span><span class="val">320</span></li>
+        <li><span class="lab">Newer SDK and compiler, same design (318 rebuilt on the old pair)</span><span class="bar" style="--v:17.5"></span><span class="val">301</span></li>
+        <li class="on"><span class="lab">Final capture, 5 Dec 2026</span><span class="bar" style="--v:19.2"></span><span class="val">330</span></li>
+      </ul>
+      <figcaption><b>The connected peripheral on a LaunchPad with no sensor fitted, step by step.</b> Above the dashed line the link is unchanged at 15 ms. Captures made days apart differed by a few percent with no explanation, so compare within one session. Numbers from the Recipe.</figcaption>
+    </figure>
+    <div>
+      <div class="table-scroll">
+        <table class="data-table compact">
+          <thead><tr><th>Part of the final cycle</th><th class="num">Time</th><th class="num">Charge</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr><td class="wrap">Measuring wake: sensor on, settling wait, ADC burst, notification queued</td><td class="num">3.47 ms</td><td class="num">7.29 &micro;C</td><td class="num">44 %</td></tr>
+            <tr><td class="wrap">Connection-event wake, including 0.46 ms of radio</td><td class="num">2.59 ms</td><td class="num">7.91 &micro;C</td><td class="num">48 %</td></tr>
+            <tr><td>Standby</td><td class="num">43.82 ms</td><td class="num">1.27 &micro;C</td><td class="num">8 %</td></tr>
+            <tr class="on"><td>Whole cycle</td><td class="num">49.88 ms</td><td class="num">16.46 &micro;C</td><td class="num">330 &micro;A avg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">By current level: CPU running 55 %, CPU idle with clocks on 21 %, radio 16 %, standby 8 %. The levels are measured. What the firmware does inside one level is an interpretation and needs a debugger timeline.</p>
+    </div>
+  </div>
+
+  <details class="more reveal">
+    <summary>The method, four SDK findings, and the limits <small>for the curious and the sceptical</small></summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>The method</h4>
+          <ul>
+            <li><b>Capture from the command line.</b> EnergyTrace runs without the IDE through TI's <code>stune</code> tool, at a fixed 256,000 samples a second.</li>
+            <li><b>Subtract the floor,</b> then find the wakes and average all cycles of a capture sample by sample. One real cycle is kept beside the average, so an averaging artefact can be told from a real feature.</li>
+            <li><b>Name the parts by current level:</b> standby, CPU idle with clocks on, CPU running, radio.</li>
+            <li><b>Price each part in microcoulombs.</b> Charge per cycle makes two link rates comparable: here a cycle costs 12.5 to 16.5 &micro;C whether it happens every 15 ms or every 50 ms.</li>
+            <li><b>Show it in Variscope.</b> A host-only adapter feeds the cycle as three traces with one marker per part. It opens no device.</li>
+          </ul>
+          <h4>What did not lower the current</h4>
+          <ul>
+            <li>The oscillator change made no difference on a board that has the crystal (883 against 889 &micro;A).</li>
+            <li>Powering the sensor only when needed adds cost on a bench without a sensor: the 1 ms wait is CPU idle time.</li>
+            <li>The SDK and compiler move changed nothing measurable.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Four findings about the TI SDK</h4>
+          <ul>
+            <li><b>The ADC buffer driver loses its two interrupt masks in standby.</b> Each conversion then timed out after 25 ms with standby held off. That was the 1.65 mA plateau of the first measurement.</li>
+            <li><b>An LF crystal that is selected but absent keeps the chip awake.</b> Read from the SDK source; its consequence was emulated, not reproduced with a missing crystal.</li>
+            <li><b>A wake for an RTOS delay waits for the next tick.</b> One wake per connection event, posted from the event itself, replaced it.</li>
+            <li><b>The ADC pin's digital input buffer stays on between conversions.</b> About 0.3 mA of floor current at a mid-range input voltage.</li>
+          </ul>
+          <p>Observed on SimpleLink Low Power F3 SDK 9.12.00.19. The Recipe gives each one with its conditions.</p>
+          <h4>A trap in the instrument</h4>
+          <p>EnergyTrace hid the start of a wake that follows a long sleep, so the 50 ms firmware first read 0.21 to 0.24 mA when it really drew 0.32 mA. A constant load of about 0.5 mA on the supply keeps the reading off zero. The cause is not established.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Two LP-EM-CC2340R5 LaunchPads on LP-XDS110ET probes, at room temperature; Code Composer Studio 20.5.1 and 21.1.0; SimpleLink Low Power F3 SDK 9.12.00.19 and 9.21.00.36; 30 November to 6 December 2026. One or two captures of 3 to 20 s per figure.</span></li>
+        <li><span class="k">Not checked</span><span>No real sensor was fitted, so its current is in none of the numbers. Nothing was measured on a battery, on a custom board or over temperature. The final 330 &micro;A may read a little low because of the instrument's blind spot.</span></li>
+        <li><span class="k">In the package</span><span>Every number with its date and conditions, the final cycle as a data file and as a recording, and the host-only adapter in a copy edited for sharing and run once. The firmware is not included; its changes are described as techniques.</span></li>
+        <li><span class="k">From the product</span><span>The scope view with markers, a Record that closes by itself, recording export and import. The capture, the cycle extraction and the part names belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>ble-peripheral-current-typical-cycle.rcpk</code>, revision 2, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-ble-power">Read the BLE current recipe</a></p>
+</div></section>
+
+<!-- ===================== ble-pairing ===================== -->
+<section class="example" id="ble-pairing" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-ble-pairing">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">RTOS &middot; on a TI CC2340R5</span>
+      <h2>Why the first BLE pairing failed after an SDK update.</h2>
+      <p class="lead">Two units pair once with LE Secure Connections and keep the bond. After the move to a newer SDK the first pairing failed: the central lost the link with HCI reason 0x08, a connection timeout, in the middle of pairing. A small trace of FreeRTOS task activity showed what the central was doing.</p>
+      <ul class="hi">
+        <li><b>600.8 ms</b><span>one task, the stack's pairing worker, ran without any other task being switched in. Timer service at priority 5, the default of the new SDK.</span></li>
+        <li><b>~600 ms</b><span>the timer service and both application tasks stayed ready (597 to 608 ms). The BLE stack task did not run.</span></li>
+        <li><b>14.4 ms</b><span>the longest slice of the same work with the timer service at priority 9. The bond was saved.</span></li>
+        <li><b>300 ms</b><span>supervision timeout, set for fast loss detection and already active during pairing</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">Two conditions together: a timer service that could not preempt the pairing worker, and a link timeout shorter than the worker's 600 ms.</p>
+      <p class="note warn" style="margin-top:14px">Each setting was run once, on the same pair of boards. That the stack is woken through the timer service is a reading of the records. A second fix, a relaxed timeout until the bond is saved, is described and was not tested.</p>
+    </div>
+    <figure class="screen reveal" style="--d:.1s">
+      <div class="fig-title"><b>Which task had the CPU</b><em>runs of 10 Dec 2026</em></div>
+      <div class="fig-pad plot-scroll"><svg class="plot states" viewBox="0 0 520 266" role="img" aria-label="Which task had the CPU before the stop, for the two runs. With the timer service at priority 5 the pairing worker runs as one unbroken bar of about 600 milliseconds while the BLE stack and the timer service do not run; the link is lost 15 milliseconds after it ends. With the timer service at priority 9 the same work is cut into short slices, with the BLE stack and the timer service running between them every 15 milliseconds, and the bond is saved."><text class="rowlabel on" x="4" y="18">Timer service at priority 5: link lost</text><rect class="unrec" x="112" y="26" width="10" height="90"/><text class="rowlabel" x="4" y="37">BLE stack <tspan class="pr">9</tspan></text><line class="gridline" x1="112" x2="512" y1="41" y2="41"/><rect class="c-agent" x="122" y="29" width="0.7" height="9"/><rect class="c-agent" x="126.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="131.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="136.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="141" y="29" width="0.6" height="9"/><rect class="c-agent" x="145.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="150.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="155.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="160.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="165" y="29" width="0.6" height="9"/><rect class="c-agent" x="169.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="174.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="179.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="184.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="189" y="29" width="0.6" height="9"/><rect class="c-agent" x="193.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="198.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="203.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="208.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="213" y="29" width="0.6" height="9"/><rect class="c-agent" x="217.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="222.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="227.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="232.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="237" y="29" width="0.6" height="9"/><rect class="c-agent" x="241.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="246.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="251.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="256.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="261" y="29" width="0.6" height="9"/><rect class="c-agent" x="265.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="270.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="275.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="280.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="285" y="29" width="0.6" height="9"/><rect class="c-agent" x="289.8" y="29" width="0.6" height="9"/><rect class="c-agent" x="294.6" y="29" width="0.6" height="9"/><rect class="c-agent" x="299.4" y="29" width="0.6" height="9"/><rect class="c-agent" x="304.2" y="29" width="0.6" height="9"/><rect class="c-agent" x="309" y="29" width="0.6" height="9"/><rect class="c-agent" x="313.8" y="29" width="0.7" height="9"/><rect class="c-agent" x="506.7" y="29" width="1.1" height="9"/><rect class="c-agent" x="510.7" y="29" width="1.2" height="9"/><text class="rowlabel" x="4" y="52">Timer service <tspan class="pr">5</tspan></text><line class="gridline" x1="112" x2="512" y1="56" y2="56"/><rect class="c-you" x="122.1" y="44" width="0.7" height="9"/><rect class="c-you" x="126.6" y="44" width="0.8" height="9"/><rect class="c-you" x="131.4" y="44" width="0.8" height="9"/><rect class="c-you" x="136.2" y="44" width="0.8" height="9"/><rect class="c-you" x="141" y="44" width="0.8" height="9"/><rect class="c-you" x="145.8" y="44" width="0.8" height="9"/><rect class="c-you" x="150.6" y="44" width="0.8" height="9"/><rect class="c-you" x="155.4" y="44" width="0.8" height="9"/><rect class="c-you" x="160.2" y="44" width="0.8" height="9"/><rect class="c-you" x="165" y="44" width="0.8" height="9"/><rect class="c-you" x="169.8" y="44" width="0.8" height="9"/><rect class="c-you" x="174.6" y="44" width="0.8" height="9"/><rect class="c-you" x="179.4" y="44" width="0.8" height="9"/><rect class="c-you" x="184.2" y="44" width="0.8" height="9"/><rect class="c-you" x="189" y="44" width="0.8" height="9"/><rect class="c-you" x="193.8" y="44" width="0.8" height="9"/><rect class="c-you" x="198.6" y="44" width="0.8" height="9"/><rect class="c-you" x="203.4" y="44" width="0.8" height="9"/><rect class="c-you" x="208.2" y="44" width="0.8" height="9"/><rect class="c-you" x="213" y="44" width="0.8" height="9"/><rect class="c-you" x="217.8" y="44" width="0.8" height="9"/><rect class="c-you" x="222.6" y="44" width="0.8" height="9"/><rect class="c-you" x="227.4" y="44" width="0.8" height="9"/><rect class="c-you" x="232.2" y="44" width="0.8" height="9"/><rect class="c-you" x="237" y="44" width="0.8" height="9"/><rect class="c-you" x="241.8" y="44" width="0.8" height="9"/><rect class="c-you" x="246.6" y="44" width="0.8" height="9"/><rect class="c-you" x="251.4" y="44" width="0.8" height="9"/><rect class="c-you" x="256.2" y="44" width="0.8" height="9"/><rect class="c-you" x="261" y="44" width="0.8" height="9"/><rect class="c-you" x="265.8" y="44" width="0.8" height="9"/><rect class="c-you" x="270.6" y="44" width="0.8" height="9"/><rect class="c-you" x="275.4" y="44" width="0.8" height="9"/><rect class="c-you" x="280.2" y="44" width="0.8" height="9"/><rect class="c-you" x="285" y="44" width="0.8" height="9"/><rect class="c-you" x="289.8" y="44" width="0.8" height="9"/><rect class="c-you" x="294.6" y="44" width="0.8" height="9"/><rect class="c-you" x="299.4" y="44" width="0.8" height="9"/><rect class="c-you" x="304.2" y="44" width="0.8" height="9"/><rect class="c-you" x="309" y="44" width="0.8" height="9"/><rect class="c-you" x="313.8" y="44" width="0.6" height="9"/><rect class="c-you" x="507.1" y="44" width="0.8" height="9"/><rect class="c-you" x="510.7" y="44" width="0.6" height="9"/><rect class="c-you" x="512" y="44" width="0.6" height="9"/><text class="rowlabel" x="4" y="67">Pairing worker <tspan class="pr">8</tspan></text><line class="gridline" x1="112" x2="512" y1="71" y2="71"/><rect class="c-pink" x="314.5" y="59" width="192.2" height="9"/><rect class="c-pink" x="507.1" y="59" width="0.6" height="9"/><text class="rowlabel" x="4" y="82">App task A <tspan class="pr">2</tspan></text><line class="gridline" x1="112" x2="512" y1="86" y2="86"/><rect class="c-dim" x="124.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="127.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="130.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="133.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="137.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="140.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="143.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="146.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="149.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="153.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="156.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="159.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="162.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="165.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="169.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="172.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="175.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="178.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="181.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="185.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="188.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="191.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="194.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="197.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="201.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="204.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="207.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="210.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="213.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="217.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="220.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="223.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="226.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="229.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="233.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="236.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="239.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="242.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="245.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="249.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="252.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="255.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="258.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="261.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="265.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="268.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="271.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="274.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="277.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="281.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="284.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="287.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="290.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="293.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="297.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="300.3" y="74" width="0.6" height="9"/><rect class="c-dim" x="303.5" y="74" width="0.6" height="9"/><rect class="c-dim" x="306.7" y="74" width="0.6" height="9"/><rect class="c-dim" x="309.9" y="74" width="0.6" height="9"/><rect class="c-dim" x="313.1" y="74" width="0.6" height="9"/><rect class="c-dim" x="507.4" y="74" width="1.7" height="9"/><rect class="c-dim" x="512" y="74" width="0.6" height="9"/><text class="rowlabel" x="4" y="97">App task B <tspan class="pr">1</tspan></text><line class="gridline" x1="112" x2="512" y1="101" y2="101"/><rect class="c-dim" x="509" y="89" width="0.6" height="9"/><rect class="c-dim" x="512" y="89" width="0.6" height="9"/><text class="rowlabel" x="4" y="112">Idle <tspan class="pr">0</tspan></text><line class="gridline" x1="112" x2="512" y1="116" y2="116"/><rect class="c-idle" x="122.2" y="104" width="40.5" height="9"/><rect class="c-idle" x="163" y="104" width="66.9" height="9"/><rect class="c-idle" x="230.2" y="104" width="66.9" height="9"/><rect class="c-idle" x="297.4" y="104" width="16.4" height="9"/><rect class="c-idle" x="509.1" y="104" width="1.7" height="9"/><text class="rowlabel on" x="4" y="140">Timer service at priority 9: bond saved</text><rect class="unrec" x="112" y="148" width="117.2" height="90"/><text class="rowlabel" x="4" y="159">BLE stack <tspan class="pr">9</tspan></text><line class="gridline" x1="112" x2="512" y1="163" y2="163"/><rect class="c-agent" x="229.2" y="151" width="0.6" height="9"/><rect class="c-agent" x="233.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="238.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="243.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="248.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="253.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="257.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="262.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="267.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="272.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="277.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="281.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="286.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="291.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="296.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="301.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="305.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="310.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="315.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="320.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="325.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="329.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="334.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="339.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="344.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="349.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="353.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="358.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="363.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="368.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="373.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="377.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="382.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="387.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="392.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="397.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="401.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="406.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="411.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="416.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="421.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="425.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="427.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="430.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="435.5" y="151" width="1.9" height="9"/><rect class="c-agent" x="440.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="445.1" y="151" width="1.1" height="9"/><rect class="c-agent" x="449.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="454.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="459.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="464.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="469.1" y="151" width="0.6" height="9"/><rect class="c-agent" x="473.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="478.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="483.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="488.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="493.1" y="151" width="0.7" height="9"/><rect class="c-agent" x="497.9" y="151" width="0.6" height="9"/><rect class="c-agent" x="501.3" y="151" width="0.6" height="9"/><rect class="c-agent" x="502.7" y="151" width="0.6" height="9"/><rect class="c-agent" x="507.5" y="151" width="0.6" height="9"/><rect class="c-agent" x="509.2" y="151" width="3" height="9"/><text class="rowlabel" x="4" y="174">Timer service <tspan class="pr">9</tspan></text><line class="gridline" x1="112" x2="512" y1="178" y2="178"/><rect class="c-you" x="233.8" y="166" width="0.6" height="9"/><rect class="c-you" x="238.6" y="166" width="0.6" height="9"/><rect class="c-you" x="243.4" y="166" width="0.6" height="9"/><rect class="c-you" x="248.2" y="166" width="0.6" height="9"/><rect class="c-you" x="253" y="166" width="0.6" height="9"/><rect class="c-you" x="257.8" y="166" width="0.6" height="9"/><rect class="c-you" x="262.6" y="166" width="0.6" height="9"/><rect class="c-you" x="267.4" y="166" width="0.6" height="9"/><rect class="c-you" x="272.2" y="166" width="0.6" height="9"/><rect class="c-you" x="277" y="166" width="0.6" height="9"/><rect class="c-you" x="281.8" y="166" width="0.6" height="9"/><rect class="c-you" x="286.6" y="166" width="0.6" height="9"/><rect class="c-you" x="291.4" y="166" width="0.6" height="9"/><rect class="c-you" x="296.2" y="166" width="0.6" height="9"/><rect class="c-you" x="301" y="166" width="0.6" height="9"/><rect class="c-you" x="305.8" y="166" width="0.6" height="9"/><rect class="c-you" x="310.6" y="166" width="0.6" height="9"/><rect class="c-you" x="315.4" y="166" width="0.6" height="9"/><rect class="c-you" x="320.2" y="166" width="0.6" height="9"/><rect class="c-you" x="325" y="166" width="0.6" height="9"/><rect class="c-you" x="329.8" y="166" width="0.6" height="9"/><rect class="c-you" x="334.6" y="166" width="0.6" height="9"/><rect class="c-you" x="339.4" y="166" width="0.6" height="9"/><rect class="c-you" x="344.2" y="166" width="0.6" height="9"/><rect class="c-you" x="349" y="166" width="0.6" height="9"/><rect class="c-you" x="353.8" y="166" width="0.6" height="9"/><rect class="c-you" x="358.6" y="166" width="0.6" height="9"/><rect class="c-you" x="363.4" y="166" width="0.6" height="9"/><rect class="c-you" x="368.2" y="166" width="0.6" height="9"/><rect class="c-you" x="373" y="166" width="0.6" height="9"/><rect class="c-you" x="377.8" y="166" width="0.6" height="9"/><rect class="c-you" x="382.6" y="166" width="0.6" height="9"/><rect class="c-you" x="387.4" y="166" width="0.6" height="9"/><rect class="c-you" x="392.2" y="166" width="0.6" height="9"/><rect class="c-you" x="397" y="166" width="0.6" height="9"/><rect class="c-you" x="401.8" y="166" width="0.6" height="9"/><rect class="c-you" x="406.6" y="166" width="0.6" height="9"/><rect class="c-you" x="411.4" y="166" width="0.6" height="9"/><rect class="c-you" x="416.2" y="166" width="0.6" height="9"/><rect class="c-you" x="421" y="166" width="0.6" height="9"/><rect class="c-you" x="425.8" y="166" width="0.6" height="9"/><rect class="c-you" x="430.7" y="166" width="0.6" height="9"/><rect class="c-you" x="435.5" y="166" width="0.6" height="9"/><rect class="c-you" x="440.3" y="166" width="0.6" height="9"/><rect class="c-you" x="445.1" y="166" width="0.6" height="9"/><rect class="c-you" x="449.8" y="166" width="0.6" height="9"/><rect class="c-you" x="454.7" y="166" width="0.6" height="9"/><rect class="c-you" x="459.5" y="166" width="0.6" height="9"/><rect class="c-you" x="464.2" y="166" width="0.6" height="9"/><rect class="c-you" x="469.1" y="166" width="0.6" height="9"/><rect class="c-you" x="473.9" y="166" width="0.6" height="9"/><rect class="c-you" x="478.7" y="166" width="0.6" height="9"/><rect class="c-you" x="483.5" y="166" width="0.6" height="9"/><rect class="c-you" x="488.3" y="166" width="0.6" height="9"/><rect class="c-you" x="493.1" y="166" width="0.6" height="9"/><rect class="c-you" x="497.9" y="166" width="0.6" height="9"/><rect class="c-you" x="501.2" y="166" width="0.6" height="9"/><rect class="c-you" x="502.7" y="166" width="0.6" height="9"/><rect class="c-you" x="507.4" y="166" width="0.6" height="9"/><rect class="c-you" x="509.2" y="166" width="0.6" height="9"/><text class="rowlabel" x="4" y="189">Pairing worker <tspan class="pr">8</tspan></text><line class="gridline" x1="112" x2="512" y1="193" y2="193"/><rect class="c-pink" x="229.2" y="181" width="198.8" height="9"/><text class="rowlabel" x="4" y="204">App task A <tspan class="pr">2</tspan></text><line class="gridline" x1="112" x2="512" y1="208" y2="208"/><rect class="c-dim" x="427.4" y="196" width="1.7" height="9"/><rect class="c-dim" x="431.8" y="196" width="0.6" height="9"/><rect class="c-dim" x="435" y="196" width="0.6" height="9"/><rect class="c-dim" x="438.2" y="196" width="0.6" height="9"/><rect class="c-dim" x="441.4" y="196" width="0.6" height="9"/><rect class="c-dim" x="444.6" y="196" width="0.6" height="9"/><rect class="c-dim" x="447.8" y="196" width="0.6" height="9"/><rect class="c-dim" x="451" y="196" width="0.6" height="9"/><rect class="c-dim" x="454.2" y="196" width="0.6" height="9"/><rect class="c-dim" x="457.4" y="196" width="0.6" height="9"/><rect class="c-dim" x="460.6" y="196" width="0.6" height="9"/><rect class="c-dim" x="463.8" y="196" width="0.6" height="9"/><rect class="c-dim" x="467" y="196" width="0.6" height="9"/><rect class="c-dim" x="470.2" y="196" width="0.6" height="9"/><rect class="c-dim" x="473.4" y="196" width="0.6" height="9"/><rect class="c-dim" x="476.6" y="196" width="0.6" height="9"/><rect class="c-dim" x="479.8" y="196" width="0.6" height="9"/><rect class="c-dim" x="483" y="196" width="0.6" height="9"/><rect class="c-dim" x="486.2" y="196" width="0.6" height="9"/><rect class="c-dim" x="489.4" y="196" width="0.6" height="9"/><rect class="c-dim" x="492.6" y="196" width="0.6" height="9"/><rect class="c-dim" x="495.8" y="196" width="0.6" height="9"/><rect class="c-dim" x="499" y="196" width="0.6" height="9"/><rect class="c-dim" x="502.2" y="196" width="0.6" height="9"/><rect class="c-dim" x="505.4" y="196" width="0.6" height="9"/><rect class="c-dim" x="508.6" y="196" width="0.6" height="9"/><rect class="c-dim" x="511.9" y="196" width="0.6" height="9"/><text class="rowlabel" x="4" y="219">App task B <tspan class="pr">1</tspan></text><line class="gridline" x1="112" x2="512" y1="223" y2="223"/><rect class="c-dim" x="429.1" y="211" width="0.6" height="9"/><rect class="c-dim" x="511.6" y="211" width="0.9" height="9"/><text class="rowlabel" x="4" y="234">Idle <tspan class="pr">0</tspan></text><line class="gridline" x1="112" x2="512" y1="238" y2="238"/><rect class="c-idle" x="429.2" y="226" width="1.5" height="9"/><rect class="c-idle" x="431.1" y="226" width="4.5" height="9"/><rect class="c-idle" x="437.5" y="226" width="2.8" height="9"/><rect class="c-idle" x="440.7" y="226" width="4.4" height="9"/><rect class="c-idle" x="446.2" y="226" width="13.3" height="9"/><rect class="c-idle" x="459.8" y="226" width="7.2" height="9"/><rect class="c-idle" x="467.3" y="226" width="1.8" height="9"/><rect class="c-idle" x="469.4" y="226" width="9.3" height="9"/><rect class="c-idle" x="479.1" y="226" width="4.5" height="9"/><rect class="c-idle" x="484.1" y="226" width="4.2" height="9"/><rect class="c-idle" x="488.9" y="226" width="4.3" height="9"/><rect class="c-idle" x="493.8" y="226" width="4.1" height="9"/><rect class="c-idle" x="498.4" y="226" width="2.9" height="9"/><rect class="c-idle" x="501.6" y="226" width="1.2" height="9"/><rect class="c-idle" x="503.2" y="226" width="6.1" height="9"/><text x="128" y="258" text-anchor="middle">-1200 ms</text><text x="224" y="258" text-anchor="middle">-900 ms</text><text x="320" y="258" text-anchor="middle">-600 ms</text><text x="416" y="258" text-anchor="middle">-300 ms</text><text x="512" y="258" text-anchor="end">stop</text></svg></div>
+      <figcaption><b>Running time of each task before the stop, for the two runs.</b> The number after a name is the task's priority. Top: the pairing worker (pink) runs for 600.8 ms without a break and the link is lost 15 ms after it ends. Bottom: the same work in slices, with the BLE stack and the timer service between them. The shaded start is before the first record. A chart of the Recipe's two trace dumps, not a screenshot.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How the trace works, what it shows, and the limits</summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>How it was found</h4>
+          <ul>
+            <li><b>Record only what the kernel already reports.</b> Two FreeRTOS trace hooks store one 32-bit word each time a task gets the CPU or becomes ready, in a RAM ring of 640 records.</li>
+            <li><b>Bound the window to the event.</b> The trace is armed when the link is established and frozen once, when the link is lost or the bond is saved. Nothing is sent over a port during the run.</li>
+            <li><b>Read it with the debugger</b> and keep the dump as a file.</li>
+            <li><b>Turn records into states on the host.</b> Running is recorded directly. Ready is derived from the ready records and the task priorities. A host-only adapter shows one row per task in Variscope: solid while running, hatched while ready.</li>
+            <li><b>Change one thing and compare.</b> The diagnostic build lowered the timer service from 9 to 5 when the link came up; the comparison run left it at 9.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>The order of events at priority 5</h4>
+          <ol>
+            <li>The timer service is switched in and makes the BLE stack ready.</li>
+            <li>The BLE stack, priority 9, preempts it.</li>
+            <li>The BLE stack makes the pairing worker ready and blocks.</li>
+            <li>The pairing worker, priority 8, gets the CPU ahead of the preempted timer service, priority 5.</li>
+          </ol>
+          <p>From then on the timer service is ready and does not run for 604 ms. The BLE stack gets no ready record until the worker is done.</p>
+          <h4>Why it is easy to miss</h4>
+          <p>The long computation runs only when there is no bond yet, so units bonded earlier are not affected until they pair again. This follows from how bonding works and was not separately tested.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Two LP-EM-CC2340R5 LaunchPads; the trace ran on the central. SimpleLink Low Power F3 SDK 9.21.00.36 LTS, TI Arm Clang 5.1.1, Code Composer Studio 21.1; 10 December 2026, one first pairing per setting.</span></li>
+        <li><span class="k">Not checked</span><span>Interrupts are not traced, and the cost of the hooks was not measured. The ring holds only the last 0.9 to 1.2 s. The failure was reproduced by lowering the priority at run time, not with an unmodified build of the new SDK. The trace does not show the radio side: that the 600 ms of silence expired the timeout is the explanation, in agreement with HCI 0x08 and with the fix.</span></li>
+        <li><span class="k">In the package</span><span>The trace code, the host-only adapter, the two raw dumps with neutral task names, a script that recomputes every number, and two recordings that were exported, imported back and read offline.</span></li>
+        <li><span class="k">From the product</span><span>The one-row-per-task timeline in Variscope, recording export and import. The hooks, the readout and the state rules belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>freertos-task-state-trace-ble-pairing.rcpk</code>, revision 2, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-ble-pairing">Read the pairing trace recipe</a></p>
+</div></section>
+
+<!-- ===================== signallab-language ===================== -->
+<section class="example alt flip" id="signallab-language" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-signallab-language">Read recipe &rarr;</a></nav>
+  <div>
+    <div class="reveal" style="max-width:820px">
+      <span class="tag">Firmware language &middot; on a Waveshare RP2350-Plus</span>
+      <h2>When did the measurements justify moving from MicroPython to C?</h2>
+      <p class="lead">MicroPython was an explicit requirement of this instrument project, SignalLab. So it got one bounded optimization trial under the full workload, and the failing measurements were kept. The same job then went to a native C version on the same board.</p>
+      <ul class="hi">
+        <li><b>96,000</b><span>A/B pairs a second to stream, with a filtered preview, a 1,024-pair FFT ten times a second, two outputs running and a filter change every 100 ms</span></li>
+        <li><b>5 min</b><span>the C version sustained it: 3,000 filter changes and no reported ADC overruns</span></li>
+        <li><b>29.64 ms</b><span>99th percentile of a whole change in that run: begin, set, validate, commit and read-back</span></li>
+      </ul>
+      <p class="note warn" style="margin-top:22px">One workload on one board. It is not a general comparison of the two languages: without live configuration traffic the MicroPython version had delivered 586,683 consecutive pairs in a short run.</p>
+    </div>
+    <div class="reveal" style="margin-top:26px">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Firmware</th><th class="num">Consecutive pairs</th><th class="num">DSP reports</th><th class="num">Changes</th><th>What ended the run</th></tr></thead>
+          <tbody>
+            <tr><td>MicroPython, original</td><td class="num">125,952</td><td class="num">14</td><td class="num">11</td><td class="wrap">ADC overrun. The device reported 2,287 overwritten pairs.</td></tr>
+            <tr><td>MicroPython, optimized</td><td class="num">172,544</td><td class="num">18</td><td class="num">14</td><td class="wrap">USB disconnected before the 15-second target. After reconnecting, the board reported a watchdog timeout.</td></tr>
+            <tr class="on"><td>Native C</td><td class="num">28,807,575</td><td class="num">3,001</td><td class="num">3,000</td><td class="wrap">Completed the five-minute window and acknowledged Stop. No reported ADC overruns.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">The three board runs, as the Recipe reports them. The more pairs of the optimized run came before a different failure, so they do not establish a speed-up.</p>
+    </div>
+  </div>
+
+  <details class="more reveal">
+    <summary>The workload, the trial, and the limits</summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>Give both versions the same job</h4>
+          <p>The question was whether an operator can change a filter while watching a two-channel signal and keep a continuous recording. So the test counts consecutive pairs and complete DSP reports, times whole changes, and requires Stop to drain the tail. Reducing the command traffic would have changed the operator's workload.</p>
+          <h4>One bounded trial for MicroPython</h4>
+          <p>The baseline's last report put DSP computation at about 14 ms and DSP sending at about 12.5 ms. The candidate processed both channels in one fixed-point loop, reused buffers and grouped USB submissions. All 13 host tests passed and 57,344 arithmetic outputs matched the previous loop. On the board the run ended in a reset under watchdog supervision. Its precise cause is unknown.</p>
+        </div>
+        <div>
+          <h4>The C version had a defect too</h4>
+          <p>An early C run delivered the traffic and timed out on Stop. After paired DMA shutdown was corrected, 24 consecutive starts and stops passed. In the five-minute run the peak backlog was 1,458 of 32,768 pairs.</p>
+          <h4>Know which image produced each result</h4>
+          <p>The two versions are two Build configurations of one project. After each switch the written bytes were verified, and the running application was asked which implementation it is. Selecting a Build configuration identifies the next build; only the programmed bytes and the application's own reply identify what was tested.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Waveshare RP2350-Plus 16 MB (RP2350A), a Windows host, Pico SDK 2.3.1 for the C version. The runs are those behind the decision of 9 December 2026.</span></li>
+        <li><span class="k">Not checked</span><span>The five-minute interval was the development budget; a one-hour run is still open. Electrical timing was not measured. The exact cause of the reset is unknown. Whether the customer accepts the change of firmware language is open.</span></li>
+        <li><span class="k">In the package</span><span>The three board traces, the host workload and its latency calculation, extracts of the filter, USB and native processing code, and the two Build configurations with tool locations replaced by placeholders.</span></li>
+        <li><span class="k">From the product</span><span>Two Build configurations in one project, Build &amp; Flash with verification of the written bytes. The instrument, its protocol and the workload harness belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>signallab-micropython-to-c.rcpk</code>, revision 1. Shared from ADan / SignalLab; reuse terms are not specified.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-signallab-language">Read the language decision recipe</a></p>
+</div></section>
+
+<!-- ===================== signallab-variscope ===================== -->
+<section class="example" id="signallab-variscope" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-signallab-variscope">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Instrument &middot; on a Waveshare RP2350-Plus</span>
+      <h2>Tune in the browser. Investigate a saved trigger offline.</h2>
+      <p class="lead">The SignalLab instrument has its own browser client for setup and live tuning. Variscope was added for the engineer who takes over the investigation: the adapter and the recordings live with the project, so a colleague can reopen a named shot from the Library with the board disconnected.</p>
+      <ul class="hi">
+        <li><b>96 kHz</b><span>single shot of 16,384 A/B pairs, saved, exported, imported back and read offline</span></li>
+        <li><b>128 ms</b><span>the trigger, at pair 12,288, after 75 % of the window</span></li>
+        <li><b>32 ms</b><span>before the trigger: select channel B and those 32 ms in Replay, and look at their spectrum</span></li>
+        <li><b>24 kHz</b><span>a separate, continuous run of 26,220 pairs is the evidence for the browser client</span></li>
+      </ul>
+      <p class="note warn" style="margin-top:22px">Two different acquisitions: the browser evidence is the 24 kHz run, the Variscope recording is the 96 kHz shot. The recorded checks covered both channels and the first, trigger and last events. They made no spectral measurement of the 32 ms; that is an analysis the reader can do on the saved samples.</p>
+    </div>
+    <figure class="screen reveal" style="--d:.1s">
+      <div class="fig-title"><b>The saved shot on its time axis</b><em>diagram</em></div>
+      <div class="fig-pad plot-scroll"><svg class="plot" viewBox="0 0 520 132" role="img" aria-label="Diagram of the saved single shot on its time axis: 16,384 pairs from 0 to 170.656 milliseconds. The trigger is at 128.000 milliseconds, pair 12,288, after 75 percent of the window. The 32 milliseconds before it, from 96 to 128 milliseconds, are marked as the interval for the spectrum."><rect class="rowband dim" x="12" y="46" width="496" height="34" rx="4"/><rect class="rowband" x="291" y="46" width="93" height="34"/><line class="cursor" x1="12" x2="12" y1="34" y2="90"/><text class="lbl" x="12" y="28" text-anchor="start">first sample</text><text x="12" y="108" text-anchor="start">pair 0</text><line class="cursor" x1="384" x2="384" y1="18" y2="90"/><text class="lbl" x="384" y="12" text-anchor="middle">trigger 128.000 ms</text><text x="384" y="108" text-anchor="middle">pair 12,288</text><line class="cursor" x1="508" x2="508" y1="34" y2="90"/><text class="lbl" x="508" y="28" text-anchor="end">last 170.656 ms</text><text x="508" y="108" text-anchor="end">pair 16,383</text><text class="lbl" x="337.5" y="67" text-anchor="middle">32 ms</text><text x="151.5" y="67" text-anchor="middle">75 % of the window before the trigger</text><text x="291" y="126" text-anchor="middle">96 ms</text></svg></div>
+      <figcaption><b>A diagram of the positions the Recipe reports.</b> The trigger is a free trigger: it marks a position in the record whatever the voltage at that instant. Time comes from the board's sample index and rate, so USB download time does not move it. Not a trace.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How the shot reached Replay, and the limits</summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>From the board to Replay</h4>
+          <ol>
+            <li><b>On the board,</b> the ADC alternates two inputs at a nominal 96,000 pairs a second into a continuous ring. The single-shot code waits for the pre-trigger pairs, records the trigger, waits for the tail and sends the retained window in 32 blocks.</li>
+            <li><b>In shared host code,</b> the browser's bridge and the Variscope adapter use the same serial client and the same checked sample decoder.</li>
+            <li><b>In the adapter,</b> each A/B pair becomes one sample frame. After the samples it sends first-sample, trigger and last-sample events; the last one completes the recording's fixed window.</li>
+          </ol>
+          <h4>The order mattered</h4>
+          <p>In two earlier trials all 16,384 pairs arrived and Record still needed a manual Stop. With the final event, Record completed by itself and Device control stayed connected.</p>
+        </div>
+        <div>
+          <h4>Two clients, one port</h4>
+          <p>The browser client and Variscope take turns owning the instrument's USB port: stop and disconnect in one before connecting in the other. Saving a recording and releasing the port are separate actions.</p>
+          <h4>Why both</h4>
+          <p>The browser's live FFT answers a bench question about the spectrum the firmware computes for channel A. Replay answers a different one, after the fact: what was on channel B just before the trigger.</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Waveshare RP2350-Plus 16 MB running the native C firmware; the shot of 9 December 2026, read back offline on 10 December.</span></li>
+        <li><span class="k">Not checked</span><span>The trigger's physical accuracy against an independent reference was not measured, and the ADC counts are uncalibrated. The export and import were checked within one installation. A separate trial with an external trigger input timed out without an edge; its Record completed with no samples and a no-trigger result.</span></li>
+        <li><span class="k">In the package</span><span>The adapter, its declaration and launcher, the shared host code, the firmware's trigger code, the 96 kHz recording and a summary of the browser run.</span></li>
+        <li><span class="k">From the product</span><span>Device control for the adapter's settings, a Record that completes at the last sample, the Library, recording export and import, cursors and the spectrum in Replay. The instrument, its protocol and its browser client belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>signallab-browser-and-variscope.rcpk</code>, revision 3. Shared from ADan / SignalLab; reuse terms are not specified.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-signallab-variscope">Read the browser-and-Variscope recipe</a></p>
+</div></section>
+
+<!-- ===================== wireshark ===================== -->
+<section class="example alt flip" id="wireshark" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-wireshark">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Networking &middot; on a Pico</span>
+      <h2>A network packet moves a 3D model.</h2>
+      <p class="lead">The board sends sensor messages over Wi-Fi. Instead of subscribing to them, the project reads them straight out of captured network traffic, and the board's 3D model on screen follows the real board.</p>
+      <ul class="hi">
+        <li><b>925</b><span>frames in a 46-second recording, all valid, replayed afterwards</span></li>
+        <li><b>30</b><span>channels and one 3D view from one small message</span></li>
+        <li><b>0.1 ms</b><span>or less median delay behind a direct subscription, after one fix found by measuring</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">The reusable trick: change where the data comes from, keep the decoder and the view. Only one part of one adapter was swapped.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="company-shot-3d.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-3d.png" width="784" height="776" alt="Screenshot of Variscope in Live mode. A 3D model of the sensor board with three gauges for temperature, humidity and pressure; below it the readings 25.55 C, 56.33 %RH and 1012.5 hPa."></a>
+      <figcaption><b>A screenshot of the panel: the board's 3D model and its gauges, live.</b> Here the view is fed by the project's MQTT adapter. The Recipe feeds the same decoder and the same view from captured network traffic. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>One message, end to end</h4>
+      <ol>
+        <li>The board publishes one JSON sensor message every 50 ms to an MQTT broker.</li>
+        <li>TShark extracts the payload of each message with the same filter and field you would use in Wireshark.</li>
+        <li>The adapter hands each payload to the project's <em>existing</em> decoder, which checks the device and the data and places samples by the device's own clock.</li>
+        <li>The decoder computes orientation; the values drive a 3D board model and its gauges.</li>
+      </ol>
+      <h4>Two engineering notes from the bench</h4>
+      <ul>
+        <li>TShark's standard capture stage lagged a median 333 ms behind the subscription. A capture helper in immediate mode brought the adapter to 0.0&ndash;0.1 ms.</li>
+        <li>After a Wi-Fi loss, out-of-order TCP segments silenced the MQTT dissection. A TShark reassembly option fixed it on a real capture.</li>
+      </ul>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W with native C firmware, Windows 11, Mosquitto, TShark and Npcap; 25 November 2026. In a 10-minute run neither path missed a message.</span></li>
+        <li><span class="k">Not checked</span><span>Windows with Npcap only; the capture host must see the traffic. With several topics on one connection a frame can carry other topics' payloads; the remedy is described, not implemented. No automatic restart. No recording is included.</span></li>
+        <li><span class="k">In the package</span><span>The capture-based adapter and the MQTT adapter it derives from, the capture helper, a 3D board model, self-tests, the measurement tools and their results.</span></li>
+        <li><span class="k">From the product</span><span>Live, Record, Stop and Replay, and the Spatial view that shows a model. The decoder, the orientation estimate and the capture path belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>wireshark-mqtt-packet-to-3d-model.rcpk</code>, revision 3, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-wireshark">Read the packet-to-3D recipe</a></p>
+</div></section>
+
+<!-- ===================== mqtt ===================== -->
+<section class="example" id="mqtt" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-mqtt">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Sensors &middot; on a Pico</span>
+      <h2>Sensor readings over Wi&#8209;Fi, as graphs you can replay.</h2>
+      <p class="lead">A Pico reads motion, humidity, pressure and temperature and publishes them over Wi-Fi. A project adapter turns the messages into ten plotted channels, and the recording stays for later.</p>
+      <ul class="hi">
+        <li><b>10</b><span>plotted channels from three small sensors</span></li>
+        <li><b>1,482</b><span>positions over 74.1 seconds in one capture, none flagged as bad</span></li>
+        <li><b>2</b><span>firmware versions feeding the same graphs: MicroPython and native C</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">The careful part: the host checks who is sending before it accepts the data, and a missing reading stays missing instead of becoming a fake zero.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
+      <figcaption><b>A screenshot of Variscope, live, on this project.</b> Taken later with the project's current adapter, so it shows more channels than the Recipe's ten. No raw recording is bundled with the Recipe. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>The reusable pattern</h4>
+      <ul>
+        <li><b>The device identifies and timestamps its data.</b> Each message carries device and application identity, a boot ID, an advancing sequence and device time. Device time, not arrival time, places a sample on the graph.</li>
+        <li><b>The host validates the selected source.</b> The first actual message's identity is checked before it is accepted. An MQTT connection alone does not establish the intended source.</li>
+        <li><b>Honest data handling.</b> Invalid readings are null with explicit validity. A restart of the board ends the capture instead of splicing two runs.</li>
+      </ul>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W with MPU-6050, AHT20 and BMP280 sensors, Windows, a Mosquitto broker. Both producers were checked on hardware.</span></li>
+        <li><span class="k">Not checked</span><span>No calibrated accuracy claim. Recovery from a network drop was not tested. The sanitised copies in the package were not hardware-tested.</span></li>
+        <li><span class="k">In the package</span><span>Both producers, the adapter with its declaration, a configuration template and offline tests, Verify and build helpers, a summary of the evidence.</span></li>
+        <li><span class="k">From the product</span><span>Source selection and admission, recording storage, and Replay. The message format, the identity checks and the decoder belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>pico-mqtt-sensors-to-replay.rcpk</code>, revision 2, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-mqtt">Read the MQTT sensors recipe</a></p>
+</div></section>
+
+<!-- ===================== python-c ===================== -->
+<section class="example alt flip" id="python-c" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-python-c">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag">Verification &middot; on a Pico</span>
+      <h2>Which firmware is running after Flash?</h2>
+      <p class="lead">A flash had verified byte for byte, and the board did not respond. The project keeps a MicroPython and a native C implementation of one application, so its Verify has to establish which application actually started and whether it publishes fresh data.</p>
+      <ul class="hi">
+        <li><b>2</b><span>implementations of one application under one build recipe</span></li>
+        <li><b>3</b><span>fresh messages from the same boot, with advancing sequence numbers and device time, before Verify says pass</span></li>
+        <li><b>1</b><span>shared contract, so the same graphs work with either version</span></li>
+      </ul>
+      <p class="note" style="margin-top:22px">Three kinds of evidence, kept apart: the bytes that were programmed, the identity the running application reports over USB, and fresh measurements from that same boot. Only the last two say that the application runs.</p>
+    </div>
+    <figure class="screen shot reveal" style="--d:.1s">
+      <a href="company-shot-configs.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-configs.png" width="634" height="344" alt="Screenshot of the Project settings window on the Build tile, Current settings tab. The Build configuration list is open and offers three entries: Official MicroPython v1.29.0 for Pico 2 W, Application files, and C / Pico SDK (Arm), which is selected. The toolchain line reads Arm GNU 15.2 / Pico SDK 2.3.1."></a>
+      <figcaption><b>A screenshot of the project's build settings.</b> One project, one list of build configurations: the official MicroPython for the Pico 2 W, the Python application files, and C with the Pico SDK. The window also notes that what is on the board matches the latest successful build. Click to open at full size.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, what was checked, and the limits</summary>
+    <div class="inner">
+      <h4>How Verify follows the artifact</h4>
+      <p>Verify selects its check from the artifact recorded for the Flash being verified. For the native C build it checks the ELF against its receipt and reads the application identity embedded in it. The running firmware reports its application hash, device ID and boot ID over USB. Verify then requires three fresh MQTT messages with those identifiers. The MicroPython build has its own check, derived from the packaged application files.</p>
+      <h4>What had to be coordinated</h4>
+      <ul>
+        <li><b>Separate implementations, separate outputs.</b> Python stays where it was; C lives beside it. The working Python files did not need to move.</li>
+        <li><b>Flash and Verify follow the artifact.</b> Each route programs and checks the kind of output that was actually built and kept.</li>
+        <li><b>A shared contract for consumers.</b> Both implementations declare the same message format and transport, and the observation adapter requires both.</li>
+      </ul>
+      <p>Adding a build configuration is not the whole job: Flash, Verify and every consumer of the firmware's data have to be prepared with it. Compatibility is judged against the firmware that was actually flashed, not against the latest edit.</p>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>Pico 2 W, Windows, Pico SDK 2.3.1, Arm GNU toolchain 15.2.Rel1. Both implementations checked on the board; the native route passed full Hardware Verify and a real Record, Stop and Replay.</span></li>
+        <li><span class="k">Not checked</span><span>Automatic switching of the expected application identity between Python and C is not implemented. The sanitised files were not built or flashed.</span></li>
+        <li><span class="k">In the package</span><span>Both producers, the Build, Flash and Verify implementations, the observation adapter with tests, an adaptation guide. Outputs that carried credentials are omitted.</span></li>
+        <li><span class="k">From the product</span><span>Build configurations under one recipe, per-stage Flash and Verify adapters, the Hardware Verify run, and compatibility judged from the recorded Flash.</span></li>
+        <li><span class="k">Recipe</span><span><code>python-and-c-in-one-pico-project.rcpk</code>, revision 3, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-python-c">Read the verify-after-Flash recipe</a></p>
+</div></section>
+
+<!-- ===================== stabiliser ===================== -->
+<section class="example" id="stabiliser" data-entry><div class="wrap">
+  <nav class="return" aria-label="Project links"><a href="#projects">&larr; All projects</a><a href="company-recipes.html#r-stabiliser">Read recipe &rarr;</a></nav>
+  <div class="split top">
+    <div class="reveal">
+      <span class="tag warn">Control &middot; on an STM32 board</span>
+      <h2>Tuning a controller in rounds of a few minutes.</h2>
+      <p class="lead">A servo has to hold a sensor at a set angle. The control loop runs on the device. With the agent in the loop, six candidate settings were compared in one short round, and the device itself did the measuring.</p>
+      <figure class="screen diagram" style="margin-top:22px">
+        <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers." aria-label="Open the full diagram of the control loop">
+          <svg class="loop-mini" viewBox="0 0 420 172" role="img" aria-label="Simplified drawing of the control loop. The setpoint minus the measured angle goes into the controller with the gains Kp, Ki and Kd. The controller drives the SG90 servo. The turning of the body adds to the servo's angle. The BNO085 sensor measures the result and feeds it back.">
+            <defs><marker id="lm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <text class="s" x="2" y="46">setpoint</text>
+            <line class="l" x1="4" y1="58" x2="43" y2="58" marker-end="url(#lm-ah)"/>
+            <circle class="b" cx="54" cy="58" r="9"/>
+            <text class="s" x="62" y="82">&#8722;</text>
+            <line class="l" x1="63" y1="58" x2="84" y2="58" marker-end="url(#lm-ah)"/>
+            <rect class="b tune" x="86" y="34" width="110" height="48" rx="6"/>
+            <text class="t" x="141" y="54" text-anchor="middle">Controller</text>
+            <text class="g" x="141" y="71" text-anchor="middle">Kp &#183; Ki &#183; Kd</text>
+            <line class="l" x1="196" y1="58" x2="216" y2="58" marker-end="url(#lm-ah)"/>
+            <rect class="b" x="218" y="34" width="70" height="48" rx="6"/>
+            <text class="t" x="253" y="54" text-anchor="middle">Servo</text>
+            <text class="s" x="253" y="71" text-anchor="middle">SG90</text>
+            <line class="l" x1="288" y1="58" x2="311" y2="58" marker-end="url(#lm-ah)"/>
+            <circle class="b" cx="322" cy="58" r="9"/>
+            <text class="s" x="322" y="12" text-anchor="middle">the body turns</text>
+            <line class="l" x1="322" y1="18" x2="322" y2="47" marker-end="url(#lm-ah)"/>
+            <line class="l" x1="331" y1="58" x2="414" y2="58" marker-end="url(#lm-ah)"/>
+            <text class="s" x="374" y="48" text-anchor="middle">sensor angle</text>
+            <circle class="dot" cx="392" cy="58" r="2.6"/>
+            <path class="l" d="M392,58 V140 H284" marker-end="url(#lm-ah)"/>
+            <rect class="b" x="182" y="116" width="100" height="48" rx="6"/>
+            <text class="t" x="232" y="136" text-anchor="middle">Sensor</text>
+            <text class="s" x="232" y="153" text-anchor="middle">BNO085</text>
+            <path class="l" d="M182,140 H54 V69" marker-end="url(#lm-ah)"/>
+            <text class="s" x="118" y="132" text-anchor="middle">measured angle</text>
+          </svg>
+        </a>
+        <figcaption><b>What is being tuned.</b> The loop runs on the board. It turns the servo against the turning of the body, so the sensor keeps its angle. Kp, Ki and Kd are the three numbers of each setting compared here. A simplified drawing. <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></figcaption>
+      </figure>
+      <ul class="hi">
+        <li><b>2.5 min</b><span>for a round of six candidates, four test steps each</span></li>
+        <li><b>0.18 s</b><span>or less to settle with the chosen setting; the defaults needed 0.33 s or more</span></li>
+        <li><b>44</b><span>steps measured, and the numbers checked again from the recording</span></li>
+      </ul>
+      <p class="note warn" style="margin-top:22px">This one ran on an STM32 board. It is an engineering example; there is no STM32 edition to download.</p>
+    </div>
+    <figure class="screen reveal" style="--d:.1s" data-step-explorer>
+      <div class="fig-title"><b>Recorded step responses</b><em>31 Oct 2026</em></div>
+      <div class="fig-pad">
+        <div class="seg" data-seg role="group" aria-label="Candidate setting, Kp / Ki / Kd"></div>
+        <div data-plot style="margin-top:12px"><p class="muted small">The plot of the recorded responses needs JavaScript.</p></div>
+      </div>
+      <p class="hoverline" data-hover></p>
+      <dl class="readout" data-readout></dl>
+      <figcaption><b>The sensor's angle after a +20&deg; step, for three candidate settings.</b> Pick one to compare. The dashed line is the target; the green band is the &plusmn;1&deg; goal. Measured data, not a drawing.</figcaption>
+    </figure>
+  </div>
+
+  <details class="more reveal">
+    <summary>How it works, the controller, all 44 steps, and the limits</summary>
+    <div class="inner">
+      <div class="split top">
+        <div>
+          <h4>What made it work</h4>
+          <ul>
+            <li><b>Telemetry with the controller's internals.</b> One record every 10 ms carries setpoint, measurement, error, output and the P, I and D terms separately.</li>
+            <li><b>Every setting command answers with all settings,</b> so the panel shows what the device actually holds.</li>
+            <li><b>Step metrics measured on the device.</b> <code>step 10</code> opens a 3 s window; the controller reports rise, overshoot and settling in one line.</li>
+            <li><b>Identify recommends, it does not apply.</b> It measures the servo and proposes gains; the decision stays with the engineer.</li>
+          </ul>
+          <h4>What did not work</h4>
+          <ul>
+            <li>Raising Kp to speed the loop up. Speed came from Ki, and the dead time limits Ki.</li>
+            <li>Kd. It added noise, not damping.</li>
+            <li>Choosing from one round. The same setting gave 0&ndash;5 %, 0&ndash;13 % and 0&ndash;8 % overshoot in three rounds.</li>
+            <li>A disturbance feed-forward. It caused a 2&deg;, 3 Hz oscillation at rest and was not solved.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="screen" data-step-dots>
+            <div class="fig-pad"><div data-plot><p class="muted small">The plot needs JavaScript. The table below carries the same measurements.</p></div></div>
+            <p class="scr-cap"><b>All 44 steps.</b> One row per setting (Kp / Ki / Kd) and round. Left: time to stay within 1&deg;. Right: overshoot. The highlighted row is the Identify proposal.</p>
+          </div>
+          <div class="table-scroll" style="margin-top:14px">
+            <table class="data-table compact">
+              <thead><tr><th>Round</th><th>Kp / Ki / Kd</th><th class="num">Rise, s</th><th class="num">Overshoot, %</th><th class="num">Within 1&deg;, s</th></tr></thead>
+              <tbody data-step-table></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h4 style="margin-top:26px">The controller</h4>
+      <p>The whole control law, as it runs on the board on every sensor frame. <a href="company-diagram-stabiliser.svg" data-zoom="The control loop of the yaw stabiliser, with the firmware's default numbers.">Open the full diagram</a></p>
+      <div class="split top" style="margin-top:14px">
+        <div>
+          <pre class="preview-text law" tabindex="0" aria-label="The control law">e   = wrap180(r &#8722; &#968;)
+e&#8242;  = e less the deadband &#177;band    <span class="c">continuous at its edge</span>
+u   = 1500 + dir&#183;(Kp&#183;e&#8242; + I + D)   <span class="c">&#181;s of servo pulse</span>
+I  += (Ki&#183;e&#8242; &#8722; ff&#183;&#969;/G)&#183;dt
+D   = &#8722;Kd&#183;d&#968;/dt, low-pass 30 ms
+u   limited to 1000&#8230;2000 &#181;s    <span class="c">I back-calculated at a limit</span>
+&#968;&#770;  = &#968; + G&#183;(out &#8722; out(t&#8722;d))    <span class="c">with pred only</span></pre>
+          <p class="small" style="margin-top:10px"><code>r</code> is the setpoint, <code>&#968;</code> the measured angle, <code>u</code> the servo pulse, <code>out</code> the sum Kp&#183;e&#8242; + I + D, <code>&#969;</code> the estimated turning rate of the body, <code>G</code> and <code>d</code> the servo's gain and delay in the firmware's model.</p>
+          <h4>Why it is built this way</h4>
+          <ul>
+            <li><b>The SG90 holds a position by itself.</b> So the integral carries the angle that cancels the turning of the body, and P only speeds up the answer: P alone leaves 1/(1 + G&#183;Kp) of the error.</li>
+            <li><b>The servo's delay limits Ki.</b> The overshoot after a setpoint step is the integral gathered during that delay, not wind-up.</li>
+            <li><b>D acts on the measured angle, not on the error,</b> so a setpoint step gives no kick.</li>
+            <li><b>The feed-forward is optional.</b> On the bench of 27 Oct 2026 it cut the error while the body turned from 86 ms &#215; rate to 58 ms &#215; rate at <code>ff 0.5</code>. Its oscillation at rest is the unsolved item in the list above.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Setting</th><th>Firmware default</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Kp, Ki, Kd</td><td class="mono">6 / 100 / 0.2</td><td class="wrap">The gains, in &#181;s/&#176;, &#181;s/(&#176;&#183;s) and &#181;s&#183;s/&#176;. Set with <code>gains</code>.</td></tr>
+                <tr><td class="mono">band</td><td class="mono">0.5&#176;</td><td class="wrap">Error deadband. It absorbs the servo's backlash; at 0 the servo jittered at rest.</td></tr>
+                <tr><td class="mono">dir</td><td class="mono">&#8722;1</td><td class="wrap">Mounting sign. The sensor is upside down: a longer pulse lowers the angle.</td></tr>
+                <tr><td class="mono">G, d</td><td class="mono">0.0848 &#176;/&#181;s, 40 ms</td><td class="wrap">The servo model, measured on the bench of 9 Oct 2026.</td></tr>
+                <tr><td class="mono">ff</td><td class="mono">0.5</td><td class="wrap">Share of the body's turning rate fed into the integral.</td></tr>
+                <tr><td class="mono">pred</td><td class="mono">off</td><td class="wrap">Smith predictor for the servo's delay.</td></tr>
+                <tr><td class="mono">timeout</td><td class="mono">200 ms</td><td class="wrap">Without sensor frames for this long the output freezes and the board reports it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small" style="margin-top:10px">These are the firmware's defaults, not the result of the tuning: the rounds compared them with other gains, and the proposal from Identify was 3 / 130 / 0. In the Recipe's tuning log both compensations are off (<code>pred off ff 0.00</code>).</p>
+        </div>
+      </div>
+      <ul class="facts" style="margin-top:18px">
+        <li><span class="k">Measured on</span><span>STM32F412G-DISCO, SG90 servo, BNO085 sensor, no RTOS; bench runs on 9 and 31 October 2026.</span></li>
+        <li><span class="k">Not checked</span><span>Mounting sign, servo gain, dead time and backlash belong to this servo. The packaged adapter needs a transport module that is not included and was not run in that form. The original recordings were lost before packaging; the data files were derived from them first.</span></li>
+        <li><span class="k">In the package</span><span>The controller firmware with its host test, the adapter and its declaration, an analysis script, and data files with the 44 steps and three traces.</span></li>
+        <li><span class="k">From the product</span><span>Device control with read-back of reported values, Variscope live plots and recording, and the helpers used to read a recording numerically. The controller, its telemetry and the Identify action belong to this project.</span></li>
+        <li><span class="k">Recipe</span><span><code>yaw-stabiliser-tuning.rcpk</code>, revision 1, MIT License; the author chose not to be named.</span></li>
+      </ul>
+    </div>
+  </details>
+  <p class="reveal" style="margin-top:22px"><a class="btn ghost" href="company-recipes.html#r-stabiliser">Read the controller tuning recipe</a></p>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span><span class="brand-product">Embedded Workflow</span>
+      </a>
+
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-pico.html">Pico Preview</a></li>
+        <li><a href="company-targets.html">Targets and boards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="company-use-cases.html">Projects</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-variscope.html">Variscope</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li data-when="contact-set" hidden><a href="company-contact.html">Contact</a></li>
+        <li data-when="contact-unset"><a href="company-contact.html#feedback">Draft a note</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

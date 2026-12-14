@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Embedded Workflow by Wildcard</title>
+<meta name="description" content="See how Embedded Workflow connects an AI agent, VS Code and your board. Watch a Pico demo and explore the panel.">
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="company-how.html" aria-current="page">Product</a>
+    <a href="company-variscope.html">Variscope</a>
+    <a href="company-use-cases.html">Explore</a>
+    <a href="company-partners.html">Partners</a>
+    <a class="nav-cta" href="company-pico.html">Get started</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Embedded Workflow</p>
+    <h1>From a code change to <span class="grad">a measured result.</span></h1>
+    <p class="lead">A panel in VS Code connects your AI agent to your board. Ask for a change, approve hardware access and see what the firmware actually does.</p>
+    <div class="btn-row"><a class="btn primary" href="#story">Tour the panel</a><a class="btn ghost" href="#demo">Watch demo &middot; 50 s</a></div>
+  </div>
+  <figure class="screen shot"><a href="company-shot-idle-swap.png" data-zoom="A screenshot of the panel: which task runs on each core, in a recording from one of our examples." aria-label="Open the screenshot at full size"><img src="company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of a recording of FreeRTOS task switches. Grey bars alternate between two neighbouring rows in each core's group. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0."></a>
+    <figcaption>FreeRTOS on a Pico 2 W. A recording reveals two idle tasks trading cores.</figcaption></figure>
+</div></section>
+<section class="section alt"><div class="wrap">
+  <div class="section-head center">
+    <p class="eyebrow">Demo &middot; 50 seconds</p>
+    <h2>“Make the LED blink twice as fast.”</h2>
+    <p class="lead">The agent changes the firmware, waits for approval and compares two recordings. The LED task interval drops from 402 to 202 ms.</p>
+  </div>
+  <figure class="screen demo" id="demo">
+    <span id="round"></span>
+    <div class="demo-frame">
+      <video controls muted playsinline preload="none" poster="company-video-loop-poster.jpg" width="1920" height="1080" aria-label="Screen recording of one round: the request to the agent, the code change, the approval in the panel, build and flash, a two-second recording, and the agent's table comparing it with the previous recording: the LED task now runs every 202 ms instead of 402 ms."><source src="company-video-loop.mp4" type="video/mp4"></video>
+      <button class="demo-play" type="button" data-demo-play aria-label="Play the demo"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg></span></button>
+    </div>
+    <figcaption>Doubling the LED blink rate on a Pico 2 W &middot; 50 s &middot; 4 December 2026. Edited for length and speed, with captions added.</figcaption>
+  </figure>
+</div></section>
+
+<span id="loop"></span><section class="section switcher" id="story" data-deck><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Inside the panel</p><h2>A session on the bench</h2></div>
+  <nav class="choices" aria-label="Inside the panel">
+    <a href="#connect">Connect</a>
+    <a href="#verify">Verify</a>
+    <a href="#observe">Record</a>
+    <a href="#custom">Add a tool</a>
+    <a href="#replay">Replay</a>
+  </nav>
+  <div data-pane id="connect">
+    <div class="tour"><div><h3>Choose the right device</h3><p class="muted">Assign each connection a job. One interface can program the board while another records the signals you need.</p></div>
+    <figure class="screen shot"><a href="company-shot-connections.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-connections.png" width="688" height="671" alt="Screenshot of the Connections section. Four project roles each list their device: a USB CDC link for recording, a CMSIS-DAP debug probe marked Not currently detected, a Pico USB application for flashing, and a USB serial device on COM13 for the starter check."></a>
+    <figcaption>Connections shows the interfaces assigned to this project.</figcaption></figure></div>
+  </div>
+  <div data-pane id="verify">
+    <div class="tour"><div><h3>Test the build on the board</h3><p class="muted">Run Hardware Verify to build, flash and run a prepared test. Each stage has its own result, so you can see where a run stopped.</p></div>
+    <figure class="screen shot"><a href="company-shot-verify.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
+    <figcaption>Hardware Verify after a successful run.</figcaption></figure></div>
+  </div>
+  <div data-pane id="observe">
+    <div class="tour"><div><h3>Watch the board move</h3><p class="muted">Record sensor readings as you turn the board. In Variscope you can see the exact moment the movement starts.</p></div>
+    <figure class="screen shot"><a href="company-shot-live.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-live.png" width="798" height="781" alt="Screenshot of Variscope in Live mode while recording. Several sensor traces from the board, among them acceleration and angular velocity, with a burst in the middle where the board was moved. Channel names are listed below the plot."></a>
+    <figcaption>Motion sensors during a live recording.</figcaption></figure></div>
+  </div>
+  <div data-pane id="custom">
+    <div class="tour"><div><h3>“Show me which task runs on each core.”</h3><p class="muted">Your agent can add a trace to the firmware and prepare an adapter to interpret it. The new view stays in the project for your next run.</p></div>
+    <figure class="screen shot"><a href="company-shot-idle-swap.png" data-zoom="A screenshot of the panel: which task runs on each core, in a recording from one of our examples." aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of a recording of FreeRTOS task switches. Grey bars alternate between two neighbouring rows in each core's group. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0."></a>
+    <figcaption>The two cores at the cursor, with one row per task.</figcaption></figure></div>
+  </div>
+  <div data-pane id="replay">
+    <div class="tour"><div><h3>Measure again, offline</h3><p class="muted">Open a recording with the board unplugged. Zoom in, measure an interval or pass the recording to a colleague. <a href="company-variscope.html">Explore Variscope</a></p></div>
+    <figure class="screen shot"><a href="company-shot-replay.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-replay.png" width="927" height="640" alt="Screenshot of Variscope in Replay. The saved recording named RTOS 2 seconds trace is open in full, two seconds wide, with one row per task. Two dashed marks span an interval labelled 201.7 ms. Below the plot each task name carries its number of runs, for example opc 2036."></a>
+    <figcaption>Two seconds of task switches in Replay.</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section class="section alt" id="authority"><div class="wrap">
+  <span id="roles"></span>
+  <div class="tour">
+    <div>
+      <p class="eyebrow">Hardware access</p>
+      <h2>You decide what runs.</h2>
+      <p class="lead">Switch on <b>Assistant enabled</b> to let your agent request hardware actions through the panel. Review the request before granting access.</p>
+      <details class="more"><summary>How permissions work</summary><div class="inner">
+      <ul class="muted">
+        <li><b>Approve once</b> permits exactly the action shown.</li>
+        <li><b>Approve until Disconnect</b> covers this adapter's hardware controls and terminal until you disconnect, revoke the access or return to User only.</li>
+        <li><b>Cancel</b> declines.</li>
+      </ul>
+        <p>Approval grants permission. Check the panel for the result. Switch to <b>User only</b> at any time.</p>
+        <p>Your agent’s own permissions govern its other tools, including file edits. You can run actions yourself directly in the panel.</p>
+      </div></details>
+    </div>
+    <figure class="screen shot"><a href="company-shot-approval.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-approval.png" width="693" height="789" alt="Screenshot of the panel with an approval card titled Assistant requests hardware control. It asks to allow the Assistant to invoke Buzzer threshold with value 30 cm once, explains what Approve once and Approve until Disconnect permit, and offers three buttons: Approve once, Approve until Disconnect and Cancel."></a>
+    <figcaption>An agent requests a change to a distance sensor’s buzzer threshold.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="section" id="adapters"><div class="wrap">
+  <span id="difference"></span>
+  <div class="section-head"><p class="eyebrow">Project adapters</p><h2>What stays in your project?</h2>
+    <p class="lead">Adapters describe how to build for your board, talk to it and display its data. Once your agent prepares them, the whole team can run the same checks without the agent.</p>
+  </div>
+  <details class="more reveal">
+    <summary>Explore the workflow in detail</summary>
+    <div class="inner">
+      <h4>Create a project, or bring one in</h4>
+      <p>Open an empty folder and the project card offers boards and applications, with the tools it proposes to use. An existing firmware project can be migrated into a new, empty folder; the source is preserved. If the built-in route does not cover your project, the agent assesses the folder and helps finish the preparation.</p>
+      <h4>Build, Flash and Verify</h4>
+      <p><b>Build</b> compiles the selected configuration. <b>Build &amp; Flash</b> also programs the board. <b>Hardware Verify</b> builds, flashes and runs the selected hardware check. Afterwards the panel keeps the last build (variant, method, commands, compiler flags, memory per region) beside the last flash, so you can tell which firmware is really on the board.</p>
+      <h4>Connections</h4>
+      <p>One board can supply several interfaces. Connections assigns each to a role, shows whether the saved device is present, and explains why a detected device cannot serve a task.</p>
+      <h4>Device control</h4>
+      <p>The selected adapter determines which fields, buttons and terminal appear. <b>Reported</b> beside a setting is the value the device returned; <b>Unapplied</b> stays until a matching report confirms a change.</p>
+      <h4>Record and Replay</h4>
+      <p>Variscope shows waveforms, meters, events and states, and where the data provides them a spatial model, images or scenes. In Replay you can zoom, measure between two cursors, open a spectrum or plot one channel against another. Recordings can be renamed, archived, exported and imported.</p>
+      <h4>Share</h4>
+      <p>A Recipe packs the explanation and the supporting material you select, optionally with a recording. You decide where and how to share the file. Nothing is uploaded for you.</p>
+    </div>
+  </details>
+</div></section>
+<div class="exit-line wrap"><h2>What would you measure?</h2><a class="btn primary" href="company-use-cases.html">Explore projects &rarr;</a></div>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span><span class="brand-product">Embedded Workflow</span>
+      </a>
+
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-pico.html">Pico Preview</a></li>
+        <li><a href="company-targets.html">Targets and boards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="company-use-cases.html">Projects</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-variscope.html">Variscope</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li data-when="contact-set" hidden><a href="company-contact.html">Contact</a></li>
+        <li data-when="contact-unset"><a href="company-contact.html#feedback">Draft a note</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>

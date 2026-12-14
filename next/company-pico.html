@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico Preview · Embedded Workflow by Wildcard</title>
+<meta name="description" content="Requirements, availability and first steps for the Raspberry Pi Pico Preview in VS Code. Create a project, migrate firmware or try a simulation.">
+<script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
+<link rel="stylesheet" href="company-site.css">
+<script defer src="company-config.js"></script>
+<script defer src="company-site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header night"><div class="wrap">
+  <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-h)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <span data-company>Wildcard</span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="company-how.html">Product</a>
+    <a href="company-variscope.html">Variscope</a>
+    <a href="company-use-cases.html">Explore</a>
+    <a href="company-partners.html">Partners</a>
+    <a class="nav-cta" href="company-pico.html" aria-current="page">Get started</a>
+  </nav>
+  <button class="iconbtn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+  </button>
+  <button class="iconbtn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+<section class="hero sub night" id="download"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Get started · Beta</p>
+    <h1>Raspberry Pi<br><span class="grad">Pico Preview</span></h1>
+    <p class="lead">Create a Pico project in VS Code, run a test on the board and record the result. The preview is free for non-commercial use.</p>
+    <div class="btn-row"><a class="btn primary" data-when="download-set" data-download-link hidden rel="noopener">Download Pico Preview</a>
+    <a class="btn primary" data-when="download-unset" href="company-how.html#demo">Watch demo</a>
+    <a class="btn ghost" href="#first-steps">Setup guide</a></div>
+    <p class="fine" data-when="download-unset">The installer is not yet published on this site.</p>
+  </div>
+  <figure class="screen shot"><a href="company-shot-verify.png" aria-label="Open the screenshot at full size"><img src="company-shot-verify.png" width="790" height="519" alt="Screenshot of the Embedded Workflow panel on a Pico project. Workflow shows Passed; the four stage tiles Validate, Build, Flash and Verify each say passed; Hardware Verify is selected beside the Run button."></a>
+    <figcaption>Hardware Verify on a Pico project. All four checks passed.</figcaption></figure>
+</div></section>
+<section class="section tight alt" id="features"><div class="wrap">
+  <div class="section-head"><h2>What you need</h2>
+    <p class="lead">A Windows PC, VS Code, a Pico with a USB cable and your own AI coding agent. Tested on Windows 11 x64 with Claude Code and Codex.</p>
+  </div>
+  <details class="more"><summary>Software and requirements</summary><div class="inner">
+    <p>The preview includes a VS Code extension and a local program. Your agent’s own pricing and terms apply. You can run prepared operations without an agent.</p>
+    <p>The project card shows the proposed SDK and compiler downloads for your approval. Windows 10 compatibility is unconfirmed.</p>
+    <p><a href="company-targets.html">Other boards and engineering examples</a></p>
+  </div></details>
+</div></section>
+<section class="section switcher" id="first-steps" data-deck><div class="wrap">
+  <div class="section-head"><p class="eyebrow">After installation</p><h2>Choose a starting point</h2></div>
+  <nav class="choices" aria-label="After installation">
+    <a href="#create">New project</a>
+    <a href="#migrate">Existing project</a>
+    <a href="#simulated">Without a board</a>
+  </nav>
+  <div data-pane id="create">
+<div class="tour"><div>
+      <ol class="steps">
+        <li><h3>Open a folder in VS Code</h3><p>The <b>Embedded Workflow (Preview)</b> panel appears in Explorer.</p></li>
+        <li><h3>Create a Pico project</h3><p>Choose the board and a starter. Pico 2 W offers C/C++, Rust and MicroPython. Review the proposed tools and press <b>Create</b>.</p></li>
+        <li><h3>Plug in the Pico and assign it</h3><p>In <b>Connections</b>, press <b>Check connections</b> and pick your board for programming.</p></li>
+        <li><h3>Run Hardware Verify</h3><p>It builds, flashes and tests on the board. Each stage shows its own result.</p></li>
+        <li><h3>Ask your agent for the next thing</h3><p>Where the panel offers <b>Copy agent prompt</b>, paste it into your agent's chat and send it.</p></li>
+      </ol>
+</div><figure class="screen shot"><a href="company-shot-create.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-create.png" width="536" height="776" alt="Screenshot of the Create project card. Target Raspberry Pi Pico, MCU family RP2350 / RP2354 and board Raspberry Pi Pico 2 W are chosen. Step 4, Application, lists standard starters in C/C++ for Arm and for RISC-V, in Rust for Arm and for RISC-V, in MicroPython, and Custom."></a>
+    <figcaption>Choosing the starter for a Pico 2 W project.</figcaption></figure></div>
+  </div>
+  <div data-pane id="migrate">
+<h3>Bring in a CMake project</h3>
+<p class="lead">Open the project folder. Review the board, target and files before copying to an empty folder. Your original stays intact. Ask your agent to prepare Build, Flash and the hardware check in the copy.</p>
+<p class="muted">For MicroPython or another project format, ask your agent to help with the import.</p>
+    <div class="grid c2" style="margin-top:26px;align-items:start">
+      <figure class="screen shot">
+        <a href="company-shot-migrate-review.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-migrate-review.png" width="676" height="708" alt="Screenshot of the panel card titled Project files found. It says the folder appears to contain an existing CMake project and that the target was not identified. Five steps are ticked: Source with the folder of the existing project, Target Raspberry Pi Pico, MCU family RP2350 / RP2354, Board Raspberry Pi Pico 2 W, and Destination with another folder. Below are the lines Source files: 483 and Workflow files to add: 9, and the buttons Back and Create this copy."></a>
+        <figcaption>Check the files before copying.</figcaption>
+      </figure>
+      <figure class="screen shot">
+        <a href="company-shot-migrate-next.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-migrate-next.png" width="671" height="542" alt="Screenshot of the panel card titled Let's get your board ready. It says the choices are saved. Under So far: Build is not set up yet, and the program check still needs setup. Under What's next: Ask your agent to prepare Build and the remaining Flash and check steps, with a Copy agent prompt button and a note that agent access alone starts nothing."></a>
+        <figcaption>The copy is ready for build and test setup.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div data-pane id="simulated">
+    <div class="tour"><div><h3>Try a simulated controller</h3><p class="muted">Choose the synthetic PID adapter. Change Kp, Ki and Kd, press <b>Reset → Step</b> and compare the responses in Replay. The adapter generates its own data.</p></div>
+    <figure class="screen shot"><a href="company-shot-pid.png" aria-label="Open the screenshot at full size"><img loading="lazy" src="company-shot-pid.png" width="1342" height="604" alt="Screenshot of the panel with the Synthetic PID controller example. Variscope in Replay shows three step responses of setpoint, plant output and control output, each with a different ripple. Device control on the right has sliders for Kp, Ki and Kd, plant time constant and output limit, and a Reset to Step button."></a>
+    <figcaption>Three responses from the included PID simulation.</figcaption></figure></div>
+  </div>
+</div></section>
+<section class="section tight alt" id="made-on-pico"><div class="wrap">
+  <div class="section-head"><h2>Projects on a Pico 2 W</h2></div>
+  <div class="btn-row">
+    <a class="btn ghost" href="company-use-cases.html#rtos">FreeRTOS timeline &rarr;</a>
+    <a class="btn ghost" href="company-use-cases.html#mqtt">Wi-Fi sensors &rarr;</a>
+    <a class="btn ghost" href="company-use-cases.html#wireshark">Packets to 3D &rarr;</a>
+    <a class="btn ghost" href="company-use-cases.html#python-c">Check the firmware &rarr;</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer night"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="company-preview.html" aria-label="Wildcard, Embedded Workflow: home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mk-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#mk-f)"/><path d="M15 7.500v15M8.500 11.250l13 7.500M21.500 11.250l-13 7.500" stroke="#1a0d05" stroke-width="2.600" stroke-linecap="round"/></svg>
+        <span data-company>Wildcard</span><span class="brand-product">Embedded Workflow</span>
+      </a>
+
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="company-how.html">How it works</a></li>
+        <li><a href="company-pico.html">Pico Preview</a></li>
+        <li><a href="company-targets.html">Targets and boards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="company-use-cases.html">Projects</a></li>
+        <li><a href="company-recipes.html">Recipes</a></li>
+        <li><a href="company-variscope.html">Variscope</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="company-partners.html">For manufacturers</a></li>
+        <li data-when="contact-set" hidden><a href="company-contact.html">Contact</a></li>
+        <li data-when="contact-unset"><a href="company-contact.html#feedback">Draft a note</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note"><span>Product and board names belong to their owners.</span></div>
+</div></footer>
+</body>
+</html>
