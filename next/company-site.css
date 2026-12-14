@@ -576,7 +576,10 @@ details.more .inner p, details.more .inner li { color: var(--ink-2); font-size: 
 .recipe .tag { white-space: normal; }
 .md .figure-note { border-left: 3px solid var(--line-strong); padding: 2px 0 2px 12px; color: var(--ink-3); font-size: 0.9rem; }
 
-.demo { max-width: 1040px; margin: clamp(28px, 4vw, 44px) auto 0; text-align: left; scroll-margin-top: 0; }
+.demos .choices { justify-content: center; }
+.demos #demo .play { margin-left: 14%; }
+@media (max-width: 600px) { .demos #demo .play { margin-left: 24%; } }
+.demo { max-width: 1040px; margin: 0 auto; text-align: left; scroll-margin-top: 0; }
 .demo-frame { position: relative; background: #000; }
 .demo-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .demo-play { display: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; place-items: center; }

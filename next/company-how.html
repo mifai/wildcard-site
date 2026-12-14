@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works · Embedded Workflow by Wildcard</title>
-<meta name="description" content="See how Embedded Workflow connects an AI agent, VS Code and your board. Watch a Pico demo and explore the panel.">
+<meta name="description" content="See how Embedded Workflow connects an AI agent, VS Code and your board. Watch the Pico 2 W LED and simulated PID tuning demos.">
 <script>(function(d){try{var t=localStorage.getItem("company-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);}}catch(e){}d.className+=" js";setTimeout(function(){if(!d.getAttribute("data-js")){d.className=d.className.replace(" js","");}},3000);})(document.documentElement);</script>
-<link rel="stylesheet" href="company-site.css">
+<link rel="stylesheet" href="company-site.css?demos=2">
 <script defer src="company-config.js"></script>
-<script defer src="company-site.js"></script>
+<script defer src="company-site.js?demos=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,24 +40,33 @@
     <p class="eyebrow">Embedded Workflow</p>
     <h1>From a code change to <span class="grad">a measured result.</span></h1>
     <p class="lead">A panel in VS Code connects your AI agent to your board. Ask for a change, approve hardware access and see what the firmware actually does.</p>
-    <div class="btn-row"><a class="btn primary" href="#story">Tour the panel</a><a class="btn ghost" href="#demo">Watch demo &middot; 50 s</a></div>
+    <div class="btn-row"><a class="btn primary" href="#story">Tour the panel</a><a class="btn ghost" href="#demo">Watch demos</a></div>
   </div>
   <figure class="screen shot"><a href="company-shot-idle-swap.png" data-zoom="A screenshot of the panel: which task runs on each core, in a recording from one of our examples." aria-label="Open the screenshot at full size"><img src="company-shot-idle-swap.png" width="744" height="664" alt="Screenshot of Variscope in Replay, zoomed to about ten milliseconds of a recording of FreeRTOS task switches. Grey bars alternate between two neighbouring rows in each core's group. A cursor at 824.0 ms carries the labels Core 0: IDLE1 and Core 1: IDLE0."></a>
     <figcaption>FreeRTOS on a Pico 2 W. A recording reveals two idle tasks trading cores.</figcaption></figure>
 </div></section>
-<section class="section alt"><div class="wrap">
+<section class="section alt switcher demos" data-deck><div class="wrap">
   <div class="section-head center">
-    <p class="eyebrow">Demo &middot; 50 seconds</p>
-    <h2>“Make the LED blink twice as fast.”</h2>
-    <p class="lead">The agent changes the firmware, waits for approval and compares two recordings. The LED task interval drops from 402 to 202 ms.</p>
+    <h2>Embedded Workflow in action</h2>
   </div>
-  <figure class="screen demo" id="demo">
+  <nav class="choices" aria-label="Video demos">
+    <a href="#demo">Pico 2 W LED &middot; 0:50</a>
+    <a href="#pid-demo">PID tuning &middot; 1:55</a>
+  </nav>
+  <figure class="screen demo" data-pane id="demo">
     <span id="round"></span>
     <div class="demo-frame">
-      <video controls muted playsinline preload="none" poster="company-video-loop-poster.jpg" width="1920" height="1080" aria-label="Screen recording of one round: the request to the agent, the code change, the approval in the panel, build and flash, a two-second recording, and the agent's table comparing it with the previous recording: the LED task now runs every 202 ms instead of 402 ms."><source src="company-video-loop.mp4" type="video/mp4"></video>
-      <button class="demo-play" type="button" data-demo-play aria-label="Play the demo"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg></span></button>
+      <video controls playsinline preload="none" poster="company-video-loop-poster.jpg?v=2" width="1920" height="1080" aria-label="Double the LED blink rate on a Raspberry Pi Pico 2 W"><source src="company-video-loop.mp4?v=2" type="video/mp4"></video>
+      <button class="demo-play" type="button" aria-label="Play the Pico 2 W LED demo"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg></span></button>
     </div>
-    <figcaption>Doubling the LED blink rate on a Pico 2 W &middot; 50 s &middot; 4 December 2026. Edited for length and speed, with captions added.</figcaption>
+    <figcaption><b>Make the LED blink twice as fast.</b> You approve the build and flash. Two Variscope recordings show the interval between LED toggles dropping from 402 ms to 202 ms.</figcaption>
+  </figure>
+  <figure class="screen demo" data-pane id="pid-demo">
+    <div class="demo-frame">
+      <video controls playsinline preload="none" poster="company-video-pid-poster.jpg" width="1920" height="1080" aria-label="Tune a simulated PID controller with live data from Variscope"><source src="company-video-pid.mp4" type="video/mp4"></video>
+      <button class="demo-play" type="button" aria-label="Play the PID tuning demo"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg></span></button>
+    </div>
+    <figcaption><b>Your agent in the tuning loop.</b> Embedded Workflow lets your agent start a Variscope recording, read live samples and adjust the simulated controller’s gains in Device Control. You can replay all five tests in one recording.</figcaption>
   </figure>
 </div></section>
 

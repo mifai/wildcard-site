@@ -557,26 +557,27 @@
     });
   }
 
-  /* ---------- the product demo: one click plays the recording where it is ---------- */
-
-  /* Without this script the video keeps its own controls and the link jumps to it. */
+  /* Keep native controls as the fallback and pause a demo when its panel closes. */
   function initDemo() {
-    var fig = $("figure.demo"), video = fig ? $("video", fig) : null;
-    if (!video) { return; }
-    /* the large button starts the recording; the browser's own controls appear once it plays */
-    video.controls = false;
-    function play(e) {
-      var r = fig.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight, p;
-      if (e) { e.preventDefault(); }
-      fig.classList.add("playing");
-      video.controls = true;
-      if (r.top < 70 || r.bottom > h) { fig.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: r.height > h - 70 ? "start" : "center" }); }
-      try { video.focus({ preventScroll: true }); } catch (err) { /* focus is a convenience only */ }
-      p = video.play();
-      if (p && p.then) { p.then(null, function () { fig.classList.remove("playing"); }); }
-    }
-    $$("[data-demo-play]").forEach(function (b) { b.addEventListener("click", play); });
-    video.addEventListener("play", function () { fig.classList.add("playing"); video.controls = true; });
+    $$("figure.demo").forEach(function (fig) {
+      var video = $("video", fig), button = $(".demo-play", fig);
+      if (!video || !button) { return; }
+      video.controls = false;
+      button.addEventListener("click", function () {
+        var r = fig.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight, p;
+        if (r.top < 70 || r.bottom > h) { fig.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: r.height > h - 70 ? "start" : "center" }); }
+        p = video.play();
+        if (p && p.catch) { p.catch(function () { fig.classList.remove("playing"); }); }
+      });
+      video.addEventListener("play", function () {
+        fig.classList.add("playing");
+        video.controls = true;
+        try { video.focus({ preventScroll: true }); } catch (err) { /* optional */ }
+      });
+      document.addEventListener("company-view", function () {
+        if (fig.hidden && !video.paused) { video.pause(); }
+      });
+    });
   }
 
   /* A link always names the same project, recipe or view, including on a direct visit. */
