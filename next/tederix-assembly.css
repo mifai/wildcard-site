@@ -1,0 +1,37 @@
+.ew-showcase{background:var(--night)}
+.ew-showcase .hero{grid-template-columns:44% 56%;padding-block:clamp(38px,5vh,68px)}
+.ew-showcase h1{font-size:clamp(47px,4.95vw,74px)}
+.art{width:105%;margin:0 -4% 0 -1%}
+.assembly{width:100%;height:auto;overflow:visible}
+.assembly .board-art{filter:drop-shadow(0 13px 9px #01091490)}
+.assembly .module-label{font:600 21px var(--sans);letter-spacing:-.02em;fill:#e4f1fa}
+.assembly .panel-label{font:600 20px var(--sans);letter-spacing:-.012em;fill:#ecf6ff}
+.assembly .builder-title{font:600 18px var(--mono);letter-spacing:.1em;fill:#ffb56e}
+.assembly .builder-state{font:600 19px var(--sans);fill:#ecf6ff}
+.assembly .part{transform-box:fill-box;transform-origin:center}
+.art figcaption{display:flex;align-items:center;justify-content:center;gap:11px;color:#c2d3df;font-size:clamp(14px,1.15vw,16px);min-height:44px;margin-top:4px}
+.art .player{width:36px;height:36px;display:grid;place-items:center;color:var(--cyan);border:1px solid #345264;border-radius:50%;flex:none}
+.art .player:hover{background:#193246;color:#fff}
+.art .player svg{width:16px;height:16px}
+#agent-step{width:min(19.5em,calc(100% - 52px));text-align:left;text-wrap:balance}
+.art .player .resume,.art .player[data-paused=true] .pause{display:none}
+.art .player[data-paused=true] .resume{display:block}
+@media(min-width:941px) and (max-width:1180px){
+ .ew-showcase .hero{grid-template-columns:46% 54%}
+ .ew-showcase .buttons{gap:16px;font-size:14px}
+ .ew-showcase .action{padding:14px 15px}
+ .ew-showcase .copy p{max-width:37ch}
+}
+@media(max-width:940px){
+ .ew-showcase .hero{grid-template-columns:1fr;padding:30px 0 42px}
+ .ew-showcase h1{font-size:clamp(36px,7vw,57px)}
+ .art{width:min(100%,590px);margin:20px 0 14px}
+}
+@media(max-width:600px){
+ .art{width:105%;margin:16px -2.5% 12px}
+ .art figcaption{font-size:clamp(12px,3.55vw,15px);gap:8px;margin-top:5px}
+ .art .player{height:32px;width:32px}
+ .assembly .module-label{font-size:25px}
+ .assembly .panel-label{font-size:21px}
+ .assembly .builder-title,.assembly .builder-state{font-size:22px}
+}

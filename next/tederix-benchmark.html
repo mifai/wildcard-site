@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control-loop Benchmark for AI Agents · Tederix</title>
+<meta name="description" content="Compare AI models and reasoning effort on the same simulated machine. Watch agents investigate a control problem and see how their controllers perform on 36 test moves.">
+<link rel="icon" type="image/svg+xml" href="tederix-favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--night:#091623;--cyan:#50d9df;--orange:#ff963f;--light:#f3f7fa;--ink:#10283b;--text:#465e70;--rule:#cddce5;--hover:#e3eff6;--accent:#006f77;--mono:Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.5 var(--sans)}
+body.dark{--light:#0d2030;--text:#b8cbd8;--ink:#eff7fb;--rule:#2c465a;--hover:#173145;--accent:var(--cyan);color-scheme:dark}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ec882e;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}svg{display:block}button svg,a svg{flex:none}
+.wrap{width:min(88%,1300px);margin:auto}
+header{background:var(--night);color:#e2edf5;border-bottom:1px solid #b3d2e21f;position:relative;z-index:4}
+header .wrap,nav,.right,.action,.movie,.menu,.theme,.bar,.instruments,.player,.buttons,.scale,.plate,.machine,.pick,.key{display:flex;align-items:center}
+header .wrap{height:80px;gap:clamp(22px,3.5vw,56px)}
+.brand{margin-right:auto}.brand img{display:block;width:140px;height:auto}
+nav{gap:clamp(20px,2.4vw,38px);font-size:15px;font-weight:500}
+nav a,nav button{padding:10px 0}nav a:hover,nav button:hover,.movie:hover,.theme:hover,.menu:hover{color:var(--cyan)}
+.start[aria-current]{border-color:var(--cyan);background:#50d9df15}
+.right{gap:19px}
+.theme,.menu{height:40px;width:32px;justify-content:center}
+.menu,.dark .moon,.sun{display:none}.dark .sun{display:block}
+.start{padding:9px 18px;border-radius:8px;border:1px solid #70d8dc99;color:#8cedef;font-size:15px;font-weight:600}.start:hover{background:#50d9df17}
+.eyebrow{font:600 14px/1.4 var(--mono);letter-spacing:.13em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:'';width:32px;height:2px;background:currentColor}
+h1,h2{letter-spacing:-.05em;line-height:1.04;font-family:'Segoe UI Variable Display',var(--sans);font-weight:670}
+h1{font-size:clamp(48px,5.38vw,81px);margin:22px 0 23px}
+h1 span{color:var(--cyan)}
+.copy p{max-width:44ch;color:#bfd0df;font-size:clamp(17px,1.33vw,20px);line-height:1.53;text-wrap:pretty}
+.copy p+p{margin-top:10px}
+.buttons{gap:clamp(20px,2.3vw,36px);margin-top:32px;font-size:clamp(14px,1.15vw,17px);font-weight:620;white-space:nowrap}
+.action,.movie{gap:10px}
+.action{border-radius:9px;background:var(--orange);color:#1b160f;padding:15px 21px;box-shadow:0 8px 26px -14px #ff963f70}
+.action:hover{background:#ffac64}
+.lead{color:var(--text);font-size:clamp(17px,1.31vw,20px);max-width:68ch;text-wrap:pretty}
+.lead+.lead{margin-top:12px}
+.band{padding-block:clamp(60px,6.2vw,100px)}
+.night{background:var(--night);color:#f3f7fa;--text:#b9cede;--accent:var(--cyan);--rule:#2c465a}
+.band .eyebrow{font-size:13px;color:var(--accent)}
+.band h2{font-size:clamp(39px,3.85vw,58px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 24px;text-wrap:balance}
+.band h3{font-size:clamp(20px,1.65vw,25px);line-height:1.25;letter-spacing:-.025em;font-weight:620;text-wrap:pretty}
+.band p,.band figcaption{color:var(--text);text-wrap:pretty}
+.more{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600;line-height:1.35}
+.more:after,.routes a:after{content:'→';font-weight:400;font-size:1.3em;line-height:1;transition:transform .18s}
+.more:hover:after,.case:hover .more:after,.routes a:hover:after{transform:translateX(4px)}
+footer{border-top:1px solid var(--rule)}
+.foot{display:grid;grid-template-columns:1.45fr 1.35fr .92fr 1.25fr .68fr;gap:20px;padding:56px 0}
+.foot .brand{align-self:start}.foot .brand img{width:124px}
+.foot h3{margin:0 0 13px;font-weight:600;font-size:16px}
+.foot div a,.foot div button{display:block;padding:5px 0;color:var(--text);font-size:15px}
+.copyright{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;color:var(--text);padding:24px 0;font-size:14px}
+footer a:hover,.foot div a:hover,.foot button:hover,.mechanism button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.product{background:radial-gradient(ellipse 45% 85% at 75% 43%,#12374d,transparent),var(--night)}
+.overview{display:grid;grid-template-columns:45% 51%;gap:4%;padding-block:clamp(58px,7.5vh,102px);align-items:center}
+.intro h1{font-size:clamp(49px,4.86vw,73px);line-height:1.04;letter-spacing:-.05em}
+.intro p{font-size:clamp(17px,1.38vw,21px);line-height:1.5;max-width:43ch;text-wrap:pretty;color:#bfd0df}
+.intro p+p{margin-top:13px}
+.instrument-head span,.tag,.flow small,.tour-view small{font:600 13px/1.45 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.075em}
+.shot{position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#1d1e1e;box-shadow:0 20px 46px -29px #081d32bd}
+.shot img{display:block;width:100%;height:auto}
+.shot svg{position:absolute;width:32px;height:32px;right:11px;bottom:11px;background:#091623db;border:1px solid #7795a566;border-radius:7px;padding:6px;color:#eff9ff}
+.shot:hover svg,.shot:focus-visible svg{color:var(--cyan);border-color:currentColor}
+details{border-top:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-block:19px;font-size:clamp(17px,1.4vw,20px);font-weight:610;letter-spacing:-.015em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-size:24px;line-height:1}
+details[open] summary:after{content:'−'}
+summary:hover{color:var(--accent)}
+.lightbox{max-width:96vw;width:max-content;border:1px solid #456073;background:#101f2c;color:white;border-radius:13px;padding:0;max-height:96svh}
+.lightbox::backdrop{background:#040e18e8}
+.lightbox div{justify-content:space-between;gap:25px;padding:10px 16px;font-size:14px}
+.lightbox button{font-size:20px;padding:5px 8px}
+.lightbox img{display:block;max-width:94vw;max-height:calc(94svh - 70px);height:auto;width:auto;object-fit:contain;margin:auto}
+@media(max-width:1090px){
+ .wrap{width:91%}nav{gap:18px;font-size:14px}.brand img{width:125px}.right{gap:12px}
+ .intro h1{font-size:4.95vw}
+}
+@media(max-width:940px){
+ header .wrap{height:70px;gap:12px}.menu{display:flex}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 5% 22px;background:var(--night);border-bottom:1px solid #435967;box-shadow:0 20px 30px #06152244}
+ nav.open{display:grid;gap:0;font-size:17px}
+ .overview,.reference,.access{grid-template-columns:1fr;gap:36px;max-width:700px}
+ .overview{padding:42px 0 52px}
+ .intro h1{font-size:clamp(40px,6.3vw,56px);margin:15px 0 20px}
+ .desktop{display:none}.intro h1 span{text-wrap:balance}.intro p{max-width:59ch}.buttons{margin-top:23px}
+ .band{padding-block:54px}
+ .foot{grid-template-columns:1.25fr .96fr 1.28fr .7fr;gap:32px 18px;padding:38px 0}
+ .foot .brand{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .selectors button{padding:13px 6px;font-size:14px}
+ .films{gap:38px;margin-top:22px}
+ .foot{grid-template-columns:1fr 1fr;gap:26px 12px}
+ .foot h3{font-size:15px;margin-bottom:8px}.foot div a,.foot div button{font-size:14px}
+ .copyright{font-size:13px;gap:18px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .brand img{width:110px}header .wrap{height:62px}.start{padding:7px 12px;font-size:13px}.right{gap:8px}
+ .eyebrow,.band .eyebrow{font-size:12px}
+ .desktop{display:block}
+ .buttons{gap:19px;font-size:14px;flex-wrap:wrap}.action{padding:13px 16px}.movie{gap:6px}
+ .request{font-size:19px}.instrument figcaption{font-size:13px}
+ .access,.reference{gap:24px}
+}
+@media(max-width:365px){
+ .theme,.action svg{display:none}
+ .toggle button{padding:5px 7px}.selectors button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more:after{transition:none}}
+nav [aria-current]{color:var(--cyan)}
+.overview{grid-template-columns:44% 52%;padding-block:clamp(58px,5.6vw,90px)}
+.intro h1{font-size:clamp(45px,4.8vw,73px);margin-top:0}
+.intro p.status{font:14px/1.45 var(--mono);margin-top:20px;color:#adc5d5;max-width:none}
+.status a{color:var(--cyan);white-space:nowrap}
+.status a:hover{text-decoration:underline}
+.buttons{flex-wrap:wrap;gap:18px 24px}
+.machineview{margin:0;min-width:0}
+.machineview img,.machineview canvas{display:block;width:100%;height:auto}
+.machineview>div{border-radius:15px;overflow:hidden;border:1px solid #34546b;box-shadow:0 22px 40px -25px #000b}
+.machineview figcaption{display:flex;justify-content:space-between;align-items:center;color:var(--text);font-size:14px;gap:12px;margin-top:12px}
+#motion-toggle{color:var(--cyan);font-weight:600;padding:5px 0 5px 14px}
+.split{display:grid;grid-template-columns:36% minmax(0,1fr);gap:5%;align-items:center}
+.plants .split{margin-top:34px}
+.learning{border-top:1px solid var(--rule);margin-top:34px;padding-top:24px}
+.learning p{max-width:88ch;font-size:clamp(16px,1.3vw,19px)}
+.learning strong{color:var(--ink);font-weight:620}
+.choices button{display:block;text-align:left;border-top:1px solid var(--rule);width:100%;padding:19px 16px 19px 22px;position:relative}
+.choices button:last-child{border-bottom:1px solid var(--rule)}
+.choices button[aria-pressed=true]{background:var(--hover);box-shadow:inset 3px 0 var(--accent)}
+.choices button:hover b{color:var(--accent)}
+.choices b,.choices span{display:block}
+.choices b{font-size:clamp(19px,1.58vw,24px);font-weight:615;letter-spacing:-.025em;padding:5px 0}
+.choices span:last-child{color:var(--text)}
+.shot{color:white}
+.shot img{aspect-ratio:1360 / 840}
+figcaption{margin-top:13px;font-size:15px}
+.score-head{display:grid;grid-template-columns:1fr 45%;gap:7%;align-items:center;margin-bottom:30px}
+.score-head h2{margin-bottom:0}
+.compare{display:flex;overflow:hidden;border:1px solid #30485c;border-radius:16px;background:#0b1521}
+.compare img{width:100%;display:block;min-width:0}
+.compare img+img{display:none}
+.compare+figcaption{text-align:center;color:#9fb7c9}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:42px 0 32px}
+.score-grid h3{color:var(--cyan);margin-bottom:12px}
+.score-grid strong{color:#ffb572;font-weight:600}
+details p{margin-bottom:18px;max-width:86ch}
+details p+p{margin-top:12px}
+details:last-child{border-bottom:1px solid var(--rule)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-block:32px 36px;border-bottom:1px solid var(--rule)}
+.steps button{padding:13px 21px;color:var(--text);font-weight:600;font-size:17px}
+.steps button:hover{color:var(--accent)}
+.steps [aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--hover);border-radius:7px 7px 0 0}
+.stage .tag{margin-bottom:12px}
+.stage h3{font-size:clamp(25px,2.15vw,34px);line-height:1.14;letter-spacing:-.035em}
+.stage p{margin-top:17px;font-size:clamp(16px,1.25vw,18px)}
+.stage .more{margin-top:20px;text-align:left}
+.stage strong{color:var(--ink);font-weight:630}
+.access{display:grid;grid-template-columns:40% 1fr;gap:9%;align-items:start}
+.access .action{display:inline-flex;margin-top:22px;font-weight:620}
+.access strong{color:#eaf7ff}
+.lightbox div{display:flex;align-items:center}
+#film{width:min(94vw,135vh,1270px)}
+#film video{display:block;width:100%;max-height:76svh;aspect-ratio:16/9;background:#000}
+@media(max-width:1100px){
+ .split{grid-template-columns:39% minmax(0,1fr);gap:4%}
+ .choices button{padding:13px 14px}
+ .steps button{padding-inline:15px}
+}
+@media(max-width:940px){
+ .overview,.split,.score-head,.access{grid-template-columns:minmax(0,1fr);gap:29px}
+ .overview{max-width:700px;padding-block:44px}
+ .intro h1{font-size:clamp(42px,6vw,56px)}
+ .intro h1 br:first-child{display:none}
+ .intro p{max-width:58ch}
+ .choices{display:grid;grid-template-columns:repeat(3,1fr)}
+ .choices button{border-bottom:1px solid var(--rule);padding:16px 12px}
+ .choices button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
+ .choices span:last-child{font-size:15px}
+ .score-grid{gap:22px}
+ .stage p{max-width:70ch}
+ .steps button{font-size:16px;padding:12px}
+}
+@media(max-width:720px){
+ .band{padding-block:46px}
+ .band h2{font-size:clamp(31px,6vw,40px);margin:13px 0 17px}
+ .intro .buttons{margin-top:23px}
+ .intro p.status{font-size:12px}
+ .choices b{font-size:17px}
+ .choices .tag{font-size:11px}
+ .choices span:last-child{display:none}
+ .choices button{padding:10px 6px;text-align:center}
+ .choices{align-items:stretch}
+ .compare{flex-direction:column}
+ .compare img,.compare img+img{display:block;width:100%;height:auto;aspect-ratio:1.658;object-fit:cover;object-position:left}
+ .compare img+img{aspect-ratio:1.51;object-position:right}
+ .score-grid{grid-template-columns:1fr;margin:30px 0}
+ .score-grid h3{margin-bottom:7px}
+ .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:24px 0}
+ .steps button{font-size:14px;padding:11px 3px}
+ .shot svg{width:27px;height:27px;right:7px;bottom:7px}
+ .choices .tag{letter-spacing:0}
+ .stage p{margin-top:12px}
+}
+@media(max-width:560px){
+ .intro h1{font-size:clamp(38px,10.6vw,52px)}
+ .intro h1 br:first-child{display:block}
+ .intro p,.lead{font-size:16px}
+ .buttons{gap:16px}
+ .choices b{font-size:15px;line-height:1.22}
+ .choices .tag{font-size:10px}
+ .steps button{font-size:clamp(12px,3.45vw,15px)}
+ .machineview figcaption{font-size:13px}
+ .steps{grid-template-columns:1fr .8fr 1.15fr 1.21fr 1.05fr}
+ .access .action{font-size:15px}
+}
+</style>
+<link rel="stylesheet" href="tederix-navigation.css">
+<script defer src="tederix-navigation.js"></script>
+</head>
+<body id="home">
+<header><div class="wrap">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<nav id="nav" aria-label="Main">
+<div class="products">
+<button type="button" class="products-toggle" aria-expanded="false" aria-controls="product-list">Products<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+<div class="product-list" id="product-list" hidden>
+<a href="tederix-embedded-workflow.html">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="3"/><rect x="10" y="10" width="8" height="8" rx="1"/><path d="M9 2v3m5-3v3m5-3v3M9 23v3m5-3v3m5-3v3M2 9h3m-3 5h3m-3 5h3M23 9h3m-3 5h3m-3 5h3"/></svg>
+<b>Embedded Workflow</b>
+<span>Build firmware and test it on your hardware with an AI agent.</span>
+</a>
+<a href="#home" aria-current="page">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3v21h22M7 20C11 20 9 4 14 4s2 12 6 10 2-4 5-4"/><path d="M6 10h18" stroke-dasharray="2 4" opacity=".7"/></svg>
+<b>Control-loop Benchmark for AI Agents</b>
+<span>Compare how AI agents design and test feedback controllers.</span>
+</a>
+<a href="VariscopeReplaySetup.exe" download="VariscopeReplaySetup.exe">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v14m-6-6 6 6 6-6M4 18v5h20v-5"/></svg>
+<b>Variscope Replay</b>
+<span>Open and replay .rcrd recordings without Embedded Workflow or a board.</span>
+<small>Download for Windows x64 · .exe · 7.2 MB</small>
+</a>
+</div>
+</div>
+<a href="tederix-examples.html">Examples</a>
+<a href="tederix-recipes.html">Recipes</a>
+<a href="tederix-partners.html">Partners</a>
+</nav>
+<div class="right">
+<button class="theme" aria-label="Switch to dark theme"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>
+<a class="start" href="tederix-get-started.html">Get started</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+
+<main>
+<section class="product night">
+<div class="wrap overview">
+<div class="intro">
+<h1>Control-loop <br>Benchmark<br><span>for AI Agents</span></h1>
+<p>Which AI model do you need to design a feedback controller? Give each agent the same simulated machine and a limited number of experiments to learn how it works.</p>
+<p>Each agent writes a controller. The benchmark tests how quickly and accurately it positions the load across 36 moves.</p>
+<div class="buttons">
+<button class="action" id="walkthrough" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Watch demo · 2:09</button>
+<a class="movie" href="#run">Run a comparison ↓</a>
+</div>
+<p class="status">Windows x64 · <a href="#access">Private Preview by invitation</a></p>
+</div>
+<figure class="machineview">
+<div>
+<img id="carriage" src="tederix-benchmark-demo.gif" width="760" height="322" alt="A simulated drive moves a load toward its target.">
+<canvas id="still" width="760" height="322" hidden role="img" aria-label="Simulated mechanism"></canvas>
+</div>
+<figcaption>Simulated motion in Control-loop Benchmark<button id="motion-toggle" aria-label="Stop animation">Stop</button></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="wrap band plants" id="machines">
+<div class="eyebrow">Four difficulty levels</div>
+<h2>Can your agent control the load?</h2>
+<p class="lead">Every 10&nbsp;ms of simulated time, the controller receives the target and the measured load position. It must decide what command to send to the drive. What makes that difficult depends on the machine.</p>
+<div class="split">
+<div class="choices" role="group" aria-label="Choose a simulated machine">
+<button data-machine="carriage-view" aria-pressed="true"><span class="tag">Basic · Advanced</span><b>Linear carriage</b><span>The drive stops. The spring keeps the load moving. Can the controller bring both to rest?</span></button>
+<button data-machine="flywheel-view" aria-pressed="false"><span class="tag">Stress</span><b>Rotary flywheel</b><span>The faster the drive turns, the less torque it can deliver. When should it start braking?</span></button>
+<button data-machine="lift-view" aria-pressed="false"><span class="tag">Expert</span><b>Vertical lift</b><span>Gravity, friction and play in the coupling all affect the load. What happens when it reverses direction?</span></button>
+</div>
+<figure id="carriage-view">
+<button class="shot" data-zoom aria-label="Enlarge image of linear carriage simulation and the verification matrix for a Basic run"><img src="tederix-benchmark-carriage.png" alt="Linear carriage simulation and the verification matrix for a Basic run" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<figcaption>Basic and Advanced use different carriage parameters. Start with Basic, then try the more demanding Advanced variant.</figcaption>
+</figure>
+<figure id="flywheel-view" hidden>
+<button class="shot" data-zoom aria-label="Enlarge image of flywheel simulation and angular response in the Stress demo"><img src="tederix-benchmark-flywheel.png" alt="Flywheel simulation and angular response in the Stress demo" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<figcaption>Watch the angular position of the load as the drive slows. A flexible coupling can keep the load oscillating around its target.</figcaption>
+</figure>
+<figure id="lift-view" hidden>
+<button class="shot" data-zoom aria-label="Enlarge image of lift simulation with coupling detail and results in the Expert demo"><img src="tederix-benchmark-lift.png" alt="Lift simulation with coupling detail and results in the Expert demo" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<figcaption>Look at the gap in the coupling. As the drive reverses, it travels through the gap before it can push the load in the other direction.</figcaption>
+</figure>
+</div>
+<aside class="learning">
+<p><strong>You don’t need a background in control theory to learn from the benchmark.</strong> In Demo, watch the spring between the drive and the load. As the drive slows down, what happens to the spring? Why does the load keep moving?</p>
+</aside>
+</section>
+
+<section class="night band" id="scoring">
+<div class="wrap">
+<div class="score-head">
+<div><div class="eyebrow">Inside a Basic run</div>
+<h2>All 36 moves are green.<br>Why only 61.9 points?</h2></div>
+<p class="lead">Both controllers met the accuracy limits on every move. The difference is how long they took to settle. On its slowest move, controller B took more than twice as long as A.</p>
+</div>
+<figure>
+<div class="compare">
+<img src="tederix-benchmark-controller-comparison.png" width="1920" height="606" alt="Same carriage. Model A settled in 630 ms and scored 61.9. Model B settled in 1,300 ms and scored 30.0.">
+<img src="tederix-benchmark-controller-comparison.png" width="1920" height="606" alt="">
+</div>
+<figcaption>Model A and Model B represent two scripted demo controllers. The scores illustrate how the benchmark works.</figcaption>
+</figure>
+<div class="score-grid">
+<div><h3>Check accuracy first.</h3><p>Each of 12 trials has three moves in a row, with no reset between them. A green cell means the move met both limits for overshoot and final error.</p></div>
+<div><h3>Find the slowest move.</h3><p>Settling time measures how long the load takes to enter the tolerance band and stay there. The slowest of the 36 moves determines the speed score.</p></div>
+<div><h3>Compare with the optimum.</h3><p>The best achievable time for this set of moves is 390 ms. For controller A, <strong>100 × 390 / 630 ≈ 61.9</strong>. That earns a <strong>PARTIAL</strong> verdict. A pass requires at least 80 points.</p></div>
+</div>
+<details><summary>What if a move misses an accuracy limit?</summary>
+<p>Under protocol 1.2, overshoot must stay at or below 0.002 position units. Absolute error must stay at or below 0.0001 from tick 270 through tick 300. Missing either limit on any move gives a control score of zero. A miss of up to 10% earns PARTIAL. A larger miss earns FAIL.</p>
+<p>When all moves meet both limits, scores from 20 to below 80 earn PARTIAL. Scores below 20 earn FAIL. An investigation that ends before submission has no measured score.</p></details>
+</div>
+</section>
+
+<section class="wrap band" id="run">
+<div class="eyebrow">Run your own comparison</div>
+<h2>Does more reasoning effort pay off?</h2>
+<p class="lead">Start with a task close to yours. Change one setting at a time to see whether a more capable model or more reasoning time improves the result.</p>
+<div class="steps" role="group" aria-label="Explore the benchmark workflow">
+<button data-step="step-setup" aria-pressed="true">Setup</button>
+<button data-step="step-live" aria-pressed="false">Live</button>
+<button data-step="step-analysis" aria-pressed="false">Analysis</button>
+<button data-step="step-optimization" aria-pressed="false">Optimize</button>
+<button data-step="step-history" aria-pressed="false">Compare</button>
+</div>
+<div class="stage split" id="step-setup">
+<div>
+<div class="tag">01 · Setup</div>
+<h3>Choose the same machine.</h3>
+<p>In <strong>Benchmark</strong>, select <strong>Generate</strong>. For a first run, try Basic with 20 minutes and 10 experiments. Save the <strong>Plant Set ID</strong> and variant so the next agent faces the same machine.</p>
+<p>Choose the model and reasoning effort in your agent client. Paste <strong>Copy Task</strong> as the only message in a fresh chat. Keep the app open and the session key private.</p>
+</div>
+<button class="shot" data-zoom aria-label="Enlarge image of choose a plant and set investigation limits"><img src="tederix-benchmark-setup.png" alt="Choose a plant and set investigation limits" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="stage split" id="step-live" hidden>
+<div>
+<div class="tag">02 · Live</div>
+<h3>Watch the agent investigate.</h3>
+<p>The clock starts when the agent signals that it’s ready. A <strong>probe</strong> measures how the machine responds to an input. A <strong>try</strong> tests a candidate controller. Each costs one experiment.</p>
+<p>Watch how the agent spends its budget. Does it measure the system first or immediately test a controller?</p>
+</div>
+<button class="shot" data-zoom aria-label="Enlarge image of live experiments with the agent’s commands and measurements"><img src="tederix-benchmark-live.png" alt="Live experiments with the agent’s commands and measurements" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="stage split" id="step-analysis" hidden>
+<div>
+<div class="tag">03 · Analysis</div>
+<h3>Inspect the solution.</h3>
+<p>Once the agent submits its controller, open the result. Select a move in the verification matrix to see where the load overshot its target or took too long to settle.</p>
+<p>In <strong>Engineering Analysis</strong>, compare the actual machine model with the code and explanation the agent submitted.</p>
+</div>
+<button class="shot" data-zoom aria-label="Enlarge image of engineering Analysis with the plant model and controller code"><img src="tederix-benchmark-analysis.png" alt="Engineering Analysis with the plant model and controller code" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="stage split" id="step-optimization" hidden>
+<div>
+<div class="tag">04 · Optimize · Optional</div>
+<h3>Can the controller use fewer resources?</h3>
+<p>For a two-stage test, enable <strong>Include Code Optimization</strong> during setup. The agent gets a second budget to write a controller within limits on operations and storage.</p>
+<p>The app runs the new submission on the same trials. Its resource estimates help compare implementations. Execution time and memory use on your microcontroller need separate measurements.</p>
+</div>
+<button class="shot" data-zoom aria-label="Enlarge image of code Optimization comparing two submissions and their resource estimates"><img src="tederix-benchmark-optimization.png" alt="Code Optimization comparing two submissions and their resource estimates" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="stage split" id="step-history" hidden>
+<div>
+<div class="tag">05 · Compare</div>
+<h3>Compare like with like.</h3>
+<p>Repeat the test in a fresh chat with the same Plant Set ID, variant, tool access, protocol and budgets. Keep optimization settings identical. Select both runs in <strong>History</strong>.</p>
+<p>Compare scores, experiments and code. Repeat across fresh plant sets and count incomplete runs too. Two agents can reach the same score by very different routes.</p>
+</div>
+<button class="shot" data-zoom aria-label="Enlarge image of two recorded investigations selected for comparison in History"><img src="tederix-benchmark-history.png" alt="Two recorded investigations selected for comparison in History" width="1360" height="840"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+</section>
+
+<section class="night band" id="access">
+<div class="wrap access">
+<div>
+<div class="eyebrow">Windows x64 · Private Preview</div>
+<h2>Try the benchmark.</h2>
+<p class="lead">Access is by invitation. If you’ve received a GitHub invitation, accept it and sign in to open the preview and installation guide.</p>
+<a class="action" href="https://github.com/TederixDev/control-loop-benchmark">Open private preview on GitHub ↗</a>
+</div>
+<div>
+<details open><summary>Can I explore it without an AI account?</summary><p>Yes. In the Windows app, open <strong>Demo</strong> and choose the five-probe Basic recording. Select <strong>Settling time</strong> to jump to the slowest move. Follow the position error until it stays inside the tolerance band.</p><p>You can also <button class="more" id="replay-film" aria-haspopup="dialog">watch the walkthrough here</button></p></details>
+<details><summary>What do I need for a live run?</summary><p>The app runs on Windows x64 with Microsoft Edge WebView2 and WebGL 2. Use a trusted coding agent that can run PowerShell commands on the same PC. Your provider’s charges and data policies apply.</p><p>The machines are simulated. You can run the benchmark independently of Embedded Workflow and without a board.</p></details>
+<details><summary>Can a second agent explain what I’m seeing?</summary><p>Yes. After giving the participant its task, use <strong>Copy Observer Invitation</strong> in a separate chat. Ask the observer, “Why is the load still moving after the drive stopped?” It can review measurements and code, but cannot run experiments or submit a controller.</p><p>The observer can see the machine’s true parameters. Keep its invitation and answers out of the participant’s chat.</p></details>
+<details><summary>What does a good score tell me?</summary><p>It shows how a particular agent configuration performed on the simulated machine under the limits you chose. Repeat the comparison on fresh machines before drawing conclusions. Performance on physical equipment still needs to be verified separately.</p><a class="more" href="tederix-embedded-workflow.html#pid-demo">See PID tuning in Embedded Workflow</a></details>
+</div>
+</div>
+</section>
+</main>
+<footer class="night">
+<div class="wrap">
+<div class="foot">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<div><h3>Embedded Workflow</h3><a href="tederix-embedded-workflow.html#adapters">Project adapters</a><a href="tederix-embedded-workflow.html#story">How it works</a><a href="tederix-variscope.html">Variscope</a><a href="tederix-get-started.html">Get started</a></div>
+<div><h3>Benchmark</h3><a href="#home">Overview</a><a href="#scoring">Scoring</a><a href="#run">Compare agents</a></div>
+<div><h3>Resources</h3><a href="tederix-examples.html">Engineering projects</a><a href="tederix-recipes.html">Recipes</a><a href="tederix-embedded-workflow.html#demo">Workflow demos</a></div>
+<div><h3>Tederix</h3><a href="tederix-partners.html">Partners</a><a href="https://github.com/TederixDev">GitHub</a></div>
+</div>
+<div class="copyright"><span>© 2026 Michael Fainshtein</span><a href="#home">Back to top ↑</a></div>
+</div></footer>
+<dialog class="lightbox" id="zoom" aria-label="Enlarged benchmark screenshot"><div>Control-loop Benchmark<button aria-label="Close image">✕</button></div><img alt=""></dialog>
+<dialog class="lightbox" id="film" aria-labelledby="film-name">
+<div><strong id="film-name">Control-loop Benchmark for AI Agents</strong><button aria-label="Close video">✕</button></div>
+<video controls playsinline preload="none" aria-label="Benchmark walkthrough in English" src="tederix-benchmark.mp4"></video>
+</dialog>
+<script>
+const $=s=>document.querySelector(s)
+$('.theme').onclick=()=>{
+ const dark=document.body.classList.toggle('dark')
+ $('.theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme')
+}
+
+function bindChoices(key){
+ const choices=[...document.querySelectorAll('[data-'+key+']')]
+ function show(item){
+  for(const button of choices){
+   const active=button===item
+   button.setAttribute('aria-pressed',active)
+   const target=document.getElementById(button.dataset[key])
+   target.hidden=!active
+   button.setAttribute('aria-controls',target.id)
+  }
+ }
+ for(const b of choices)b.onclick=()=>show(b)
+ show(choices.find(b=>b.getAttribute('aria-pressed')==='true'))
+ return id=>{const b=choices.find(b=>b.dataset[key]===id);if(b)show(b);return !!b}
+}
+
+bindChoices('machine')
+bindChoices('step')
+const zoom=$('#zoom')
+for(const trigger of document.querySelectorAll('[data-zoom]')){
+ trigger.onclick=()=>{
+  const shot=trigger.querySelector('img:not([hidden])')
+  zoom.querySelector('img').src=shot.src
+  zoom.querySelector('img').alt=shot.alt
+  zoom.showModal()
+ }
+}
+zoom.querySelector('button').onclick=()=>zoom.close()
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+const film=$('#film'),video=film.querySelector('video')
+function watchBenchmark(){
+ film.showModal()
+ video.play().catch(()=>{ /* Native playback controls remain available. */ })
+}
+$('#walkthrough').onclick=$('#replay-film').onclick=watchBenchmark
+film.querySelector('button').onclick=()=>film.close()
+film.onclose=()=>{
+ if(film.open)return
+ video.pause()
+ video.currentTime=0
+}
+const carriage=$('#carriage'),still=$('#still'),motionToggle=$('#motion-toggle')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function setMotion(paused){
+ if(paused&&carriage.naturalWidth)still.getContext('2d').drawImage(carriage,0,0)
+ carriage.hidden=paused
+ still.hidden=!paused
+ motionToggle.textContent=paused?'Play':'Stop'
+ motionToggle.setAttribute('aria-label',motionToggle.textContent+' animation')
+}
+carriage.onload=()=>setMotion(carriage.hidden)
+motionToggle.onclick=()=>setMotion(!carriage.hidden)
+reduced.onchange=()=>setMotion(reduced.matches)
+setMotion(reduced.matches)
+</script>
+</body>
+</html>

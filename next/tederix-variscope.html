@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variscope · Embedded Workflow by Tederix</title>
+<meta name="description" content="Use Variscope in Embedded Workflow to record signals and task states, inspect live measurements and replay saved experiments offline.">
+<link rel="icon" type="image/svg+xml" href="tederix-favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--night:#091623;--cyan:#50d9df;--orange:#ff963f;--light:#f3f7fa;--ink:#10283b;--text:#465e70;--rule:#cddce5;--hover:#e3eff6;--accent:#006f77;--mono:Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.5 var(--sans)}
+body.dark{--light:#0d2030;--text:#b8cbd8;--ink:#eff7fb;--rule:#2c465a;--hover:#173145;--accent:var(--cyan);color-scheme:dark}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ec882e;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}svg{display:block}button svg,a svg{flex:none}
+.wrap{width:min(88%,1300px);margin:auto}
+header{background:var(--night);color:#e2edf5;border-bottom:1px solid #b3d2e21f;position:relative;z-index:4}
+header .wrap,nav,.right,.action,.movie,.menu,.theme,.bar,.instruments,.player,.buttons,.scale,.plate,.machine,.pick,.key{display:flex;align-items:center}
+header .wrap{height:80px;gap:clamp(22px,3.5vw,56px)}
+.brand{margin-right:auto}.brand img{display:block;width:140px;height:auto}
+nav{gap:clamp(20px,2.4vw,38px);font-size:15px;font-weight:500}
+nav a,nav button{padding:10px 0}nav a:hover,nav button:hover,.movie:hover,.theme:hover,.menu:hover{color:var(--cyan)}
+
+.right{gap:19px}
+.theme,.menu{height:40px;width:32px;justify-content:center}
+.menu,.dark .moon,.sun{display:none}.dark .sun{display:block}
+.start{padding:9px 18px;border-radius:8px;border:1px solid #70d8dc99;color:#8cedef;font-size:15px;font-weight:600}.start:hover{background:#50d9df17}
+.eyebrow{font:600 14px/1.4 var(--mono);letter-spacing:.13em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:'';width:32px;height:2px;background:currentColor}
+h1,h2{letter-spacing:-.05em;line-height:1.04;font-family:'Segoe UI Variable Display',var(--sans);font-weight:670}
+h1{font-size:clamp(48px,5.38vw,81px);margin:22px 0 23px}
+h1 span{color:var(--cyan)}
+.buttons{gap:clamp(20px,2.3vw,36px);margin-top:32px;font-size:clamp(14px,1.15vw,17px);font-weight:620;white-space:nowrap}
+.action,.movie{gap:10px}
+.action{border-radius:9px;background:var(--orange);color:#1b160f;padding:15px 21px;box-shadow:0 8px 26px -14px #ff963f70}
+.action:hover{background:#ffac64}
+.lead{color:var(--text);font-size:clamp(17px,1.31vw,20px);max-width:68ch;text-wrap:pretty}
+.band{padding-block:clamp(60px,6.2vw,100px)}
+.night{background:var(--night);color:#f3f7fa;--text:#b9cede;--accent:var(--cyan);--rule:#2c465a}
+.band .eyebrow{font-size:13px;color:var(--accent)}
+.band h2{font-size:clamp(39px,3.85vw,58px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 24px;text-wrap:balance}
+.band h3{font-size:clamp(20px,1.65vw,25px);line-height:1.25;letter-spacing:-.025em;font-weight:620;text-wrap:pretty}
+.band p,.band figcaption{color:var(--text);text-wrap:pretty}
+.more{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600;line-height:1.35}
+.more:after,.routes a:after{content:'→';font-weight:400;font-size:1.3em;line-height:1;transition:transform .18s}
+.more:hover:after,.case:hover .more:after,.routes a:hover:after{transform:translateX(4px)}
+footer{border-top:1px solid var(--rule)}
+.foot{display:grid;grid-template-columns:1.45fr 1.35fr .92fr 1.25fr .68fr;gap:20px;padding:56px 0}
+.foot .brand{align-self:start}.foot .brand img{width:124px}
+.foot h3{margin:0 0 13px;font-weight:600;font-size:16px}
+.foot div a,.foot div button{display:block;padding:5px 0;color:var(--text);font-size:15px}
+.copyright{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;color:var(--text);padding:24px 0;font-size:14px}
+footer a:hover,.foot div a:hover,.foot button:hover,.mechanism button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+html{scroll-padding-top:0}
+.eyebrow{font-size:14px}
+.product{background:radial-gradient(ellipse 45% 85% at 75% 43%,#12374d,transparent),var(--night)}
+.overview{display:grid;grid-template-columns:45% 51%;gap:4%;padding-block:clamp(58px,7.5vh,102px);align-items:center}
+.intro h1{font-size:clamp(49px,4.86vw,73px);line-height:1.04;letter-spacing:-.05em}
+.intro p{font-size:clamp(17px,1.38vw,21px);line-height:1.5;max-width:43ch;text-wrap:pretty;color:#bfd0df}
+.intro p+p{margin-top:13px}
+.instrument{min-width:0;position:relative;isolation:isolate}
+.instrument:before{content:"";position:absolute;inset:-10% 0;background:radial-gradient(#87dce446 1px,transparent 1px) 50% 50% / 18px 18px;mask-image:radial-gradient(ellipse,#000 37%,transparent 73%);z-index:-1}
+.instrument-head,.toggle,.selectors,.tour-controls,.scope,.lightbox div{display:flex;align-items:center}
+.instrument-head{justify-content:space-between;gap:8px;border-radius:15px 15px 0 0;background:#132a3b;border:1px solid #37556b;border-bottom:0;padding:13px 17px}
+.instrument-head span,.tag,.flow small,.tour-view small{font:600 13px/1.45 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.075em}
+.toggle{gap:4px;background:#091623;padding:4px;border-radius:9px}
+.toggle button{font-weight:550;color:#bbcfdb;font-size:14px;padding:6px 15px;border-radius:6px}
+.toggle button:hover{color:white}.toggle button[aria-pressed=true]{background:#50d9df;color:#091623}
+.shot{position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#1d1e1e;box-shadow:0 20px 46px -29px #081d32bd}
+.shot img{display:block;width:100%;height:auto}
+.shot svg{position:absolute;width:32px;height:32px;right:11px;bottom:11px;background:#091623db;border:1px solid #7795a566;border-radius:7px;padding:6px;color:#eff9ff}
+.shot:hover svg,.shot:focus-visible svg{color:var(--cyan);border-color:currentColor}
+.instrument figcaption{color:#aec3d2;font-size:14px;margin-top:14px}
+.tour-controls button{font-size:16px;color:var(--text);font-weight:600;padding:18px 24px}
+.selectors button{flex:1;align-self:stretch}
+.selectors button:focus-visible{outline-offset:-4px}
+.tour-controls button:hover{color:var(--accent)}
+.tour-controls button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.agent-check{border-top:1px solid var(--rule);margin-top:20px;padding-top:18px}
+.agent-check strong{display:block;color:var(--ink);font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.015em;text-wrap:pretty}
+.agent-check a{margin-top:10px;font-size:16px;text-wrap:balance}
+.tour{margin-top:28px}
+.tour-controls{border-bottom:1px solid var(--rule);gap:4px;margin-bottom:34px}
+.tour-controls button{padding:15px clamp(12px,2vw,30px)}
+.tour-controls button:first-child{margin-left:0}
+.tour-view figure,.reference{display:grid;grid-template-columns:42% 50%;gap:8%;align-items:center}
+.tour-view figure{min-height:clamp(370px,36vw,480px)}
+.tour-view h3{font-size:clamp(26px,2.5vw,38px);margin:12px 0}
+.tour-view p{font-size:clamp(16px,1.35vw,19px)}
+.tour-view .shot{width:fit-content;max-width:100%;margin:auto}
+.tour-view img{width:auto;height:auto;max-width:100%;max-height:clamp(370px,36vw,480px)}
+.reference{align-items:start}
+details{border-top:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-block:19px;font-size:clamp(17px,1.4vw,20px);font-weight:610;letter-spacing:-.015em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-size:24px;line-height:1}
+details[open] summary:after{content:'−'}
+summary:hover{color:var(--accent)}
+.questions details:last-child{border-bottom:1px solid var(--rule)}
+.questions details a{margin:15px 0 22px}
+.lightbox{max-width:96vw;width:max-content;border:1px solid #456073;background:#101f2c;color:white;border-radius:13px;padding:0;max-height:96svh}
+.lightbox::backdrop{background:#040e18e8}
+.lightbox div{justify-content:space-between;gap:25px;padding:10px 16px;font-size:14px}
+.lightbox button{font-size:20px;padding:5px 8px}
+.lightbox img{display:block;max-width:94vw;max-height:calc(94svh - 70px);height:auto;width:auto;object-fit:contain;margin:auto}
+@media(max-width:1090px){
+ .wrap{width:91%}nav{gap:18px;font-size:14px}.brand img{width:125px}.right{gap:12px}
+ .intro h1{font-size:4.95vw}
+ .instrument-head span,.flow small{font-size:12px}
+ .tour-view figure,.reference{grid-template-columns:40% 55%;gap:5%}
+}
+@media(max-width:940px){
+ header .wrap{height:70px;gap:12px}.menu{display:flex}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 5% 22px;background:var(--night);border-bottom:1px solid #435967;box-shadow:0 20px 30px #06152244}
+ nav.open{display:grid;gap:0;font-size:17px}
+ .overview,.reference{grid-template-columns:1fr;gap:36px;max-width:700px}
+ .overview{padding:42px 0 52px}
+ .intro h1{font-size:clamp(40px,6.3vw,56px);margin:15px 0 20px}
+ .desktop{display:none}.intro h1 span{text-wrap:balance}.intro p{max-width:59ch}.buttons{margin-top:23px}
+ .instrument{width:100%;max-width:640px}.request{margin-bottom:13px}
+ .tour-controls{flex-wrap:wrap;gap:0}
+ .tour-controls button{font-size:15px;padding:14px}
+ .tour-view figure{min-height:300px}
+ .band{padding-block:54px}
+ .foot{grid-template-columns:1.25fr .96fr 1.28fr .7fr;gap:32px 18px;padding:38px 0}
+ .foot .brand{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .tour-view figure{grid-template-columns:1fr;gap:28px}
+ .tour-controls{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:22px}
+ .tour-controls button{grid-column:span 2;padding:11px 0;font-size:14px}
+ .tour-controls button:nth-child(-n+2){grid-column:span 3}
+ .tour-controls button[aria-pressed=true]{background:var(--hover)}
+ .tour-view figure{align-items:start}
+ .tour-view img{max-height:410px}
+ .foot{grid-template-columns:1fr 1fr;gap:26px 12px}
+ .foot h3{font-size:15px;margin-bottom:8px}.foot div a,.foot div button{font-size:14px}
+ .copyright{font-size:13px;gap:18px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .brand img{width:110px}header .wrap{height:62px}.start{padding:7px 12px;font-size:13px}.right{gap:8px}
+ .eyebrow,.band .eyebrow{font-size:12px}
+ .intro h1{font-size:clamp(36px,9.7vw,51px)}.intro p,.lead{font-size:16px}
+ .buttons{gap:19px;font-size:14px;flex-wrap:wrap}.action{padding:13px 16px}.movie{gap:6px}
+ .overview{padding-block:33px}.instrument-head{padding:9px 10px}
+ .instrument-head span{font-size:11px;letter-spacing:.04em}.toggle button{font-size:13px;padding:5px 10px}
+ .request{font-size:19px}.instrument figcaption{font-size:13px}
+ .band{padding-block:40px}.band h2{font-size:clamp(31px,8.2vw,39px);margin:12px 0 18px}
+ .access,.reference{gap:24px}
+}
+@media(max-width:365px){
+ .theme,.action svg{display:none}
+ .toggle button{padding:5px 7px}.selectors button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more:after{transition:none}}
+.overview{grid-template-columns:40% 56%}
+.intro h1{font-size:clamp(47px,4.85vw,73px)}
+.intro .eyebrow a:hover{text-decoration:underline}
+.scope-frame{border:1px solid #37556b;border-radius:16px;overflow:hidden;background:#0c1c2a;box-shadow:0 24px 54px -24px #030d19b5}
+.instrument-head{border:0;border-bottom:1px solid #294254}
+#values,.scrub{display:flex;align-items:center;gap:12px;font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+#values{justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:12px 0}
+#values span:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:7px}
+.scrub{border-top:1px solid #2c455b;padding-top:14px}
+.scrub label{color:#b6cadd}.scrub output{font-weight:bold;color:var(--cyan)}
+#position{flex:1;min-width:0;accent-color:var(--cyan);cursor:pointer;margin:0}
+.instrument figcaption{max-width:68ch;text-wrap:pretty}
+.instrument figcaption strong{color:#ffb26a}
+.tour-view figcaption>a,.measurement .more{margin-top:20px}
+.tour-view h3{color:var(--ink)}
+.tour-view .shot{max-width:100%}
+.tour-controls button{padding-inline:clamp(15px,2.3vw,40px)}
+.tour-view figure{grid-template-columns:38% 56%;gap:6%;min-height:clamp(350px,32vw,465px)}
+.tour-view img{max-height:clamp(350px,32vw,465px)}
+.diagram{background:#0b1e2e;color:white;padding:clamp(18px,2.5vw,36px);border-radius:14px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram p{color:#bdd0de;font-size:15px;text-align:center;margin-top:16px}
+.diagram text{font:16px var(--mono);fill:#d3e7f2}
+.diagram .bright{fill:var(--cyan);font-weight:bold}
+.gauges{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gauges span{color:#bed2dd;font-size:14px}.gauges b{display:block;font:600 clamp(16px,1.6vw,24px) var(--mono);color:var(--cyan);margin:6px 0}
+.measurement{display:grid;grid-template-columns:39% 55%;gap:6%;align-items:center}
+.measurement p{font-size:clamp(16px,1.3vw,19px)}
+.measurement .toggle{width:fit-content;margin:24px 0 15px;background:#162f43}
+.measurement strong{display:block;font-size:clamp(32px,3vw,46px);font-weight:600;letter-spacing:-.03em;color:var(--cyan);margin-bottom:5px}
+.measurement figure{min-width:0}
+.measurement .shot{width:fit-content;max-width:100%;margin:auto}
+.measurement img{max-height:480px;width:auto;max-width:100%}
+.measurement figcaption{text-align:center;font-size:14px;margin-top:14px}
+.capture{border-bottom:1px solid var(--rule)}
+.capture ol{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;list-style:none;padding:0;margin:36px 0 0}
+.capture li{counter-increment:step}
+.capture li:before{content:counter(step,decimal-leading-zero);font:600 16px var(--mono);color:var(--accent);display:block;border-top:2px solid var(--rule);padding:19px 0 12px}
+.capture h3{margin-bottom:10px}
+.reference details{padding-bottom:0}.questions details[open]{padding-bottom:20px}.questions details a{margin-bottom:0}
+@media(min-width:941px) and (max-width:1140px){.intro .buttons{flex-wrap:wrap;gap:14px 24px}.intro h1{font-size:4.8vw}.action{padding:14px 17px}}
+@media(max-width:940px){
+ .overview,.measurement{grid-template-columns:1fr;max-width:700px;gap:32px}
+ .intro h1{font-size:clamp(40px,6.3vw,56px)}
+ .instrument{max-width:none}.tour-view figure{min-height:325px}
+ .measurement img{max-height:425px}
+ .tour-controls button{padding:15px}
+ .capture ol{gap:4%}
+}
+@media(max-width:720px){
+ .tour-view figure{grid-template-columns:1fr;gap:24px}
+ .tour-controls{grid-template-columns:repeat(3,1fr)}
+ .tour-controls button,.tour-controls button:nth-child(-n+2){grid-column:auto;padding:12px 0}
+ .capture ol{grid-template-columns:1fr;gap:24px;margin-top:20px}
+ .capture li{padding:18px 0 0 40px;border-top:1px solid var(--rule);position:relative}
+ .capture li:before{position:absolute;padding:0;top:21px;left:0;border:0}
+ .tour-view img{max-height:390px}
+}
+@media(max-width:600px){
+ .intro h1{font-size:clamp(38px,10.5vw,50px)}
+ .intro .eyebrow{font-size:11px;gap:8px;letter-spacing:.09em}
+ .intro .eyebrow:before{width:20px}
+ .intro .buttons{font-size:14px;gap:12px}.action{padding:12px 14px}
+ .instrument-head{padding:10px 12px}
+ .instrument-head span{font-size:11px}
+ .toggle button{font-size:13px;padding:6px 10px}
+ #values{font-size:12px;gap:4px}
+ #values span:before{margin-right:4px;width:6px;height:6px}
+ .diagram text{font-size:18px}
+ .measurement figcaption{margin-top:10px}
+}
+@media(max-width:405px){
+ .instrument-head{padding:9px 7px}.instrument-head span{max-width:65px}
+ .toggle button{font-size:12px;padding:6px 8px}
+ .intro .buttons{font-size:13px}.intro .action svg{display:none}
+ .gauges{display:grid;grid-template-columns:1fr}.gauges span{display:flex;justify-content:space-between;align-items:baseline}
+}
+.devices{display:flex;background:#102637;border-bottom:1px solid #345066}
+.devices button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 0;font-weight:600;color:#c3d7e6;border-bottom:3px solid transparent}
+.devices svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.devices button:hover{background:#1c394f}
+.devices button[aria-pressed=true]{color:var(--cyan);border-color:currentColor;background:#163246}
+.instrument-head{background:#0c1c2a;padding:9px 17px}
+.instrument-head span{display:flex;align-items:center;gap:8px;color:var(--cyan)}
+.instrument-head span:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.instrument .toggle{background:#05131f}
+.instrument .toggle button{padding:6px 12px}
+.instrument .toggle button:disabled{opacity:.5;cursor:default}
+.instrument [hidden]{display:none!important}
+.scope-frame :focus-visible{outline-offset:-3px}
+#stage{position:relative;aspect-ratio:1.98;background:radial-gradient(ellipse at 55% 42%,#23475c,#102538 54%,#091726);isolation:isolate}
+#stage canvas,#loading{position:absolute;inset:0;width:100%;height:100%;display:block}
+#trace{touch-action:pan-y}
+#loading{display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;color:#dcebf4}
+.display{padding:0 17px 12px}
+#values{margin:0;min-height:45px;font-size:clamp(12px,1vw,15px)}
+#values span{white-space:nowrap}
+.scrub{padding-top:11px;color:#a6c0d4}
+.scrub>span{white-space:nowrap}
+#play{background:var(--cyan);color:#061723;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:none}
+#play:hover{background:#91f8f5}
+#position{height:28px;width:0}
+.instrument figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:none}
+#recording{font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--cyan)}
+#recording:hover{text-decoration:underline}
+@media(max-width:600px){
+ .devices button{font-size:13px;padding:12px 0;gap:5px}
+ .devices svg{width:16px;height:16px}
+ .instrument .toggle button{padding:6px 8px;font-size:12px}
+ .instrument-head{padding:8px}
+ .instrument-head span{font-size:10px;gap:5px}
+ #stage{aspect-ratio:1.6}
+ .display{padding:0 10px 10px}
+ #values{font-size:11px;min-height:38px}
+ .scrub{font-size:12px;gap:8px;padding-top:9px}
+ #play{width:31px;height:31px}
+ .instrument figcaption{flex-wrap:wrap;gap:7px}
+}
+@media(max-width:405px){
+ .devices svg,.instrument-head span{display:none}
+ .instrument-head{justify-content:center;padding:6px}
+ #values span:before{display:none}
+ #values{font-size:10.5px}
+ .instrument .toggle button{padding-inline:5px}
+}
+</style>
+<link rel="stylesheet" href="tederix-navigation.css">
+<script defer src="tederix-navigation.js"></script>
+</head>
+<body id="home">
+<header><div class="wrap">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<nav id="nav" aria-label="Main">
+<div class="products">
+<button type="button" class="products-toggle" aria-expanded="false" aria-controls="product-list">Products<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+<div class="product-list" id="product-list" hidden>
+<a href="tederix-embedded-workflow.html">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="3"/><rect x="10" y="10" width="8" height="8" rx="1"/><path d="M9 2v3m5-3v3m5-3v3M9 23v3m5-3v3m5-3v3M2 9h3m-3 5h3m-3 5h3M23 9h3m-3 5h3m-3 5h3"/></svg>
+<b>Embedded Workflow</b>
+<span>Build firmware and test it on your hardware with an AI agent.</span>
+</a>
+<a href="tederix-benchmark.html">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3v21h22M7 20C11 20 9 4 14 4s2 12 6 10 2-4 5-4"/><path d="M6 10h18" stroke-dasharray="2 4" opacity=".7"/></svg>
+<b>Control-loop Benchmark for AI Agents</b>
+<span>Compare how AI agents design and test feedback controllers.</span>
+</a>
+<a href="VariscopeReplaySetup.exe" download="VariscopeReplaySetup.exe">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v14m-6-6 6 6 6-6M4 18v5h20v-5"/></svg>
+<b>Variscope Replay</b>
+<span>Open and replay .rcrd recordings without Embedded Workflow or a board.</span>
+<small>Download for Windows x64 · .exe · 7.2 MB</small>
+</a>
+</div>
+</div>
+<a href="tederix-examples.html">Examples</a>
+<a href="tederix-recipes.html">Recipes</a>
+<a href="tederix-partners.html">Partners</a>
+</nav>
+<div class="right">
+<button class="theme" aria-label="Switch to dark theme"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>
+<a class="start" href="tederix-get-started.html">Get started</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<main>
+<section class="product night" id="modes">
+<div class="wrap overview">
+<div class="intro">
+<div class="eyebrow"><a href="tederix-embedded-workflow.html">Embedded Workflow</a> / Variscope</div>
+<h1>One screen.<br><span>Any system.</span></h1>
+<p>Watch a flight in 3D. Pause mid-turn and switch to the signals from that instant. Variscope brings live views, recording and replay into your IDE.</p>
+<p>Pair it with Device Control to build a virtual test bench. Change a parameter, send a command and watch your device respond.</p>
+<div class="buttons"><a class="action" href="#views">Explore the views <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></a>
+<a class="movie" href="#time">Measure an interval</a></div>
+</div>
+<figure class="instrument" id="drive-xy">
+<div class="scope-frame">
+<div class="devices" role="group" aria-label="Choose a simulated recording">
+<button data-device="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m3 12 8-8h2l8 8v4l-7-2-1 4 2 2H9l2-2-1-4-7 2z"/></svg>Scout</button>
+<button data-device="1" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6m-5 0h5v5"/></svg>FOC Motor</button>
+<button data-device="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21h14l-2-4H5zm5-4L5 8m7 9-3-9m0-3 8 2-1 3-8-2m11 1 3 2-2 4m-5-5-2 3 3 3"/><circle cx="6" cy="6" r="3"/></svg>Robot Arm</button>
+</div>
+<div class="instrument-head">
+<span>Replay</span>
+<div class="toggle" role="group" aria-label="View the same moment">
+<button aria-pressed="true" data-mode="visual">Visualization</button>
+<button aria-pressed="false" data-mode="wave">Waveforms</button>
+<button aria-pressed="false" data-mode="speed" hidden>Speed</button>
+<button aria-pressed="false" data-mode="xy" hidden>XY</button>
+</div></div>
+<div id="stage">
+<canvas id="space" role="img" aria-label="3D model in the recorded pose"></canvas>
+<canvas id="trace" role="img" aria-label="Recorded signals" hidden></canvas>
+<div id="loading" role="status">Loading recording…</div>
+</div>
+<div class="display">
+<div id="values"></div>
+<div class="scrub">
+<button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+<input id="position" aria-label="Recording time" type="range" min="0" max="1774" value="0" step="1" disabled>
+<span><output for="position" id="clock" aria-live="off">0.00</output> / <span id="duration">35.5 s</span></span>
+</div></div>
+</div>
+<figcaption><span><strong>Simulation</strong> · <span id="tip">Pause the flight and switch to Waveforms to inspect the same moment.</span></span>
+<a id="recording" download><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download .rcrd</a></figcaption>
+</figure></div>
+</section>
+<section class="wrap band" id="views">
+<div class="eyebrow">Inside Variscope</div>
+<h2>What do you want to see?</h2>
+<p class="lead">Your AI agent can build a project adapter that connects your device data to waveforms, meters or a 3D model. Explore views from working projects and simulations.</p>
+<div class="tour">
+<div class="tour-controls" role="group" aria-label="Choose a Variscope view">
+<button data-view="signals" aria-pressed="true">Signals</button>
+<button data-view="task-states" aria-pressed="false">Tasks</button>
+<button data-view="spatial" aria-pressed="false">3D model</button>
+<button data-view="spectrum" aria-pressed="false">Spectrum</button>
+<button data-view="xy" aria-pressed="false">XY</button>
+<button data-view="meters" aria-pressed="false">Meters</button>
+</div>
+<div class="tour-view" aria-live="polite">
+<figure id="signals">
+<figcaption><small>Waveforms · Replay</small><h3>How does the controller settle?</h3><p>Compare the target, response and control effort on one time axis. These three steps show how different gains affect a simulated PID controller.</p>
+<a class="more" href="tederix-embedded-workflow.html#pid-demo">Watch the PID tuning demo</a>
+<div class="agent-check"><strong>Could your agent handle a more complex control system?</strong><a class="more" href="tederix-benchmark.html">Explore Control-loop Benchmark</a></div></figcaption>
+<button class="shot" data-zoom aria-label="Enlarge the Signals screenshot"><img src="company-shot-pid.png" alt="Replay shows three simulated PID responses alongside the gain controls."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</figure>
+<figure id="task-states" hidden>
+<figcaption><small>FreeRTOS · Replay</small><h3>Which task had the CPU?</h3><p>Follow task switches on each core. On this Pico, the two idle tasks kept trading cores when the server woke up. Select a task to jump between its runs.</p>
+<a class="more" href="#time">Inspect the recording</a>
+<br><a class="more" href="tederix-examples.html#ble-pairing">Compare two TI pairing traces</a></figcaption>
+<button class="shot" data-zoom aria-label="Enlarge the Tasks screenshot"><img src="company-shot-idle-swap.png" alt="Pico timeline showing the idle tasks switching between cores."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</figure>
+<figure id="spatial" hidden>
+<figcaption><small>Spatial · Live</small><h3>Which way is the board facing?</h3><p>Turn the board and watch the model follow it. The project adapter decodes motion readings from MQTT messages. Gauges show temperature, humidity and pressure alongside the model.</p>
+<a class="more" href="tederix-examples.html#wireshark">Follow a packet to the 3D model</a>
+</figcaption>
+<button class="shot" data-zoom aria-label="Enlarge the 3D model screenshot"><img src="company-shot-3d.png" alt="A spatial model of a Pico 2 W sensor board with three climate gauges."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</figure>
+<figure id="spectrum" hidden>
+<figcaption><small>Frequency analysis · Replay</small><h3>What happened before the trigger?</h3><p>Select a numeric channel and mark an interval with cursors A and B. Spectrum shows the frequency components in that interval. This SignalLab example uses the last 32 ms before the trigger.</p>
+<a class="more" href="tederix-examples.html#signallab-variscope">Explore the SignalLab capture</a>
+</figcaption>
+<div class="diagram"><svg viewBox="0 0 480 172" role="img" aria-label="Selection from 96 to 128 milliseconds on the time axis, ending at the trigger."><rect x="12" y="64" width="456" height="43" rx="4" fill="#2b4b62"/><rect x="268.5" y="64" width="85.5" height="43" fill="#166562"/><path d="M269 53V119" stroke="#50d9df" stroke-width="2"/><path d="M354 41V119" stroke="#ff963f" stroke-width="2"/><text x="12" y="43">16,384 pairs</text><text x="354" y="27" text-anchor="middle" style="fill:#ffb265">Trigger · 128 ms</text><text x="311" y="92" text-anchor="middle">32 ms</text><text x="12" y="143">0 ms</text><text x="268" y="143" text-anchor="middle" class="bright">96 ms</text><text x="468" y="143" text-anchor="end">170.656 ms</text></svg><p>SignalLab · Time interval selected for spectral analysis.</p></div>
+</figure>
+<figure id="xy" hidden>
+<figcaption><small>Paired channels · Replay</small><h3>How do two signals move together?</h3><p>Choose one numeric channel for X and another for Y. The marker follows the paired values as you move through time. In the motor simulation, the two phase currents trace a larger loop under load.</p>
+<a class="more" href="#drive-xy">Try XY on the motor recording</a>
+</figcaption>
+<div class="diagram"><svg viewBox="0 0 400 296" role="img" aria-label="The turquoise loop shows phase A and B currents before the load. The orange loop shows the larger currents under load."><path d="M30 145H370M200 9V285" stroke="#6c8a9c"/><text x="214" y="21">Ib (A)</text><text x="331" y="132">Ia (A)</text><polyline fill="none" stroke="#50d9df" stroke-width="3" points="200.0,112.6 197.6,111.5 195.3,110.5 193.0,109.7 190.7,109.0 188.5,108.4 186.2,108.0 184.1,107.8 182.0,107.6 180.0,107.6 178.0,107.8 176.1,108.2 174.4,108.6 172.7,109.2 171.2,109.9 169.8,110.8 168.4,111.8 167.2,113.0 166.2,114.3 165.2,115.7 164.4,117.2 163.8,118.8 163.3,120.6 162.9,122.4 162.7,124.3 162.6,126.3 162.7,128.4 162.9,130.5 163.3,132.7 163.8,134.9 164.4,137.2 165.2,139.5 166.2,141.9 167.2,144.2 168.4,146.6 169.8,148.9 171.2,151.2 172.7,153.5 174.4,155.8 176.1,158.0 178.0,160.2 180.0,162.3 182.0,164.4 184.1,166.3 186.2,168.2 188.5,170.0 190.7,171.7 193.0,173.3 195.3,174.8 197.6,176.1 200.0,177.4 202.4,178.5 204.7,179.5 207.0,180.3 209.3,181.0 211.5,181.6 213.8,182.0 215.9,182.2 218.0,182.4 220.0,182.4 222.0,182.2 223.9,181.8 225.6,181.4 227.3,180.8 228.8,180.1 230.2,179.2 231.6,178.2 232.8,177.0 233.8,175.7 234.8,174.3 235.6,172.8 236.2,171.2 236.7,169.4 237.1,167.6 237.3,165.7 237.4,163.7 237.3,161.6 237.1,159.5 236.7,157.3 236.2,155.1 235.6,152.8 234.8,150.5 233.8,148.1 232.8,145.8 231.6,143.4 230.2,141.1 228.8,138.8 227.3,136.5 225.6,134.2 223.9,132.0 222.0,129.8 220.0,127.7 218.0,125.6 215.9,123.7 213.8,121.8 211.5,120.0 209.3,118.3 207.0,116.7 204.7,115.2 202.4,113.9 200.0,112.6"/><polyline fill="none" stroke="#ffad69" stroke-width="3" points="251.9,75.8 244.9,69.7 237.7,63.9 230.4,58.4 222.9,53.2 215.4,48.4 207.8,44.0 200.2,39.9 192.6,36.4 184.9,33.2 177.4,30.4 170.0,28.1 162.6,26.3 155.5,24.9 148.5,24.0 141.6,23.6 135.1,23.7 128.8,24.3 122.7,25.3 117.0,26.8 111.6,28.7 106.6,31.2 101.9,34.1 97.6,37.4 93.7,41.1 90.2,45.2 87.2,49.7 84.6,54.7 82.5,59.9 80.8,65.5 79.6,71.5 78.9,77.7 78.6,84.2 78.8,90.9 79.5,97.8 80.7,104.9 82.4,112.2 84.5,119.6 87.0,127.1 90.1,134.7 93.5,142.3 97.4,149.9 101.7,157.5 106.4,165.1 111.4,172.6 116.8,179.9 122.5,187.2 128.5,194.2 134.8,201.1 141.4,207.7 148.1,214.2 155.1,220.3 162.3,226.1 169.6,231.6 177.1,236.8 184.6,241.6 192.2,246.0 199.8,250.1 207.4,253.6 215.1,256.8 222.6,259.6 230.0,261.9 237.4,263.7 244.5,265.1 251.5,266.0 258.4,266.4 264.9,266.3 271.2,265.7 277.3,264.7 283.0,263.2 288.4,261.3 293.4,258.8 298.1,256.0 302.4,252.6 306.3,248.9 309.8,244.8 312.8,240.3 315.4,235.3 317.5,230.1 319.2,224.5 320.4,218.5 321.1,212.3 321.4,205.8 321.2,199.2 320.5,192.2 319.3,185.1 317.6,177.8 315.5,170.4 313.0,162.9 309.9,155.3 306.5,147.7 302.6,140.1 298.3,132.5 293.6,124.9 288.6,117.4 283.2,110.1 277.5,102.8 271.5,95.8 265.2,88.9 258.6,82.3 251.9,75.8"/><text x="18" y="265" class="bright">1–2 s</text><text x="315" y="28" style="fill:#ffad69">5–6 s</text></svg><p>Motor simulation · Before and during the heavier load.</p></div>
+</figure>
+<figure id="meters" hidden>
+<figcaption><small>Readouts · Live</small><h3>Which readings matter right now?</h3><p>Choose a number, bar or gauge for each channel and arrange the meters in the order you need. This example shows the three climate readings from the Pico sensor board.</p>
+<a class="more" href="tederix-examples.html#mqtt">See the sensor project</a>
+</figcaption>
+<div class="diagram"><div class="gauges"><span>Temperature<b>25.55 °C</b></span><span>Humidity<b>56.33 %RH</b></span><span>Pressure<b>1012.5 hPa</b></span></div><p>Example readings from the Pico 2 W sensor project.</p></div>
+</figure>
+</div>
+</div>
+</section>
+<section class="night band" id="time">
+<div class="wrap measurement">
+<div>
+<div class="eyebrow">Measuring in Replay</div>
+<h2>How long did that task run?</h2>
+<p>Two seconds of FreeRTOS activity on a Pico 2 W produced 6,608 task switches. Zoom in and you can isolate one run of the network server.</p>
+<div class="toggle" role="group" aria-label="Time scale of the FreeRTOS recording">
+<button aria-pressed="false" data-scale="full">Full trace</button>
+<button aria-pressed="false" data-scale="swap">10 ms</button>
+<button aria-pressed="true" data-scale="detail">1 ms</button>
+</div>
+<div aria-live="polite">
+<div id="full" hidden><strong>201.7 ms</strong><p>The cursors mark a wide interval in the full recording. Each row represents one task on one core.</p></div>
+<div id="swap" hidden><strong>1.7 ms</strong><p>The cursors span a long run of the server. Look at the grey bars to see the idle tasks trading cores.</p></div>
+<div id="detail"><strong>88 µs</strong><p>The cursors mark one short run of the server task. In Replay, double-click once for A and again for B to measure the interval.</p></div>
+</div>
+<a class="more" href="tederix-examples.html#rtos">Inspect the FreeRTOS experiment</a>
+</div>
+<figure>
+<button class="shot" data-zoom aria-label="Enlarge the selected timeline">
+<img hidden data-for="full" src="company-shot-replay.png" alt="The complete two-second FreeRTOS recording with a 201.7 millisecond interval selected.">
+<img hidden data-for="swap" src="company-shot-idle-swap.png" alt="Idle tasks swapping cores and a 1.7 millisecond run of the server.">
+<img data-for="detail" src="company-shot-zoom.png" alt="The cursors in Variscope show 88 microseconds on the opc task."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+</button>
+<figcaption>Three views of the same recording with different cursor positions.</figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap band capture">
+<div class="eyebrow">Live &amp; Replay</div>
+<h2>Watch it live. Replay it later.</h2>
+<ol>
+<li><h3>Record the test</h3><p>Choose the adapter in Device communication, open Live and select Record. Freeze view holds the display while the capture continues.</p></li>
+<li><h3>Save the recording</h3><p>After Stop, the latest recording is temporary. Use Save before your next capture to keep the samples in the Library.</p></li>
+<li><h3>Reopen or share</h3><p>Open the recording in Replay to measure it offline. Export a <code>.rcrd</code> file so a colleague can inspect the same run.</p></li>
+</ol>
+</section>
+<section class="wrap band reference">
+<div><div class="eyebrow">Project tools</div>
+<h2>What else can you inspect?</h2>
+<a class="more" href="tederix-embedded-workflow.html#adapters">How project adapters work</a>
+</div>
+<div class="questions">
+<details><summary>How do I capture a signal crossing?</summary>
+<p>Use Scan in Live and choose a trigger edge, source and level to align the sweep. A capture trigger is separate. If your adapter offers one, it determines which samples are recorded around the event.</p></details>
+<details><summary>How do I see ripple on a DC signal?</summary>
+<p>Select the waveform channel and switch DC to AC. The scale fits around the signal level while the readings retain their absolute voltages. A swing from 4.99 V to 5.01 V is 20 mV peak to peak.</p></details>
+<details id="pictures"><summary>Can I replay a model or an image?</summary>
+<p>When an adapter supplies a spatial model, timed images or a scene, use the Replay slider to inspect an earlier frame. In Spatial, drag to orbit the model and scroll to zoom.</p></details>
+<details id="analysis"><summary>Can my agent analyse a recording?</summary>
+<p>Ask your agent a specific question, such as “How much time did each core spend idle?” It can prepare a project analysis adapter to read recorded data and calculate the answer. You can repeat the analysis on later captures.</p>
+<a class="more" href="tederix-recipes.html">Explore the Recipes</a></details>
+</div>
+</section>
+</main>
+<footer class="night">
+<div class="wrap">
+<div class="foot">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<div><h3>Embedded Workflow</h3><a href="tederix-embedded-workflow.html#adapters">Project adapters</a><a href="tederix-embedded-workflow.html#story">How it works</a><a href="#home">Variscope</a><a href="tederix-get-started.html">Get started</a></div>
+<div><h3>Benchmark</h3><a href="tederix-benchmark.html">Overview</a></div>
+<div><h3>Resources</h3><a href="tederix-examples.html">Engineering projects</a><a href="tederix-recipes.html">Recipes</a><a href="tederix-embedded-workflow.html#demo">Workflow demos</a></div>
+<div><h3>Tederix</h3><a href="tederix-partners.html">Partners</a><a href="https://github.com/TederixDev">GitHub</a></div>
+</div>
+<div class="copyright"><span>© 2026 Michael Fainshtein</span><a href="#home">Back to top ↑</a></div>
+</div></footer>
+<dialog class="lightbox" id="zoom" aria-label="Enlarged panel screenshot"><div>Variscope<button aria-label="Close image">✕</button></div><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s)
+$('.theme').onclick=()=>{
+ const dark=document.body.classList.toggle('dark')
+ $('.theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme')
+}
+
+function bindChoices(key){
+ const choices=[...document.querySelectorAll('[data-'+key+']')]
+ function show(item){
+  for(const button of choices){
+   const active=button===item
+   button.setAttribute('aria-pressed',active)
+   const target=document.getElementById(button.dataset[key])
+   target.hidden=!active
+   button.setAttribute('aria-controls',target.id)
+  }
+ }
+ for(const b of choices)b.onclick=()=>show(b)
+ show(choices.find(b=>b.getAttribute('aria-pressed')==='true'))
+ return id=>{const b=choices.find(b=>b.dataset[key]===id);if(b)show(b);return !!b}
+}
+
+const showView=bindChoices('view')
+bindChoices('scale')
+for(const button of document.querySelectorAll('[data-scale]')){
+ button.addEventListener('click',()=>{
+  for(const shot of document.querySelectorAll('[data-for]'))shot.hidden=shot.dataset.for!==button.dataset.scale
+ })
+}
+function directLink(){
+ const key=location.hash.slice(1)
+ if(showView(key))$('#views').scrollIntoView({behavior:'instant'})
+
+ if(key==='analysis'||key==='pictures')document.getElementById(key).open=true
+}
+
+window.addEventListener('hashchange',directLink)
+directLink()
+const zoom=$('#zoom')
+for(const trigger of document.querySelectorAll('[data-zoom]')){
+ trigger.onclick=()=>{
+  const shot=trigger.querySelector('img:not([hidden])')
+  zoom.querySelector('img').src=shot.src
+  zoom.querySelector('img').alt=shot.alt
+  zoom.showModal()
+ }
+}
+zoom.querySelector('button').onclick=()=>zoom.close()
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+</script>
+<script src="tederix-replay-assets.js"></script>
+<script src="tederix-replay.js"></script>
+</body>
+</html>

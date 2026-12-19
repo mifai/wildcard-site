@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners · Embedded Workflow by Tederix</title>
+<meta name="description" content="Work with Tederix on board support, instrument adapters and repeatable hardware tests in Embedded Workflow. Explore a Pico 2 W sensor project.">
+<link rel="icon" type="image/svg+xml" href="tederix-favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--night:#091623;--cyan:#50d9df;--orange:#ff963f;--light:#f3f7fa;--ink:#10283b;--text:#465e70;--rule:#cddce5;--hover:#e3eff6;--accent:#006f77;--mono:Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.5 var(--sans)}
+body.dark{--light:#0d2030;--text:#b8cbd8;--ink:#eff7fb;--rule:#2c465a;--hover:#173145;--accent:var(--cyan);color-scheme:dark}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ec882e;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}svg{display:block}button svg,a svg{flex:none}
+.wrap{width:min(88%,1300px);margin:auto}
+header{background:var(--night);color:#e2edf5;border-bottom:1px solid #b3d2e21f;position:relative;z-index:4}
+header .wrap,nav,.right,.action,.movie,.menu,.theme,.bar,.instruments,.player,.buttons,.scale,.plate,.machine,.pick,.key{display:flex;align-items:center}
+header .wrap{height:80px;gap:clamp(22px,3.5vw,56px)}
+.brand{margin-right:auto}.brand img{display:block;width:140px;height:auto}
+nav{gap:clamp(20px,2.4vw,38px);font-size:15px;font-weight:500}
+nav a,nav button{padding:10px 0}nav a:hover,nav button:hover,.movie:hover,.theme:hover,.menu:hover{color:var(--cyan)}
+.start[aria-current]{border-color:var(--cyan);background:#50d9df15}
+.right{gap:19px}
+.theme,.menu{height:40px;width:32px;justify-content:center}
+.menu,.dark .moon,.sun{display:none}.dark .sun{display:block}
+.start{padding:9px 18px;border-radius:8px;border:1px solid #70d8dc99;color:#8cedef;font-size:15px;font-weight:600}.start:hover{background:#50d9df17}
+.eyebrow{font:600 14px/1.4 var(--mono);letter-spacing:.13em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:'';width:32px;height:2px;background:currentColor}
+h1,h2{letter-spacing:-.05em;line-height:1.04;font-family:'Segoe UI Variable Display',var(--sans);font-weight:670}
+h1{font-size:clamp(48px,5.38vw,81px);margin:22px 0 23px}
+h1 span{color:var(--cyan)}
+.copy p{max-width:44ch;color:#bfd0df;font-size:clamp(17px,1.33vw,20px);line-height:1.53;text-wrap:pretty}
+.copy p+p{margin-top:10px}
+.buttons{gap:clamp(20px,2.3vw,36px);margin-top:32px;font-size:clamp(14px,1.15vw,17px);font-weight:620;white-space:nowrap}
+.action,.movie{gap:10px}
+.action{border-radius:9px;background:var(--orange);color:#1b160f;padding:15px 21px;box-shadow:0 8px 26px -14px #ff963f70}
+.action:hover{background:#ffac64}
+.lead{color:var(--text);font-size:clamp(17px,1.31vw,20px);max-width:68ch;text-wrap:pretty}
+.lead+.lead{margin-top:12px}
+.band{padding-block:clamp(60px,6.2vw,100px)}
+.night{background:var(--night);color:#f3f7fa;--text:#b9cede;--accent:var(--cyan);--rule:#2c465a}
+.band .eyebrow{font-size:13px;color:var(--accent)}
+.band h2{font-size:clamp(39px,3.85vw,58px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 24px;text-wrap:balance}
+.band h3{font-size:clamp(20px,1.65vw,25px);line-height:1.25;letter-spacing:-.025em;font-weight:620;text-wrap:pretty}
+.band p,.band figcaption{color:var(--text);text-wrap:pretty}
+.more{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600;line-height:1.35}
+.more:after,.routes a:after{content:'→';font-weight:400;font-size:1.3em;line-height:1;transition:transform .18s}
+.more:hover:after,.case:hover .more:after,.routes a:hover:after{transform:translateX(4px)}
+footer{border-top:1px solid var(--rule)}
+.foot{display:grid;grid-template-columns:1.45fr 1.35fr .92fr 1.25fr .68fr;gap:20px;padding:56px 0}
+.foot .brand{align-self:start}.foot .brand img{width:124px}
+.foot h3{margin:0 0 13px;font-weight:600;font-size:16px}
+.foot div a,.foot div button{display:block;padding:5px 0;color:var(--text);font-size:15px}
+.copyright{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;color:var(--text);padding:24px 0;font-size:14px}
+footer a:hover,.foot div a:hover,.foot button:hover,.mechanism button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.product{background:radial-gradient(ellipse 45% 85% at 75% 43%,#12374d,transparent),var(--night)}
+.overview{display:grid;grid-template-columns:45% 51%;gap:4%;padding-block:clamp(58px,7.5vh,102px);align-items:center}
+.intro h1{font-size:clamp(49px,4.86vw,73px);line-height:1.04;letter-spacing:-.05em}
+.intro p{font-size:clamp(17px,1.38vw,21px);line-height:1.5;max-width:43ch;text-wrap:pretty;color:#bfd0df}
+.intro p+p{margin-top:13px}
+.instrument-head span,.tag,.flow small,.tour-view small{font:600 13px/1.45 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.075em}
+.shot{position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#1d1e1e;box-shadow:0 20px 46px -29px #081d32bd}
+.shot img{display:block;width:100%;height:auto}
+.shot svg{position:absolute;width:32px;height:32px;right:11px;bottom:11px;background:#091623db;border:1px solid #7795a566;border-radius:7px;padding:6px;color:#eff9ff}
+.shot:hover svg,.shot:focus-visible svg{color:var(--cyan);border-color:currentColor}
+.lightbox{max-width:96vw;width:max-content;border:1px solid #456073;background:#101f2c;color:white;border-radius:13px;padding:0;max-height:96svh}
+.lightbox::backdrop{background:#040e18e8}
+.lightbox div{justify-content:space-between;gap:25px;padding:10px 16px;font-size:14px}
+.lightbox button{font-size:20px;padding:5px 8px}
+.lightbox img{display:block;max-width:94vw;max-height:calc(94svh - 70px);height:auto;width:auto;object-fit:contain;margin:auto}
+@media(max-width:1090px){
+ .wrap{width:91%}nav{gap:18px;font-size:14px}.brand img{width:125px}.right{gap:12px}
+ .intro h1{font-size:4.95vw}
+}
+@media(max-width:940px){
+ header .wrap{height:70px;gap:12px}.menu{display:flex}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 5% 22px;background:var(--night);border-bottom:1px solid #435967;box-shadow:0 20px 30px #06152244}
+ nav.open{display:grid;gap:0;font-size:17px}
+ .overview,.reference,.access{grid-template-columns:1fr;gap:36px;max-width:700px}
+ .overview{padding:42px 0 52px}
+ .intro h1{font-size:clamp(40px,6.3vw,56px);margin:15px 0 20px}
+ .desktop{display:none}.intro h1 span{text-wrap:balance}.intro p{max-width:59ch}.buttons{margin-top:23px}
+ .band{padding-block:54px}
+ .foot{grid-template-columns:1.25fr .96fr 1.28fr .7fr;gap:32px 18px;padding:38px 0}
+ .foot .brand{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .selectors button{padding:13px 6px;font-size:14px}
+ .films{gap:38px;margin-top:22px}
+ .foot{grid-template-columns:1fr 1fr;gap:26px 12px}
+ .foot h3{font-size:15px;margin-bottom:8px}.foot div a,.foot div button{font-size:14px}
+ .copyright{font-size:13px;gap:18px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .brand img{width:110px}header .wrap{height:62px}.start{padding:7px 12px;font-size:13px}.right{gap:8px}
+ .eyebrow,.band .eyebrow{font-size:12px}
+ .desktop{display:block}
+ .buttons{gap:19px;font-size:14px;flex-wrap:wrap}.action{padding:13px 16px}.movie{gap:6px}
+ .request{font-size:19px}.instrument figcaption{font-size:13px}
+ .access,.reference{gap:24px}
+}
+@media(max-width:365px){
+ .theme,.action svg{display:none}
+ .toggle button{padding:5px 7px}.selectors button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more:after{transition:none}}
+nav [aria-current]{color:var(--cyan)}
+.overview{padding-block:clamp(52px,5vw,82px);gap:6%;grid-template-columns:44% 50%}
+.intro h1{font-size:clamp(46px,4.75vw,71px);text-wrap:balance}
+.intro h1 span{display:block}
+.intro p{max-width:42ch}
+.buttons{flex-wrap:wrap;gap:16px 22px}
+.bench{isolation:isolate;position:relative}
+.bench:before{content:"";position:absolute;inset:-6% -5% 40% 28%;background:radial-gradient(#74c3e84d 1px,transparent 1.5px) 0 0 / 15px 15px;z-index:-1}
+.bench img{display:block;width:100%;height:auto;border-radius:15px;border:1px solid #57758a;box-shadow:0 32px 48px -30px #000c}
+.bench figcaption{margin-top:15px;color:var(--text);font-size:clamp(14px,1.1vw,16px);line-height:1.5;text-wrap:pretty}
+.bench figcaption strong{color:#f3f7fa;font-weight:620}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin-top:42px}
+.areas article{border-top:1px solid var(--rule);padding-top:24px;display:flex;flex-direction:column;align-items:start}
+.areas svg{width:48px;height:48px;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.areas h3{margin:16px 0 12px}
+.areas p{font-size:clamp(16px,1.25vw,18px);margin-bottom:21px}
+.areas .more{margin-top:auto}
+.night .shot{border-color:#405d70}
+.example{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center}
+.example h2{font-size:clamp(36px,3.6vw,52px)}
+.example p+p{margin-top:15px}
+.example p{font-size:clamp(16px,1.26vw,19px)}
+.example strong{color:#f6fbff;font-weight:620}
+.example figure{width:100%;max-width:525px;justify-self:center}
+.example figcaption{font-size:14px;margin-top:14px}
+.example .more{margin-top:22px}
+.options{display:flex;flex-wrap:wrap;gap:4px;background:#112739;border-radius:9px;padding:5px;margin:28px 0 22px}
+.options button{font-weight:610;flex:auto;color:#c5d6e3;border-radius:6px;padding:10px 9px;font-size:clamp(14px,1.1vw,16px)}
+.options button[aria-pressed=true]{background:var(--cyan);color:#091623}
+.options button[aria-pressed=false]:hover{background:#214054;color:white}
+.ending{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:7%}
+.ending p{margin-bottom:22px}
+.ending blockquote{padding:10px 0 10px 26px;border-left:3px solid var(--orange);font-size:clamp(21px,1.95vw,30px);line-height:1.42;margin:0;letter-spacing:-.02em;text-wrap:pretty}
+.lightbox div{display:flex;align-items:center}
+@media(max-width:1100px){
+ .areas{gap:3%}
+ .example{grid-template-columns:49% 46%;gap:5%}
+ .overview{grid-template-columns:48% 48%;gap:4%}
+}
+@media(max-width:940px){
+ .overview,.example,.ending{grid-template-columns:minmax(0,1fr);gap:30px}
+ .overview,.example,.ending{max-width:700px}
+ .intro h1{font-size:clamp(40px,6.3vw,56px)}
+ .intro p{max-width:60ch}
+ .intro h1 span{display:inline}
+ .bench img{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+ .example figure{max-width:540px}
+ .areas{grid-template-columns:1fr;gap:28px;margin-top:24px}
+ .areas article{display:grid;grid-template-columns:54px 1fr;gap:10px 22px}
+ .areas svg{grid-row:1/4}
+ .areas h3,.areas p,.areas .more{margin:0;grid-column:2}
+}
+@media(max-width:600px){
+ .overview{padding:38px 0 41px}
+ .intro h1{font-size:clamp(34px,9.6vw,50px)}
+ .intro h1 span{display:block}
+ .intro p,.lead{font-size:16px}
+ .band{padding-block:44px}
+ .band h2{font-size:clamp(30px,7.7vw,38px);margin:12px 0 19px}
+ .buttons{gap:15px}
+ .buttons .action{padding:13px}
+ .areas article{grid-template-columns:36px 1fr;gap:12px 14px}
+ .areas svg{width:35px;height:35px;grid-row:1}
+ .areas h3{align-self:center}
+ .areas p,.areas .more{grid-column:1/-1}
+ .options{margin:19px 0}
+ .options button{font-size:14px;padding:10px 6px}
+ .ending blockquote{padding-left:18px}
+}
+</style>
+<link rel="stylesheet" href="tederix-navigation.css">
+<script defer src="tederix-navigation.js"></script>
+</head>
+<body id="home">
+<header><div class="wrap">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<nav id="nav" aria-label="Main">
+<div class="products">
+<button type="button" class="products-toggle" aria-expanded="false" aria-controls="product-list">Products<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+<div class="product-list" id="product-list" hidden>
+<a href="tederix-embedded-workflow.html">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="3"/><rect x="10" y="10" width="8" height="8" rx="1"/><path d="M9 2v3m5-3v3m5-3v3M9 23v3m5-3v3m5-3v3M2 9h3m-3 5h3m-3 5h3M23 9h3m-3 5h3m-3 5h3"/></svg>
+<b>Embedded Workflow</b>
+<span>Build firmware and test it on your hardware with an AI agent.</span>
+</a>
+<a href="tederix-benchmark.html">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3v21h22M7 20C11 20 9 4 14 4s2 12 6 10 2-4 5-4"/><path d="M6 10h18" stroke-dasharray="2 4" opacity=".7"/></svg>
+<b>Control-loop Benchmark for AI Agents</b>
+<span>Compare how AI agents design and test feedback controllers.</span>
+</a>
+<a href="VariscopeReplaySetup.exe" download="VariscopeReplaySetup.exe">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v14m-6-6 6 6 6-6M4 18v5h20v-5"/></svg>
+<b>Variscope Replay</b>
+<span>Open and replay .rcrd recordings without Embedded Workflow or a board.</span>
+<small>Download for Windows x64 · .exe · 7.2 MB</small>
+</a>
+</div>
+</div>
+<a href="tederix-examples.html">Examples</a>
+<a href="tederix-recipes.html">Recipes</a>
+<a href="#home" aria-current="page">Partners</a>
+</nav>
+<div class="right">
+<button class="theme" aria-label="Switch to dark theme"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>
+<a class="start" href="tederix-get-started.html">Get started</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+
+<main>
+<section class="product night">
+<div class="wrap overview">
+<div class="intro">
+<div class="eyebrow"><span>Partner with <span style="text-transform:none">Tederix</span></span></div>
+<h1>What should engineers try <span>on your hardware?</span></h1>
+<p>Start with one experiment you want a customer to run. We can work with your team to turn it into an Embedded Workflow project that an engineer and their AI agent can build, run and verify.</p>
+<div class="buttons">
+<a class="action" href="#collaboration">Work together <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+<a class="movie" href="#experiment">See a Pico example</a>
+</div>
+</div>
+<figure class="bench">
+<img src="tederix-bench.jpg" width="1280" height="1052" alt="An electronics workbench with an oscilloscope displaying PWM, voltage and current traces.">
+<figcaption><strong>Embedded Workflow complements your bench instruments.</strong> By making data available inside the device easy to visualize, record and analyze, it can simplify your test setup and provide insights that external instruments alone cannot offer.</figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap band" id="collaboration">
+<div class="eyebrow">Collaboration</div>
+<h2>Where could we start?</h2>
+<div class="areas">
+<article>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="4"/><rect x="16" y="16" width="16" height="16" rx="2"/><path d="M15 4v5m6-5v5m6-5v5m6-5v5M15 39v5m6-5v5m6-5v5m6-5v5M4 15h5m-5 6h5m-5 6h5m-5 6h5m30-18h5m-5 6h5m-5 6h5m-5 6h5"/><circle cx="21" cy="21" r="1.7" fill="currentColor" stroke="none"/></svg>
+<h3>Chip and board makers</h3>
+<p>The current preview supports Pico. We could work with you to bring your chip or board to Embedded Workflow, from setting up the toolchain to verifying the first firmware run.</p>
+<a class="more" href="tederix-get-started.html#create">See the Pico starter</a>
+</article>
+<article>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="31" rx="4"/><path d="M9 38v4h5v-4m20 0v4h5v-4M32 8v29M8 23h5l4-9 5 17 3-8h3M37 27h3m-3 5h3"/><circle cx="38.5" cy="16.5" r="3"/></svg>
+<h3>Tool and instrument makers</h3>
+<p>Bring a probe, analyzer or test instrument into a firmware project. An adapter can use your existing tools to collect measurements that engineers can inspect and replay in Variscope.</p>
+<a class="more" href="tederix-embedded-workflow.html#adapters">Explore project adapters</a>
+</article>
+<article>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4"/><rect x="17" y="3" width="14" height="7" rx="2" fill="var(--light)"/><path d="m14 20 3 3 6-7m3 4h8m-20 12 3 3 6-7m3 4h8"/></svg>
+<h3>Firmware teams</h3>
+<p>Choose a bench test your engineers repeat after each firmware change. We can help turn the manual steps into a hardware check with a clear pass condition and a recording to review.</p>
+<a class="more" href="tederix-examples.html#python-c">See a firmware check</a>
+</article>
+</div>
+</section>
+<section class="night band" id="experiment">
+<div class="wrap example">
+<div>
+<div class="eyebrow">Pico 2 W · Engineering example</div>
+<h2>Can a packet capture drive a 3D model?</h2>
+<p>A Pico 2 W sent sensor data over Wi-Fi every 50&nbsp;ms. An engineer could already see the board move in Variscope. Could a network analyzer supply the same view?</p>
+<div class="options" role="group" aria-label="Explore the sensor project">
+<button data-step="source" aria-pressed="true">Live data</button>
+<button data-step="capture" aria-pressed="false">Packet capture</button>
+<button data-step="reuse" aria-pressed="false">Recipe</button>
+</div>
+<div id="source">
+<p>The project adapter read MQTT messages and converted the sensor readings into orientation, temperature, humidity and pressure. As the engineer tilted the board, the model moved with it.</p>
+<a class="more" href="tederix-examples.html#mqtt">Explore the sensor project</a>
+</div>
+<div id="capture" hidden>
+<p>TShark extracted the MQTT payloads from captured packets. The adapter reused the original decoder and 3D view. The team replayed <strong>925 valid frames in 46 seconds</strong>.</p>
+<a class="more" href="tederix-examples.html#wireshark">See how the two sources compared</a>
+</div>
+<div id="reuse" hidden>
+<p>Switching the capture helper to immediate mode cut the median extra delay from <strong>333&nbsp;ms to at most 0.1&nbsp;ms</strong>. Another agent can follow the recipe to match messages by timestamp and pinpoint buffering delays.</p>
+<a class="more" href="tederix-recipes.html#r-wireshark">Read the packet capture recipe</a>
+</div>
+</div>
+<figure>
+<button class="shot" data-zoom aria-label="Enlarge the Variscope screenshot"><img src="company-shot-3d.png" width="784" height="776" alt="Variscope with a 3D sensor board and gauges for temperature, humidity and pressure."><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<figcaption>Live MQTT data in Variscope. The packet capture experiment used the same model and gauges.</figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap band ending" id="proposal">
+<div>
+<div class="eyebrow">A starting point</div>
+<h2>What would a successful first run look like?</h2>
+<p class="lead">Start with the board or instrument, the task you want an engineer to try and the result that would tell them it worked.</p>
+<a class="more" href="tederix-examples.html">Browse engineering examples</a>
+</div>
+<div><p class="tag">Example project request</p><blockquote>“We make a wireless sensor board. We’d like a customer to flash our demo, tilt the board and see the motion on screen. Can they replay the same movement after unplugging it?”</blockquote></div>
+</section>
+</main>
+<footer class="night">
+<div class="wrap">
+<div class="foot">
+<a href="tederix-preview.html#home" class="brand" aria-label="Tederix home"><img src="tederix-wordmark-b.svg" alt="Tederix" width="342" height="79"></a>
+<div><h3>Embedded Workflow</h3><a href="tederix-embedded-workflow.html#adapters">Project adapters</a><a href="tederix-embedded-workflow.html#story">How it works</a><a href="tederix-variscope.html">Variscope</a><a href="tederix-get-started.html">Get started</a></div>
+<div><h3>Benchmark</h3><a href="tederix-benchmark.html">Overview</a><a href="tederix-benchmark.html#scoring">Scoring</a><a href="tederix-benchmark.html#run">Compare agents</a></div>
+<div><h3>Resources</h3><a href="tederix-examples.html">Engineering projects</a><a href="tederix-recipes.html">Recipes</a><a href="tederix-embedded-workflow.html#demo">Workflow demos</a></div>
+<div><h3>Tederix</h3><a href="#home">Partners</a><a href="https://github.com/TederixDev">GitHub</a></div>
+</div>
+<div class="copyright"><span>© 2026 Michael Fainshtein</span><a href="#home">Back to top ↑</a></div>
+</div></footer>
+<dialog class="lightbox" id="zoom" aria-label="Enlarged Variscope screenshot"><div>Variscope<button aria-label="Close image">✕</button></div><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s)
+$('.theme').onclick=()=>{
+ const dark=document.body.classList.toggle('dark')
+ $('.theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme')
+}
+
+const steps=document.querySelectorAll('[data-step]')
+for(const button of steps){
+ button.setAttribute('aria-controls',button.dataset.step)
+ button.onclick=()=>{
+  for(const step of steps){
+   step.setAttribute('aria-pressed',step===button)
+   document.getElementById(step.dataset.step).hidden=step!==button
+  }
+ }
+}
+
+const zoom=$('#zoom')
+for(const trigger of document.querySelectorAll('[data-zoom]')){
+ trigger.onclick=()=>{
+  const shot=trigger.querySelector('img:not([hidden])')
+  zoom.querySelector('img').src=shot.src
+  zoom.querySelector('img').alt=shot.alt
+  zoom.showModal()
+ }
+}
+zoom.querySelector('button').onclick=()=>zoom.close()
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+</script>
+</body>
+</html>
