@@ -31,3 +31,21 @@ nav > a[aria-current], .products:has([aria-current]) .products-toggle,
   .product-list svg{width:21px;height:21px}
   .product-list span,.product-list small{font-size:13px}
 }
+
+.foot .foot-contact .brand{width:fit-content;padding:0;margin-bottom:8px}
+.foot-contact address{font-style:normal;overflow-wrap:anywhere}
+.foot-contact address a{width:fit-content;max-width:100%}
+@media(max-width:940px){
+  .foot-contact{grid-column:1/-1}
+  .foot-contact address{display:grid;grid-template-columns:repeat(4,1fr);column-gap:12px}
+}
+@media(max-width:760px){
+  .foot-contact address{grid-template-columns:1fr 1fr}
+}
+@media(max-width:359px){
+  .foot-contact address{grid-template-columns:1fr}
+}
+
+.email-note{margin-top:18px;color:var(--text);font-size:16px;line-height:1.6}
+.email-note a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.email-note a:hover{text-decoration-thickness:2px}
