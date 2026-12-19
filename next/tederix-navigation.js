@@ -128,7 +128,7 @@
       loader = new Promise((resolve, reject) => {
         const script = document.createElement('script')
         script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-        script.onload = () => window.turnstile ? window.turnstile.ready(resolve) : script.onerror()
+        script.onload = () => window.turnstile?.render ? resolve() : script.onerror()
         script.onerror = () => {
           loader = null
           script.remove()
