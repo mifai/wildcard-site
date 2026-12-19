@@ -110,6 +110,15 @@
       </div>
     </form>`
   document.body.append(dialog)
+  const confirmation = document.createElement('div')
+  confirmation.className = 'contact-confirmation'
+  confirmation.setAttribute('role', 'status')
+  document.body.append(confirmation)
+  let confirmationTimer
+  function clearConfirmation() {
+    clearTimeout(confirmationTimer)
+    confirmation.textContent = ''
+  }
   const form = dialog.querySelector('form')
   const topic = form.elements.namedItem('topic')
   const address = dialog.querySelector('.contact-direct span')
@@ -196,6 +205,7 @@
     }
   })
   function openContact(category) {
+    clearConfirmation()
     showNav(false)
     if (!sending) {
       topic.value = category
@@ -250,9 +260,10 @@
         signal: AbortSignal.timeout(30000)
       })
       if (response.status === 204 || response.status === 202) {
+        dialog.close()
         form.reset()
-        topic.value = data.topic
-        notice.textContent = response.status === 204 ? 'Message sent. Thank you!' : 'Message queued for delivery.'
+        confirmation.textContent = response.status === 204 ? 'Message sent. Thank you!' : 'Message queued for delivery.'
+        confirmationTimer = setTimeout(clearConfirmation, 3500)
       } else if (response.status === 400) {
         notice.textContent = 'Check your email address and fill in all fields.'
       } else if (response.status === 403) {
