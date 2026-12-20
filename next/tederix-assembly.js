@@ -19,8 +19,8 @@
     [626,79,'M548 101H515V189L499 205V283'],
     [100,282,'M174 282H205L219 296'],
     [711,254,'M636 254H610L559 305V336'],
-    [232,491,'M265 448V338'],
-    [567,502,'M520 458H494L419 383']
+    [194,488,'M219 441V403L265 357V338'],
+    [448,510,'M448 461V412L419 383']
   ]
   const repeat = (n, fn) => Array.from({length:n}, (_,i)=>fn(i)).join('')
   const group = (transform, inner, attrs='') => `<g transform="${transform}" ${attrs}>${inner}</g>`
@@ -212,12 +212,165 @@
     const point=path.getPointAtLength(length*progress)
     signal.setAttribute('cx',point.x);signal.setAttribute('cy',point.y)
   }
+  // Insert a short optional experiment before the first module swap.
+  // Use the same timed render as all other tools, including pause and reduced motion.
+  const demoStart=6.4, demoLength=11.6
+  const simSteps=[
+    [0,'Your agent can also build a motor model.'],
+    [2.85,'Connect the controls and monitor to the model.'],
+    [4.35,'Test a speed change on the motor model.'],
+    [7.45,'Save the model and switch to the board.'],
+    [9.05,'Use the same controls and monitor on hardware.']
+  ]
+  const motorParts=[
+    `<path d="M-78 -10H-48M-78 10H-48" stroke="#153447" stroke-width="6"/>
+     <path d="M-78 -10H-48" stroke="#ff9e59" stroke-width="3.5"/>
+     <path d="M-78 10H-48" stroke="#68cdd8" stroke-width="3.5"/>
+     <rect x="-65" y="-23" width="26" height="46" rx="6" fill="url(#motor-cap)" stroke="#183d54" stroke-width="2"/>`,
+    `<path d="M-46 -35H27V35H-46C-64 35 -64 -35 -46 -35Z" fill="url(#motor-steel)" stroke="#193d54" stroke-width="2"/>
+     <path d="M-41 -35C-54 -29 -54 29 -41 35M-35 -35C-48 -29 -48 29 -35 35" stroke="#456d82" fill="none" stroke-width="2"/>
+     <path d="M-26 -34C-38 -27 -38 27 -26 34H9C-3 27 -3 -27 9 -34Z" fill="url(#motor-band)"/>
+     <path d="M-23 -13H-11M-24 -6H-12M-24 1H-12" stroke="#a1deda" stroke-width="3" stroke-linecap="round"/>`,
+    `<ellipse cx="26" cy="0" rx="19" ry="35" fill="url(#motor-cap)" stroke="#203e51" stroke-width="2"/>
+     <ellipse cx="32" cy="0" rx="19" ry="35" fill="url(#motor-steel)" stroke="#1d425b" stroke-width="2"/>
+     <ellipse cx="33" cy="0" rx="15" ry="29" fill="#547990" stroke="#d5e7ed" stroke-width="1.4"/>
+     <path d="M32 -24v1M32 23v1M21 0h1M44 0h1" stroke="#122e42" stroke-width="4" stroke-linecap="round"/>
+     <ellipse cx="35" cy="0" rx="9" ry="16" fill="#132d41" stroke="#c0d7e0" stroke-width="1.5"/>`,
+    `<path d="M35 -9H73V9H35C30 9 30 -9 35 -9Z" fill="url(#motor-steel)" stroke="#25455b" stroke-width="1.8"/>
+     <ellipse cx="73" cy="0" rx="5" ry="9" fill="#25445c" stroke="#a2bbcd" stroke-width="1.2"/>
+     <path class="shaft-mark" d="M73 0V-7" stroke="#ffac58" stroke-width="3.2" stroke-linecap="round"/>`
+  ]
+  const gradient=(id,colors)=>`<linearGradient id="${id}" x2="0" y2="1">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`
+  const deck=group('translate(-16 16)',panel(0,2))+group('translate(-8 8)',panel(0,1))+
+    box(-82,-48,164,102,11,'#071725','#345268',1.5)+
+    box(-82,-52,164,102,11,'url(#sim-panel)','#418b95',1.8)+
+    circle(-65,-30,4,green)+`<text class="panel-label" text-anchor="middle" x="6" y="-23">Simulations</text>`+
+    box(-73,-12,146,52,5,'#091a29','#326475')+
+    group('translate(0 14)',line('M-63 0H63M0 -20V20','#345268',1.4)+
+      line('M-62 14H-47Q-39 14 -34 -8T-13 -10T12 -3T36 -7H62',green,2.6),
+      'id="sim-preview"')+
+    group('translate(0 14) scale(.56)',motorParts.join(''),'id="saved-motor"')
+  const modelLinks=[
+    'M182 282H230L249.5 262.5H279.5',
+    'M629 254H556L531 229H457'
+  ]
+  art.insertAdjacentHTML('beforeend',`<defs>
+    ${gradient('motor-steel',['#809dae','#f2f8fa','#adc3cf','#7296ae','#3e647e'])}
+    ${gradient('motor-band',['#0b4853','#11939b','#0b6977','#073947'])}
+    ${gradient('motor-cap',['#365870','#507998','#142d41','#091c2d'])}
+    ${gradient('sim-panel',['#18444e','#112b38'])}
+  </defs>
+  <g id="model-links">${modelLinks.map(d=>`<g>
+    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.8" pathLength="1"/>
+    <circle r="4.8" fill="#f79843" stroke="#fff" stroke-width="1.2"/>
+  </g>`).join('')}</g>
+  <g id="sim-deck">${deck}</g>
+  <g id="motor-demo">
+    ${motorParts.map(part=>group('',part)).join('')}
+  </g>
+  <text id="model-label" x="400" y="201" text-anchor="middle">Motor model</text>`)
+  art.insertBefore(q('#model-links'),stacks)
+  const board=q('#board'),deckNode=q('#sim-deck'),model=q('#motor-demo')
+  const modelLabel=q('#model-label'),preview=q('#sim-preview'),saved=q('#saved-motor')
+  const motorSections=[...model.children]
+  const shaft=model.querySelector('.shaft-mark')
+  const links=[...q('#model-links').children].map(g=>{
+    const [path,dot]=g.children
+    return {path,dot,length:path.getTotalLength()}
+  })
+  for(const tool of tools)tool.guide=tool.line.previousElementSibling
+  // Reuse the speed samples of the page's interactive motor example.
+  const example=labEngine()[0], result=example.model(example.values)
+  const run=result.lines[1][2].slice(1)
+  const speedTrace=run.filter((_,i)=>i%5===0).map(([t,y],i)=>
+    (i?'L':'M')+(-68+.136*t).toFixed(2)+' '+(17-30*y/example.values[0]).toFixed(2)).join('')
+  const monitor=tools[3].faces[0]
+  const waveform=monitor.querySelector('g').lastElementChild
+  waveform.insertAdjacentHTML('afterend',`<path d="${speedTrace}" fill="none" stroke="${cyan}" stroke-width="3" pathLength="1" stroke-linejoin="round"/>`)
+  const trace=waveform.nextElementSibling
+  const slider=tools[2].faces[0].querySelector(':scope > g > circle')
+  model.style.opacity=0
+  modelLabel.style.opacity=0
+  trace.style.opacity=0
+  for(const {path,dot} of links){path.style.opacity=0;dot.style.opacity=0}
+  let lastDemo=false
+  function simulation(clock){
+    const t=clock-demoStart
+    const active=t>=0&&t<demoLength
+    const phase=(at,len)=>smooth((t-at)/len)
+    const dock=smooth((clock-2.8)/.8)
+    deckNode.style.opacity=dock
+    deckNode.setAttribute('transform',`translate(${690+68*(1-dock)} 444)`)
+    const save=phase(8.15,.45)*(1-smooth((clock-cycleEnd-demoLength+1.4)/1.3))
+    saved.style.opacity=save
+    preview.style.opacity=1-save
+    if(!active&&!lastDemo)return
+    lastDemo=active
+    const enter=phase(2.5,1.1),exit=phase(7.45,1.15)
+    const testing=enter*(1-exit)
+    const detach=phase(2.47,.6)*(1-phase(8,.65))
+    const connect=phase(3.53,.65)*(1-phase(7.17,.32))
+    const building=phase(.12,.34)*(1-phase(2.34,.38))
+    if(building>0){
+      builder.style.opacity=building
+      state.textContent=t<2.1?'Motor model':'Model ready'
+    }
+    const cx=400+290*exit,cy=99+179*enter+180*exit
+    const scale=1+.55*enter-.99*exit
+    model.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale})`)
+    model.style.opacity=1-phase(8.15,.45)
+    motorSections.forEach((part,i)=>{
+      const amount=phase(.22+i*.42,.45)
+      part.style.opacity=amount
+      part.setAttribute('transform',`translate(${(i<2?-1:1)*62*(1-amount)} 0)`)
+    })
+    modelLabel.style.opacity=phase(3.38,.32)*(1-phase(7.17,.32))
+    board.style.opacity=1-.86*testing
+    for(const tool of tools){
+      const used=tool.id===2||tool.id===3
+      const visible=1-detach
+      tool.guide.style.opacity=visible
+      tool.line.style.opacity=visible
+      if(!used)tool.stack.style.opacity=1-.56*testing
+    }
+    // Show a control command and a response on the two original board links.
+    if(t>=9&&active){
+      for(const id of [2,3]){
+        const {path,length,signal}=tools[id]
+        const travel=clamp((t-9-(id-2)*.75)/.85)
+        const p=path.getPointAtLength(length*(id===2?travel:1-travel))
+        signal.setAttribute('cx',p.x)
+        signal.setAttribute('cy',p.y)
+        signal.style.opacity=Math.sin(Math.PI*travel)
+      }
+    }
+    const experiment=phase(4.46,.52),release=phase(7.25,.43)
+    const replay=phase(9,.52)*(1-phase(11.08,.49))
+    const value=5+35*(experiment-release+replay)
+    slider.setAttribute('cx',value)
+    slider.previousElementSibling.setAttribute('d',`M-57 -14H${value}`)
+    const progress=clamp((t-4.45)/2.55)
+    trace.style.opacity=connect
+    trace.setAttribute('stroke-dasharray',progress+' 1')
+    waveform.style.opacity=1-connect
+    shaft.setAttribute('transform',`translate(73 0) scale(.58 1) rotate(${(Math.max(0,t-4.46)**2-Math.max(0,t-4.96)**2)*770}) translate(-73 0)`)
+    for(const [i,{path,dot,length}] of links.entries()){
+      path.style.opacity=connect
+      path.setAttribute('stroke-dasharray',connect+' 1')
+      const signal=clamp((t-4.48-i*.28)/.43)
+      const p=path.getPointAtLength(length*(i===0?signal:1-signal))
+      dot.setAttribute('cx',p.x)
+      dot.setAttribute('cy',p.y)
+      dot.style.opacity=Math.sin(Math.PI*signal)*connect
+    }
+  }
+
   const steps=[
     [0,'Your agent selects a compiler.'],
     [1.05,'Your agent connects a programmer.'],
     [1.93,'Your agent adds controls and monitoring.'],
     [3.8,'Your agent sets up tests and analysis.'],
-    [5.6,'The tools are ready in your project.'],
+    [5.3,'The tools are ready in your project.'],
     ...timeline.map(e=>[e.at,e.action]),
     [11.92,'Your agent connects the new controls.'],
     [21.82,'Your agent connects the new test.'],
@@ -231,13 +384,19 @@
   let reading=stacked
   function render(){
     builder.style.opacity=0
-    for(const tool of tools)draw(tool,elapsed)
-    const message=steps.findLast(([at])=>at<=elapsed)[1]
+    const local=elapsed-demoStart
+    const inDemo=local>=0&&local<demoLength
+    const time=elapsed-Math.min(demoLength,Math.max(0,local))
+    for(const tool of tools)draw(tool,time)
+    simulation(elapsed)
+    const sequence=inDemo?simSteps:steps
+    const message=sequence.findLast(([at])=>at<=(inDemo?local:time))[1]
     if(caption.textContent!==message)caption.textContent=message
   }
   function tick(now){
     elapsed+=Math.max(0,(now-previous)/1000)
-    if(elapsed>=cycleEnd)elapsed=6+(elapsed-cycleEnd)%(cycleEnd-6)
+    const end=cycleEnd+demoLength
+    if(elapsed>=end)elapsed=demoStart+(elapsed-end)%(end-demoStart)
     previous=now
     render()
     frame=requestAnimationFrame(tick)
